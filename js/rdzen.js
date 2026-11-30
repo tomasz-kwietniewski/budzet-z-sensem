@@ -24,6 +24,12 @@ BZS.MIESIACE = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "l
   "październik", "listopad", "grudzień"];
 BZS.nazwaMiesiaca = (m) => BZS.MIESIACE[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
 
+/** Odmiana po liczebniku: odmiana(5, "miesiąc", "miesiące", "miesięcy") daje „5 miesięcy”. */
+BZS.odmiana = function (n, jeden, kilka, wiele) {
+  const d = Math.abs(n) % 10, s = Math.abs(n) % 100;
+  return `${n} ${n === 1 ? jeden : d >= 2 && d <= 4 && (s < 12 || s > 14) ? kilka : wiele}`;
+};
+
 BZS.tylkoCyfry = (s) => String(s || "").replace(/\D/g, "");
 BZS.normalizuj = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
