@@ -1,0 +1,73 @@
+// Interfejs: ekran startowy - wybór folderu budżetu, plików albo danych przykładowych.
+"use strict";
+
+BZS.ui.start = async function () {
+  const ui = BZS.ui, s = BZS.stan;
+  ui.$("#aplikacja").hidden = true;
+  const el = ui.$("#start");
+  el.hidden = false;
+  const zapamietany = await BZS.zapamietanyFolder();
+  const folder = BZS.mozeFolder();
+  el.innerHTML = `
+    <div class="powitanie">
+      <h1>Budżet z sensem</h1>
+      <p class="lead">Twój budżet domowy z plików, które pobierasz z banku. Wszystko liczy się w tej przeglądarce:
+        wyciągi i ustawienia nie opuszczają Twojego komputera, a strona nie ma jak ich wysłać.</p>
+      <div class="karty-startu">
+        ${zapamietany ? `<div class="karta-startu glowna"><h2>Wróć do swojego budżetu</h2>
+          <p>Folder <b>${ui.esc(zapamietany.name)}</b></p>
+          <button type="button" class="przycisk glowny" id="wznow">Otwórz</button></div>` : ""}
+        ${folder ? `<div class="karta-startu${zapamietany ? "" : " glowna"}"><h2>${zapamietany ? "Inny folder" : "Zacznij od folderu"}</h2>
+          <p>Wybierz (albo utwórz) folder, np. <i>Mój budżet</i>. Pliki z banku wrzucaj do podfolderu <i>wyciagi</i>,
+            narzędzie samo zapisze tam swoje ustawienia.</p>
+          <button type="button" class="przycisk${zapamietany ? "" : " glowny"}" id="wybierz-folder">Wybierz folder budżetu</button></div>` : ""}
+        <div class="karta-startu"><h2>${folder ? "Bez zapisu w folderze" : "Wybierz folder albo pliki"}</h2>
+          <p>Wskaż folder z wyciągami albo przeciągnij pliki. ${folder ? "" : "Ta przeglądarka nie zapisuje do folderu, więc "}Ustawienia
+            zapiszesz przyciskiem jako plik <i>${BZS.PLIK_USTAWIEN}</i> i wczytasz go następnym razem razem z wyciągami.</p>
+          <label class="przycisk">Wybierz folder (odczyt)<input type="file" id="folder-odczyt" webkitdirectory hidden></label>
+          <label class="przycisk">Wybierz pliki<input type="file" id="pliki-odczyt" multiple accept=".csv,.xlsx,.txt,.json" hidden></label>
+          <div class="upusc" id="upusc">albo upuść tu pliki z banku</div></div>
+        <div class="karta-startu"><h2>Najpierw zobacz</h2>
+          <p>Przykładowy budżet fikcyjnej rodziny: 14 miesięcy z dwóch banków. Nic nie trzeba pobierać.</p>
+          <button type="button" class="przycisk" id="demo">Zobacz na przykładowych danych</button></div>
+      </div>
+      <details class="jak"><summary>Jak pobrać plik z banku</summary>
+        <ul>
+          <li><b>mBank</b>: Historia, zaznacz wszystkie rachunki, wybierz okres, <i>Eksportuj listę</i> (CSV). To „Lista operacji” z kategoriami.</li>
+          <li><b>Pekao</b>: Historia operacji, wybierz okres, eksport do CSV (z kategoriami).</li>
+          <li><b>Erste (dawny Santander)</b>: Historia rachunku, eksport CSV.</li>
+          <li><b>Nest Bank, ZEN, Revolut</b>: historia lub zestawienie w CSV.</li>
+          <li><b>Inny bank</b>: pobierz CSV albo XLSX. Narzędzie poprosi o wskazanie kolumn i zapamięta ten układ.</li>
+        </ul>
+        <p>Najlepiej pobierz 12 miesięcy, nie 3: inaczej wypadną ubezpieczenia, wakacje i prezenty. Nakładające się okresy
+          nie szkodzą, nowszy plik wygrywa.</p></details>
+      <p class="stopka">Narzędzie otwarte i bezpłatne, bez wsparcia technicznego. Pokazuje liczby, niczego nie rekomenduje.
+        Model podziału budżetu z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.</p>
+    </div>`;
+  const blad = (e) => { if (e && e.name !== "AbortError") ui.komunikat("Nie udało się otworzyć: " + e.message); };
+  const otworzFolder = async (uchwyt) => {
+    if (!(await BZS.zgodaNaFolder(uchwyt))) return ui.komunikat("Bez zgody przeglądarki nie odczytam folderu.");
+    const f = await BZS.czytajFolder(uchwyt);
+    s.uchwyt = uchwyt; s.nazwaFolderu = f.nazwa; s.zrobione = [];
+    await ui.zaladuj(f.pliki, f.ustawienia || BZS.noweUstawienia(), "folder");
+    if (!f.pliki.length) ui.komunikat("Folder nie ma jeszcze plików z banku. Dodaj je przyciskiem „+ Pliki z banku” albo wrzuć do podfolderu wyciagi.");
+  };
+  if (zapamietany) ui.$("#wznow").onclick = () => otworzFolder(zapamietany).catch(blad);
+  if (folder) ui.$("#wybierz-folder").onclick = () => BZS.wybierzFolder().then(otworzFolder).catch(blad);
+  const zPlikow = async (lista) => {
+    const w = await BZS.czytajWybranePliki(lista);
+    s.uchwyt = null; s.nazwaFolderu = ""; s.zrobione = [];
+    const zKopii = !w.ustawienia && (await BZS._bazaCzytaj("ustawienia"));
+    await ui.zaladuj(w.pliki, w.ustawienia || (zKopii ? Object.assign(BZS.noweUstawienia(), zKopii) : BZS.noweUstawienia()), "reczny");
+    if (zKopii) ui.komunikat("Wczytano ustawienia zapamiętane w tej przeglądarce. Pamiętaj o zapisie do pliku.");
+  };
+  for (const id of ["#folder-odczyt", "#pliki-odczyt"]) {
+    const inp = ui.$(id);
+    inp.onchange = () => zPlikow([...inp.files]).catch(blad);
+  }
+  const strefa = ui.$("#upusc");
+  strefa.ondragover = (e) => { e.preventDefault(); strefa.classList.add("nad"); };
+  strefa.ondragleave = () => strefa.classList.remove("nad");
+  strefa.ondrop = (e) => { e.preventDefault(); strefa.classList.remove("nad"); zPlikow([...e.dataTransfer.files]).catch(blad); };
+  ui.$("#demo").onclick = () => { const d = BZS.demo(); s.zrobione = []; ui.zaladuj(d.pliki, d.ustawienia, "demo").then(() => { s.widok = "zen"; ui.rysuj(); }); };
+};

@@ -20,7 +20,7 @@ BZS.typKategorii = function (kat, kwotaGr) {
 };
 
 BZS._ustaw = (o, typ, kategoria, powod, extra) =>
-  Object.assign(o, { typ, kategoria, powod, czesc: null, doPoprawy: null, propozycja: null, auto: null }, extra || {});
+  Object.assign(o, { typ, kategoria, powod, czesc: null, doPoprawy: null, propozycja: null, auto: null, komentarz: "" }, extra || {});
 
 BZS._czescOdlozonych = (kat) => (kat === "Emerytura" ? "Emerytura" : "Cele długoterminowe");
 

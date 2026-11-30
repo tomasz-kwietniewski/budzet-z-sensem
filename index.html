@@ -4,11 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="Budżet domowy z plików z banku, liczony w przeglądarce. Dane nie opuszczają komputera.">
 <title>Budżet z sensem</title>
 <link rel="stylesheet" href="css/styl.css">
 </head>
 <body>
-<div id="aplikacja"></div>
+<main id="start" class="start"></main>
+<div id="aplikacja" hidden>
+  <header class="gora">
+    <div class="logo">Budżet z sensem</div>
+    <div class="pasek" id="pasek"></div>
+    <nav class="zakladki" id="zakladki" role="tablist" aria-label="Widoki"></nav>
+  </header>
+  <main id="tresc" class="tresc"></main>
+</div>
+<div id="komunikat" class="komunikat" role="status" hidden></div>
+<dialog id="okno-kategorii"></dialog>
+<input type="file" id="wybor-plikow" multiple accept=".csv,.xlsx,.txt,.json" hidden>
 <script src="js/rdzen.js"></script>
 <script src="js/wejscie.js"></script>
 <script src="js/xlsx.js"></script>
@@ -29,5 +41,12 @@
 <script src="js/agregaty.js"></script>
 <script src="js/przechowywanie.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/ui/wspolne.js"></script>
+<script src="js/ui/start.js"></script>
+<script src="js/ui/widok-miesiac.js"></script>
+<script src="js/ui/widok-zen.js"></script>
+<script src="js/ui/do-poprawy.js"></script>
+<script src="js/ui/ustawienia.js"></script>
+<script src="js/ui/aplikacja.js"></script>
 </body>
 </html>

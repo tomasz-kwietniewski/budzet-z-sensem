@@ -30,6 +30,7 @@ BZS.demo = function (doMiesiaca) {
     M(K.fwn, 12, mies, `JAN KOWALSKI PRZELEW WŁASNY ${K.mbank}`, "Przelew własny", 700);
     M(K.mbank, 12, mies, `PRZELEW NA IKE ${K.ike}`, "Emerytura", -400);
     M(K.mbank, 15, mies, "FUNDACJA HOSPICJUM DAROWIZNA", "Darowizny", -100);
+    M(K.mbank, new Date(Date.UTC(+mies.slice(0, 4), nr, 0)).getUTCDate(), mies, "OPŁATA ZA KARTĘ", "Opłaty i odsetki", -7);
     M(K.mbank, 5, mies, "NETFLIX.COM ZAKUP PRZY UŻYCIU KARTY", "VoD", -49);
     M(K.mbank, 6, mies, "SIEĆ KOMÓRKOWA ABONAMENT", "TV, internet, telefon", -kw(129, 0.05));
     if (nr % 2 === 0) M(K.mbank, 20, mies, "ENERGIA DLA DOMU PRĄD", "Prąd", -kw(310, 0.15));
