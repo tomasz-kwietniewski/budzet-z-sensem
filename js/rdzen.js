@@ -4,6 +4,7 @@
 var BZS = globalThis.BZS = globalThis.BZS || {};
 BZS.banki = BZS.banki || [];
 
+BZS.WERSJA = "1.0.0";
 BZS.NBSP = " ";
 
 /** Grosze na tekst „1 234 zł” (bez groszy) albo z groszami, gdy `zGroszami`. */
