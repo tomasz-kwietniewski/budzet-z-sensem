@@ -144,6 +144,15 @@ BZS.klasyfikuj = function (operacje, ustawienia, opcje) {
         Math.abs(x.kwotaGr - o.kwotaGr) <= o.kwotaGr * 0.25).map((x) => x.data.slice(0, 7)));
       if (podobne.size < 3) Object.assign(o, { doPoprawy: "duży jednorazowy wpływ", propozycja: BZS.POZA });
     }
+    // duży jednorazowy wydatek (zakup auta, darowizna rodzinie, wkład własny): klient decyduje, czy to część
+    // budżetu (np. wakacje to wydatek nieregularny), czy ruch poza budżetem; regularne raty i czynsz nie trafiają
+    for (const o of operacje) {
+      if (o.typ !== "wydatek" || -o.kwotaGr < (u.prog || 500000) || o.auto === "zwrot") continue;
+      const z = zrodlo(o), kw = -o.kwotaGr;
+      const podobne = new Set(operacje.filter((x) => x.typ === "wydatek" && zrodlo(x) === z &&
+        Math.abs(-x.kwotaGr - kw) <= kw * 0.25).map((x) => x.data.slice(0, 7)));
+      if (podobne.size < 3) Object.assign(o, { doPoprawy: "duży jednorazowy wydatek: w budżecie czy poza nim?", propozycja: BZS.POZA });
+    }
   }
 
   // lista „Do poprawy”

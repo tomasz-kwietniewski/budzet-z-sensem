@@ -151,3 +151,20 @@ test("wykrywanie kont: z plików i rachunki, które wyglądają na własne", () 
   const k = BZS.wykryjKonta([{ bank: "mbank", konta: { [CODZ]: "Codzienne" } }], ops);
   assert.deepEqual(jak(k.map((x) => [x.id, x.zPliku])), [[CODZ, true], [OSZCZ, false]]);
 });
+
+test("duży jednorazowy wydatek trafia do „Do poprawy” z propozycją poza budżetem; regularna rata nie", () => {
+  const ops = [];
+  for (const m of ["2026-01", "2026-02", "2026-03"]) ops.push(op(CODZ, -6000, "RATA KREDYTU", { nrbKontrahenta: OBCY, data: m + "-10", kategoriaBanku: "Spłata kredytu" }));
+  const dar = op(CODZ, -80000, "DAROWIZNA", { data: "2026-03-15", kategoriaBanku: "Darowizny", nrbKontrahenta: "12100000000000000000000012" });
+  const maly = op(CODZ, -4999, "SKLEP", { data: "2026-02-15", kategoriaBanku: "Odzież i obuwie" });
+  klasyfikuj([...ops, dar, maly]);
+  assert.equal(ops[2].doPoprawy, null);
+  assert.equal(maly.doPoprawy, null);
+  assert.deepEqual([dar.kategoria, dar.propozycja], ["Darowizny", "Poza budżetem"]);
+  assert.match(dar.doPoprawy, /duży jednorazowy wydatek/);
+  const u = BZS.noweUstawienia();
+  u.decyzje[dar.id] = { kategoria: "Darowizny" };
+  const dar2 = op(CODZ, -80000, "DAROWIZNA", { data: "2026-03-15", kategoriaBanku: "Darowizny", nrbKontrahenta: "12100000000000000000000012" });
+  klasyfikuj([...ops.map((x) => ({ ...x })), dar2], u);
+  assert.deepEqual([dar2.typ, dar2.kategoria, dar2.doPoprawy], ["wydatek", "Darowizny", null]);
+});

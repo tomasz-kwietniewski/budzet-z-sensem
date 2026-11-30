@@ -17,6 +17,7 @@ BZS.ui.rysujPoprawki = function () {
         <div class="pp-gora"><span class="od">${ui.dataPl(o.data)}</span>${ui.kwota(o.kwotaGr)}</div>
         <div class="oo">${ui.esc(ui.krotkiOpis(o.opis))}<span class="pod">${ui.esc(ui.nazwaKonta(o.konto))}, ${ui.esc(o.doPoprawy)}${o.komentarz ? ", " + ui.esc(o.komentarz) : ""}</span></div>
         <div class="pp-akcje">
+          ${o.propozycja && o.kategoria !== "Bez kategorii" ? `<button type="button" class="przycisk" data-zostaw="${o.id}">Zostaw: ${ui.esc(o.kategoria)}</button>` : ""}
           ${o.propozycja ? `<button type="button" class="przycisk" data-prop="${o.id}">${ui.esc(o.propozycja)}</button>` : ""}
           <button type="button" class="przycisk glowny kategoria" data-id="${o.id}">Wybierz kategorię</button></div></li>`).join("") ||
         `<li class="pusto">Nic do poprawy. Wszystkie operacje mają kategorię.</li>`}</ul>
@@ -30,6 +31,13 @@ BZS.ui.rysujPoprawki = function () {
     s.zrobione.unshift({ tekst: `${ui.dataPl(o.data)} ${BZS.zl(o.kwotaGr, true)}: ${o.propozycja}`, zrzut });
     ui.zmianaUstawien();
     ui.komunikat(`Zapisano: ${o.propozycja}`, () => ui.przywroc(zrzut));
+  };
+  for (const b of t.querySelectorAll("[data-zostaw]")) b.onclick = () => {
+    const o = poId.get(b.dataset.zostaw), zrzut = ui.zrzut();
+    s.ustawienia.decyzje[o.id] = { kategoria: o.kategoria };
+    s.zrobione.unshift({ tekst: `${ui.dataPl(o.data)} ${BZS.zl(o.kwotaGr, true)}: zostaje ${o.kategoria}`, zrzut });
+    ui.zmianaUstawien();
+    ui.komunikat(`Zostaje w budżecie: ${o.kategoria}`, () => ui.przywroc(zrzut));
   };
   for (const b of t.querySelectorAll("[data-cofnij]")) b.onclick = () => {
     const [z] = s.zrobione.splice(+b.dataset.cofnij, 1);
