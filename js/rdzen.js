@@ -1,0 +1,51 @@
+// Budżet z sensem - rdzeń: wspólna przestrzeń nazw i drobne pomocnicze funkcje.
+// Wszystkie pliki js/ (poza js/ui/) działają bez strony: testy ładują je w Node (testy/zaladuj.js).
+"use strict";
+var BZS = globalThis.BZS = globalThis.BZS || {};
+BZS.banki = BZS.banki || [];
+
+BZS.NBSP = " ";
+
+/** Grosze na tekst „1 234 zł” (bez groszy) albo z groszami, gdy `zGroszami`. */
+BZS.zl = function (gr, zGroszami) {
+  const ujemna = gr < 0, abs = Math.abs(gr);
+  const zlote = zGroszami ? Math.floor(abs / 100) : Math.round(abs / 100);
+  let s = String(zlote).replace(/\B(?=(\d{3})+(?!\d))/g, BZS.NBSP);
+  if (zGroszami) s += "," + String(abs % 100).padStart(2, "0");
+  return (ujemna && (zlote || (zGroszami && abs)) ? "-" : "") + s + BZS.NBSP + "zł";
+};
+
+BZS.procent = function (x, miejsca) {
+  const m = miejsca === undefined ? 1 : miejsca;
+  return (x * 100).toFixed(m).replace(".", ",").replace(/,0+$/, "") + "%";
+};
+
+BZS.MIESIACE = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień",
+  "październik", "listopad", "grudzień"];
+BZS.nazwaMiesiaca = (m) => BZS.MIESIACE[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+
+BZS.tylkoCyfry = (s) => String(s || "").replace(/\D/g, "");
+BZS.normalizuj = (s) => String(s || "").replace(/\s+/g, " ").trim();
+
+/** Ostatni 26-cyfrowy numer rachunku w tekście, inny niż `wlasny`. */
+BZS.nrbZOpisu = function (opis, wlasny) {
+  const kandydaci = (String(opis).match(/(?<!\d)\d{26}(?!\d)/g) || []).filter((n) => n !== wlasny);
+  return kandydaci.length ? kandydaci[kandydaci.length - 1] : null;
+};
+
+/** Mediana liczb (0 dla pustej listy). */
+BZS.mediana = function (xs) {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b), i = s.length >> 1;
+  return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2;
+};
+
+/** Prosty, stabilny skrót tekstu (FNV-1a, 32 bity, zapis szesnastkowy). */
+BZS.skrot = function (tekst) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < tekst.length; i++) {
+    h ^= tekst.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+};
