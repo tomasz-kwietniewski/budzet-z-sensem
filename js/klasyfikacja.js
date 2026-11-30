@@ -65,6 +65,11 @@ BZS._klasyfikujJedna = function (o, u, rola) {
   if (BZS.OSZCZEDNOSCI.includes(kat)) return ustaw(o, "odlozone", kat, "kategoria banku", { czesc: BZS._czescOdlozonych(kat) });
   if (BZS.WEWNETRZNE.includes(kat)) return ustaw(o, "sprawdz", "Przelew własny?", "przelew między kontami, drugie konto nieznane");
   if (kat && BZS.PRZYCHODY.includes(kat) && o.kwotaGr > 0) return ustaw(o, "przychod", kat, "kategoria banku");
+  // wpływ z własną kategorią klienta w banku (np. „Wpływ od dziadków”), której nie ma wśród wydatków: to przychód,
+  // a nie zwrot wydatku; zwrotem jest tylko wpływ w znanej kategorii wydatków (np. „Odzież i obuwie”)
+  if (kat && kat !== "Bez kategorii" && kat !== "Wpływy - inne" && o.kwotaGr > 0 && !BZS.kategorieWydatkow(u).includes(kat)) {
+    return ustaw(o, "przychod", kat, "własna kategoria wpływu w banku");
+  }
   if (kat && kat !== "Bez kategorii" && kat !== "Wpływy - inne") {
     return ustaw(o, "wydatek", kat, o.kwotaGr > 0 ? "zwrot (kategoria banku)" : "kategoria banku");
   }

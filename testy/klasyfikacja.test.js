@@ -100,6 +100,14 @@ test("przelew własny bez numeru drugiego konta: para po kwocie z innego konta z
   assert.deepEqual([a.typ, b.typ], ["przesuniecie", "przesuniecie"]);
 });
 
+test("wpływ z własną kategorią z banku to przychód, a wpływ w kategorii wydatków to zwrot", () => {
+  const ops = [op(CODZ, 600, "OD DZIADKÓW", { kategoriaBanku: "Wpływ od dziadków" }),
+    op(CODZ, 80, "ZWROT TOWARU", { kategoriaBanku: "Odzież i obuwie" })];
+  klasyfikuj(ops);
+  assert.deepEqual(tk(ops[0]), ["przychod", "Wpływ od dziadków"]);
+  assert.deepEqual(tk(ops[1]), ["wydatek", "Odzież i obuwie"]);
+});
+
 test("zwrot od sprzedawcy pomniejsza wydatek w tej samej kategorii", () => {
   const zakup = op(CODZ, -199, "SKLEP BUTY ZAKUP PRZY UŻYCIU KARTY", { kategoriaBanku: "Odzież i obuwie" });
   const zwrot = op(CODZ, 199, "SKLEP BUTY ZWROT", { data: "2026-01-20" });
