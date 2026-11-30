@@ -1,0 +1,42 @@
+// Model operacji: jeden wiersz z wyciągu, po odczytaniu przez parser banku.
+"use strict";
+
+/**
+ * Operacja z pliku banku. Kwota w groszach (ujemna = obciążenie), data „RRRR-MM-DD”.
+ * `konto` to numer własnego rachunku (26 cyfr albo inny identyfikator, np. IBAN LT), a gdy bank go
+ * nie podaje - „folder:<nazwa podfolderu w wyciagi/>”.
+ */
+BZS.op = function (o) {
+  return {
+    data: o.data,
+    kwotaGr: o.kwotaGr,
+    waluta: o.waluta || "PLN",
+    opis: BZS.normalizuj(o.opis),
+    kontrahent: BZS.normalizuj(o.kontrahent || ""),
+    nrbKontrahenta: o.nrbKontrahenta && BZS.tylkoCyfry(o.nrbKontrahenta).length === 26 ? BZS.tylkoCyfry(o.nrbKontrahenta) : null,
+    konto: o.konto,
+    kontoNazwa: o.kontoNazwa || "",
+    kategoriaBanku: o.kategoriaBanku || "",
+    bank: o.bank,
+    nierozliczona: !!o.nierozliczona,
+  };
+};
+
+/** Okres od pierwszej do ostatniej daty operacji, osobno dla każdego konta. */
+BZS.okresyZDat = function (operacje) {
+  const okresy = {};
+  for (const o of operacje) {
+    const [od, ko] = okresy[o.konto] || [o.data, o.data];
+    okresy[o.konto] = [o.data < od ? o.data : od, o.data > ko ? o.data : ko];
+  }
+  return okresy;
+};
+
+/** Okres z nazwy pliku „..._RRRR-MM-DD_(do_)RRRR-MM-DD...” albo null. */
+BZS.okresZNazwy = function (nazwa) {
+  const m = String(nazwa).match(/(\d{4}-\d{2}-\d{2})_(?:do_)?(\d{4}-\d{2}-\d{2})/);
+  return m ? [m[1], m[2]] : null;
+};
+
+/** Błąd formatu pliku z czytelnym komunikatem dla klienta. */
+BZS.BladFormatu = class BladFormatu extends Error {};

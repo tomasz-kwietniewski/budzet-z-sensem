@@ -1,0 +1,12 @@
+PLN - Account Statement
+Generated: 30 Nov 2026
+Date: 1 Jan 2025 to 31 Dec 2025
+
+Local IBAN/Account Number: 55203000000000000000000005
+Currency: PLN
+
+Transactions:
+Date,Transaction type,Description,Settlement amount,Settlement currency,Original amount,Original currency,Currency rate,Fee description,Fee amount,Fee currency,Balance
+3 Feb 2025,Card payment,"SKLEP POL,POL CARD: null *0000",-12.50,PLN,-12.50,PLN,1.0,,,,0.00
+
+This is a computer-generated document.

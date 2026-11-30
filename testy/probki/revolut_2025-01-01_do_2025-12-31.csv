@@ -1,0 +1,9 @@
+"Konto osobiste (PLN)",,,
+"Numer konta (LT IBAN)",LT000000000000000001,,
+"Wyciąg z transakcjami",,,
+Data,Opis,Kategoria,"Przelew wychodzący/przychodzący",Saldo
+"5 sty 2025",YouTube,Usługodawca,"-15,62 PLN","1,00 PLN"
+---------,,,
+"Konto osobiste (EUR)",,,
+"Wyciąg z transakcjami",,,
+"9 paź 2025",Wymiana,Wymiana,"10,00€","10,00€"

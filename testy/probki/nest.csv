@@ -1,0 +1,9 @@
+Numer rachunku: 44187000000000000000000004
+Właściciel: KOWALSKI JAN
+Historia operacji za okres od 2024-01-01 do 31.12.2025
+Liczba operacji: 2
+Suma uznań: 1000 PLN
+Suma obciążeń: -10 PLN
+Data księgowania,Data operacji,Rodzaj operacji,Kwota,Waluta,Dane kontrahenta,Numer rachunku kontrahenta,Tytuł operacji,Saldo po operacji
+02-02-2025,01-02-2025,Przelewy przychodzące,1000.5,PLN,"KLIENT SA|ul. Prosta 1",00100000000000000000000000,FV 1/2025,1000.5
+03-02-2025,03-02-2025,Przelewy wychodzące,-10,PLN,BIURO,,abonament,990.5
