@@ -40,3 +40,30 @@ BZS.okresZNazwy = function (nazwa) {
 
 /** Błąd formatu pliku z czytelnym komunikatem dla klienta. */
 BZS.BladFormatu = class BladFormatu extends Error {};
+
+/**
+ * Szuka wiersza nagłówka, w którym są wszystkie wymagane kolumny (wyrażenia regularne na nazwę kolumny).
+ * Parsery „z opisu” czytają kolumny po nazwach, nie po pozycjach, więc przestawiona albo dodatkowa
+ * kolumna w eksporcie banku nie psuje odczytu. Zwraca {i, kol: {klucz: indeks albo -1}, nag} albo null.
+ */
+BZS.naglowek = function (wiersze, wymagane, opcjonalne) {
+  for (let i = 0; i < Math.min(wiersze.length, 60); i++) {
+    const nag = (wiersze[i] || []).map((x) => String(x === null || x === undefined ? "" : x).replace(/^﻿/, "").trim());
+    const kol = {};
+    let ok = true;
+    for (const [k, re] of Object.entries(wymagane)) {
+      kol[k] = nag.findIndex((h) => re.test(h));
+      if (kol[k] < 0) { ok = false; break; }
+    }
+    if (!ok) continue;
+    for (const [k, re] of Object.entries(opcjonalne || {})) kol[k] = nag.findIndex((h) => re.test(h));
+    return { i, kol, nag };
+  }
+  return null;
+};
+
+/** Komórka wiersza: liczba bez zmian, tekst przycięty, pusty tekst, gdy kolumny nie ma. */
+BZS.kom = (w, j) => (j === undefined || j < 0 || w[j] === undefined || w[j] === null ? "" : typeof w[j] === "number" ? w[j] : String(w[j]).trim());
+
+/** Konto dla banków, które nie zapisują numeru własnego rachunku: podfolder w wyciagi/ albo nazwa banku. */
+BZS.kontoBezNumeru = (id, nazwa, folder) => (folder ? ["folder:" + folder, `${nazwa} (${folder})`] : [id, nazwa]);

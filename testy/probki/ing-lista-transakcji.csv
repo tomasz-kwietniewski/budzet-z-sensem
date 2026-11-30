@@ -1,0 +1,25 @@
+"Lista transakcji"
+
+"Dokument nr 0000000/0000000"
+"Wygenerowany dnia:";"2026-11-30"
+
+"Dane U¿ytkownika:"
+"JAN KOWALSKI"
+"UL. PROSTA 1"
+"00-000 MIASTO"
+
+"Wybrane rachunki:"
+"Konto Direct";"00 1050 0000 0000 0000 0000 0001";"PLN"
+
+"Zakres dat:";"2026-11-01";"2026-11-30"
+
+"Kwoty transakcji:";"wszystkie"
+
+"Rodzaj transakcji:";"wszystkie"
+
+
+"Data transakcji";"Data ksiêgowania";"Dane kontrahenta";"Tytu³";"Nr rachunku";"Nazwa banku";"Szczegó³y";"Nr transakcji";"Kwota transakcji (waluta rachunku)";"Waluta";"Kwota blokady/zwolnienie blokady";"Waluta";"Kwota p³atnoœci w walucie";"Waluta";"Konto";"Saldo po transakcji";"Waluta";"";""
+2026-11-03;2026-11-04;"SKLEP ABC  LUBLIN";"P³atnoœæ kart¹ 03.11.2026 Nr karty 4246xx1234";"";"";" TR.KART ";"000000000001";-45,10;PLN;;;45,10;PLN;"Konto Direct";1954,90;PLN;;
+2026-11-05;2026-11-05;"ANNA NOWAK UL. KRÓTKA 2";"Zwrot za obiad";"'00100000000000000000000000'";"Bank";" PRZELEW ";"000000000002";120,00;PLN;;;;;"Konto Direct";2074,90;PLN;;
+2026-11-06;;"SKLEP XYZ";"P³atnoœæ kart¹";"";"";" TR.KART ";"";;;-30,00;PLN;;;"Konto Direct";;;;
+"Dokument ma charakter informacyjny"
