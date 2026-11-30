@@ -1,0 +1,8 @@
+# Prawdziwe dane bankowe nigdy w repozytorium - tylko syntetyczne próbki w testy/probki/
+*.csv
+*.xlsx
+!testy/probki/**
+budzet-ustawienia.json
+budzet-reguly.json
+.claude/worktrees/
+node_modules/
