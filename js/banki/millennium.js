@@ -14,7 +14,7 @@ BZS.banki.push({
   czytaj({ tekst, folder }) {
     const wiersze = BZS.csv(tekst, BZS.wykryjSeparator(tekst));
     const n = BZS.naglowek(wiersze, { data: /^Data transakcji$/, obc: /^Obci[aą][zż]enia$/, uzn: /^Uznania$/ },
-      { wlasny: /^Numer rachunku/, rodzaj: /^Rodzaj/, nrb: /^Na konto|Z konta/, kontrahent: /^Odbiorca|Zleceniodawca/, opis: /^Opis$/, waluta: /^Waluta$/ });
+      { wlasny: /^Numer rachunku/, rodzaj: /^Rodzaj/, nrb: /^Na konto|Z konta/, kontrahent: /^Odbiorca|Zleceniodawca/, opis: /^Opis$/, waluta: /^Waluta$/, saldo: /^Saldo$/ });
     if (!n) throw new BZS.BladFormatu("Millennium: nie znalazłem nagłówka z kolumnami Data transakcji, Obciążenia, Uznania.");
     const k = n.kol, operacje = [], konta = {};
     for (const w of wiersze.slice(n.i + 1)) {
@@ -28,7 +28,7 @@ BZS.banki.push({
       const kontrahent = BZS.kom(w, k.kontrahent);
       operacje.push(BZS.op({
         data, kwotaGr, opis: `${kontrahent} ${BZS.kom(w, k.opis)} ${BZS.kom(w, k.rodzaj)}`, kontrahent, konto, kontoNazwa,
-        nrbKontrahenta: BZS.kom(w, k.nrb), waluta: BZS.kom(w, k.waluta) || "PLN", bank: "millennium",
+        nrbKontrahenta: BZS.kom(w, k.nrb), waluta: BZS.kom(w, k.waluta) || "PLN", bank: "millennium", saldoGr: BZS.kwotaGr(BZS.kom(w, k.saldo)),
       }));
     }
     return { konta, operacje, okresy: BZS.okresyZDat(operacje) };

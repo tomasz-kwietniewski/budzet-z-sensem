@@ -19,6 +19,7 @@ BZS.op = function (o) {
     kategoriaBanku: o.kategoriaBanku || "",
     bank: o.bank,
     nierozliczona: !!o.nierozliczona,
+    saldoGr: Number.isFinite(o.saldoGr) ? o.saldoGr : null,
   };
 };
 

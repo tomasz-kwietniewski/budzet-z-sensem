@@ -16,6 +16,9 @@ BZS.WIDOKI = {
   odkladam: { nazwa: "Ile odkładam", rysuj: () => BZS.ui.rysujOdkladam() },
   trend: { nazwa: "Trend", rysuj: () => BZS.ui.rysujTrend() },
   rosnie: { nazwa: "Co rośnie", rysuj: () => BZS.ui.rysujRosnie() },
+  automat: { nazwa: "Z automatu", rysuj: () => BZS.ui.rysujAutomat() },
+  poduszka: { nazwa: "Poduszka", rysuj: () => BZS.ui.rysujPoduszka() },
+  inflacja: { nazwa: "Inflacja", rysuj: () => BZS.ui.rysujInflacja() },
   poprawki: { nazwa: "Do poprawy", rysuj: () => BZS.ui.rysujPoprawki() },
   ustawienia: { nazwa: "Konta i ustawienia", rysuj: () => BZS.ui.rysujUstawienia() },
 };

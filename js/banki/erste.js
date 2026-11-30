@@ -27,10 +27,10 @@ BZS.banki.push({
     const operacje = [];
     for (const w of wiersze.slice(1)) {
       if (w.length < 7) continue;
-      const [, dOp, opis, kontrahent, nrbK, kwota] = w;
+      const [, dOp, opis, kontrahent, nrbK, kwota, saldo] = w;
       operacje.push(BZS.op({
         data: BZS.data(dOp), opis: `${opis} ${kontrahent}`, kontrahent, konto: nrb, kontoNazwa: nazwa,
-        kwotaGr: BZS.kwotaGr(kwota), bank: "erste", nrbKontrahenta: nrbK,
+        kwotaGr: BZS.kwotaGr(kwota), bank: "erste", nrbKontrahenta: nrbK, saldoGr: BZS.kwotaGr(saldo),
       }));
     }
     const od = BZS.data(wiersze[0][1]), ko = BZS.data(wiersze[0][0]);

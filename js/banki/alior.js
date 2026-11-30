@@ -18,7 +18,7 @@ BZS.banki.push({
     const n = BZS.naglowek(wiersze, { data: /^Data (transakcji|księgowania)$/, kwota: /^Kwota/ },
       { kwotaRach: /^Kwota w walucie rachunku$/, nadawca: /^(Nazwa )?nadawc(a|y)$/i, odbiorca: /^(Nazwa )?odbiorc(a|y)$/i,
         tytul: /^Tytuł|^Szczegóły/, opis: /^Opis/, waluta: /^Waluta rachunku$/, walutaOp: /^Waluta/,
-        nrbNad: /rachunku nadawcy/i, nrbOdb: /rachunku odbiorcy/i });
+        nrbNad: /rachunku nadawcy/i, nrbOdb: /rachunku odbiorcy/i, saldo: /^Saldo/ });
     if (!n) throw new BZS.BladFormatu("Alior: nie znalazłem nagłówka z kolumnami Data transakcji i Kwota.");
     const k = n.kol, operacje = [], konta = {};
     for (const w of wiersze.slice(n.i + 1)) {
@@ -32,7 +32,7 @@ BZS.banki.push({
       const kontrahent = kwotaGr < 0 ? BZS.kom(w, k.odbiorca) : BZS.kom(w, k.nadawca);
       operacje.push(BZS.op({
         data, kwotaGr, opis: `${kontrahent} ${BZS.kom(w, k.tytul)} ${BZS.kom(w, k.opis)}`, kontrahent, konto, kontoNazwa,
-        nrbKontrahenta: drugi, waluta: BZS.kom(w, k.waluta >= 0 ? k.waluta : k.walutaOp) || "PLN", bank: "alior",
+        nrbKontrahenta: drugi, waluta: BZS.kom(w, k.waluta >= 0 ? k.waluta : k.walutaOp) || "PLN", bank: "alior", saldoGr: BZS.kwotaGr(BZS.kom(w, k.saldo)),
       }));
     }
     return { konta, operacje, okresy: BZS.okresyZDat(operacje) };

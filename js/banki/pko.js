@@ -43,7 +43,7 @@ BZS.banki.push({
       operacje.push(BZS.op({
         data, kwotaGr, opis: `${kontrahent} ${tytul} ${typ}`, kontrahent, konto, kontoNazwa,
         nrbKontrahenta: d["Rachunek odbiorcy"] || d["Rachunek nadawcy"] || "",
-        waluta: BZS.kom(w, k.waluta) || "PLN", bank: "pko",
+        waluta: BZS.kom(w, k.waluta) || "PLN", bank: "pko", saldoGr: BZS.kwotaGr(BZS.kom(w, k.saldo)),
       }));
     }
     const m = String(nazwa).match(/(\d{2})\.(\d{2})\.(\d{4})\s*-\s*(\d{2})\.(\d{2})\.(\d{4})/);

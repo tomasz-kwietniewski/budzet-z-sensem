@@ -37,10 +37,13 @@ BZS.ui.start = async function () {
           <li><b>Pekao</b>: Historia operacji, wybierz okres, eksport do CSV (z kategoriami).</li>
           <li><b>Erste (dawny Santander)</b>: Historia rachunku, eksport CSV.</li>
           <li><b>Nest Bank, ZEN, Revolut</b>: historia lub zestawienie w CSV.</li>
+          <li><b>PKO BP, ING, Millennium, Alior</b>: historia operacji, eksport do CSV. <b>BNP Paribas</b>: zestawienie operacji w XLSX.
+            Te formaty znamy z opisów: gdy plik się nie wczyta, narzędzie przejdzie do wskazania kolumn.</li>
           <li><b>Inny bank</b>: pobierz CSV albo XLSX. Narzędzie poprosi o wskazanie kolumn i zapamięta ten układ.</li>
         </ul>
         <p>Najlepiej pobierz 12 miesięcy, nie 3: inaczej wypadną ubezpieczenia, wakacje i prezenty. Nakładające się okresy
-          nie szkodzą, nowszy plik wygrywa.</p></details>
+          nie szkodzą, nowszy plik wygrywa. Dwa konta z banku, którego plik nie podaje numeru rachunku (np. PKO BP)?
+          Wrzuć je do osobnych podfolderów w <i>wyciagi</i>.</p></details>
       <p class="stopka">Narzędzie otwarte i bezpłatne, bez wsparcia technicznego. Pokazuje liczby, niczego nie rekomenduje.
         Model podziału budżetu z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.</p>
     </div>`;

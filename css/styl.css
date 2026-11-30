@@ -148,3 +148,4 @@ tr.ty td { background: var(--wypuk); font-weight: 700; }
 .pod-inline { color: var(--tekst-3); font-size: 12px; font-weight: 400; }
 .siatka.rowna { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 820px) { .siatka.rowna { grid-template-columns: minmax(0, 1fr); } }
+.lista-regul { max-height: 40vh; overflow-y: auto; border: 1px solid var(--linia); border-radius: 8px; padding: 0 10px; margin: 8px 0; }

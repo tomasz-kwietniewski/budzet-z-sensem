@@ -34,9 +34,11 @@ BZS.ui.rysujUstawienia = function () {
     <section class="karta"><h3>Pliki z banków</h3><ul class="pliki">${s.import.pliki.map((p) => `<li><b>${ui.esc(p.sciezka)}</b>:
       ${ui.esc(p.bank.startsWith("wlasny:") ? p.bank.slice(7) + " (układ opisany przez Ciebie)" : (BZS.banki.find((b) => b.id === p.bank) || { nazwa: p.bank }).nazwa)}, operacji: ${p.operacje.length}</li>`).join("") || `<li class="pusto">Brak.</li>`}</ul>
       ${u.formaty.length ? `<p>Opisane formaty: ${u.formaty.map((f, i) => `${ui.esc(f.nazwa)} <button type="button" class="przycisk maly" data-usun-format="${i}">usuń</button>`).join(", ")}</p>` : ""}</section>
+    ${ui.sekcjaRegul()}
     <section class="karta"><h3>Zapis i próg</h3>
-      <label class="pole">Duży jednorazowy wpływ od (zł): <input type="number" id="prog" min="500" step="500" value="${Math.round((u.prog || 500000) / 100)}"></label>
-      <p class="pod">Taki wpływ (np. sprzedaż samochodu, darowizna) trafi do „Do poprawy” z propozycją „poza budżetem”, żeby nie zawyżał wpływów.</p>
+      <label class="pole">Duży jednorazowy wpływ albo wydatek od (zł): <input type="number" id="prog" min="500" step="500" value="${Math.round((u.prog || 500000) / 100)}"></label>
+      <p class="pod">Taka nieregularna operacja (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny) trafi do „Do poprawy”:
+        zdecydujesz, czy liczyć ją w budżecie, czy „poza budżetem”, żeby jednorazowa kwota nie zniekształcała obrazu.</p>
       <div class="przyciski">
         <button type="button" class="przycisk" id="pobierz-ust">Zapisz ustawienia do pliku</button>
         <label class="przycisk">Wczytaj ustawienia z pliku<input type="file" id="wczytaj-ust" accept=".json" hidden></label></div></section>`;
@@ -57,6 +59,72 @@ BZS.ui.rysujUstawienia = function () {
     catch (e) { ui.komunikat(e.message); }
   };
   ui.podepnijKreatory(t);
+  ui.podepnijReguly(t);
+};
+
+/** Sekcja „Reguły”: lista z usuwaniem, eksport z podglądem i filtrem rachunków, import z listą różnic. */
+BZS.ui.sekcjaRegul = function () {
+  const ui = BZS.ui, s = BZS.stan, u = s.ustawienia;
+  const twoje = u.reguly.filter((r) => r.zrodlo !== "import"), zImportu = u.reguly.length - twoje.length;
+  const wiersz = (r) => `<li><span>${ui.esc(BZS.opisKlucza(r.klucz))}: <b>${ui.esc(r.kategoria)}</b>${r.zrodlo === "import" ? " <small>(z importu)</small>" : ""}</span>
+    <button type="button" class="przycisk maly" data-usun-regule="${u.reguly.indexOf(r)}">usuń</button></li>`;
+  return `<section class="karta"><h3>Reguły</h3>
+    <p class="pod">Twoje reguły: ${twoje.length}, z importu: ${zImportu}. Reguła powstaje, gdy wybierasz kategorię z zaznaczonym „Zapamiętaj”.
+      Możesz je wyeksportować (np. dla doradcy albo na drugi komputer) i wczytać cudze; Twoja reguła zawsze wygrywa z zaimportowaną.</p>
+    ${u.reguly.length ? `<details><summary>Pokaż reguły</summary><ul class="zrobione">${u.reguly.map(wiersz).join("")}</ul></details>` : ""}
+    ${s.konfliktyRegul && s.konfliktyRegul.length ? `<p><b>Nie zaimportowano</b> (masz własną regułę z inną kategorią):</p><ul>${s.konfliktyRegul.map((k) =>
+      `<li>${ui.esc(k.opis)}: Twoja „${ui.esc(k.twoja)}”, w pliku „${ui.esc(k.zPliku)}”</li>`).join("")}</ul>` : ""}
+    <div class="przyciski">
+      <button type="button" class="przycisk" id="eksport-regul" ${twoje.length ? "" : "disabled"}>Eksportuj reguły</button>
+      <label class="przycisk">Importuj reguły<input type="file" id="import-regul" accept=".json" hidden></label></div></section>`;
+};
+
+BZS.ui.podepnijReguly = function (t) {
+  const ui = BZS.ui, s = BZS.stan, u = s.ustawienia;
+  for (const b of t.querySelectorAll("[data-usun-regule]")) b.onclick = () => {
+    const zrzut = ui.zrzut(), [r] = u.reguly.splice(+b.dataset.usunRegule, 1);
+    ui.zmianaUstawien();
+    ui.komunikat(`Usunięto regułę: ${BZS.opisKlucza(r.klucz)}`, () => ui.przywroc(zrzut));
+  };
+  const eks = ui.$("#eksport-regul");
+  if (eks) eks.onclick = () => ui.oknoEksportuRegul();
+  ui.$("#import-regul").onchange = async (e) => {
+    try {
+      const zrzut = ui.zrzut();
+      const w = BZS.importujReguly(u, JSON.parse(await e.target.files[0].text()));
+      s.konfliktyRegul = w.konflikty;
+      ui.zmianaUstawien();
+      ui.komunikat(`Reguły: dodane ${w.dodane}, zastąpione ${w.zastapione}, pominięte (masz własne) ${w.konflikty.length}.`, () => ui.przywroc(zrzut));
+    } catch (err) { ui.komunikat(err instanceof SyntaxError ? "To nie jest plik JSON." : err.message); }
+  };
+};
+
+/** Okno eksportu: lista reguł do odhaczenia i opcja pominięcia reguł po numerze rachunku. */
+BZS.ui.oknoEksportuRegul = function () {
+  const ui = BZS.ui, u = BZS.stan.ustawienia, d = ui.$("#okno-kategorii");
+  const lista = BZS.regulyDoEksportu(u);
+  d.innerHTML = `<form method="dialog" class="okno">
+    <h2>Eksport reguł</h2>
+    <p class="pod">Plik zawiera tylko reguły i przypisania kategorii do części budżetu: bez kwot, dat, opisów operacji i Twoich numerów kont.
+      Reguła po numerze rachunku odbiorcy może jednak wskazywać osobę prywatną (np. przelewy do znajomych), dlatego takie domyślnie pomijamy.</p>
+    <label class="wybor"><input type="checkbox" name="bezNrb" checked> Pomiń reguły po numerze rachunku</label>
+    <div class="lista-regul">${lista.map((r, i) => `<label class="wybor"><input type="checkbox" name="r" value="${i}" data-nrb="${r.klucz.nrb ? 1 : 0}" checked>
+      ${ui.esc(BZS.opisKlucza(r.klucz))}: ${ui.esc(r.kategoria)}</label>`).join("")}</div>
+    <div class="przyciski"><button value="anuluj" type="submit" class="przycisk" formnovalidate>Anuluj</button>
+      <button value="zapisz" type="submit" class="przycisk glowny">Zapisz plik</button></div></form>`;
+  const f = d.querySelector("form");
+  const odswiez = () => { for (const c of f.querySelectorAll("input[name=r]")) c.closest("label").hidden = f.bezNrb.checked && c.dataset.nrb === "1"; };
+  f.bezNrb.onchange = odswiez;
+  odswiez();
+  d.onclose = () => {
+    if (d.returnValue !== "zapisz") return;
+    const wybrane = new Set([...f.querySelectorAll("input[name=r]:checked")].map((c) => +c.value));
+    const dane = BZS.eksportujReguly(u, { wybrane, bezNrb: f.bezNrb.checked });
+    BZS.pobierz(BZS.PLIK_REGUL, JSON.stringify(dane, null, 1));
+    ui.komunikat(`Zapisano reguł: ${dane.reguly.length} (plik ${BZS.PLIK_REGUL}).`);
+  };
+  d.returnValue = "";
+  d.showModal();
 };
 
 /** Kreator kolumn dla jednego nierozpoznanego pliku. */

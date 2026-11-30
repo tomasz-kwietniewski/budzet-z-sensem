@@ -20,11 +20,11 @@ BZS.banki.push({
     const operacje = [];
     for (const w of BZS.csv(linie.slice(start + 1).join("\n"), ",")) {
       if (w.length < 8 || !w[0].trim()) continue;
-      const [, dOp, rodzaj, kwota, waluta, kontrahentSur, nrbK, tytul] = w;
+      const [, dOp, rodzaj, kwota, waluta, kontrahentSur, nrbK, tytul, saldo] = w;
       const kontrahent = BZS.normalizuj(kontrahentSur.replace(/\|/g, " "));
       operacje.push(BZS.op({
         data: BZS.data(dOp), opis: `${kontrahent} ${tytul} ${rodzaj}`, kontrahent, konto: nrb, kontoNazwa: nazwa,
-        kwotaGr: BZS.kwotaGr(kwota), waluta: waluta.trim() || "PLN", bank: "nest", nrbKontrahenta: nrbK,
+        kwotaGr: BZS.kwotaGr(kwota), waluta: waluta.trim() || "PLN", bank: "nest", nrbKontrahenta: nrbK, saldoGr: BZS.kwotaGr(saldo),
       }));
     }
     const okresy = BZS.okresyZDat(operacje);

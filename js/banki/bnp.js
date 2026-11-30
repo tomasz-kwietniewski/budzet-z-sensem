@@ -13,7 +13,7 @@ BZS.banki.push({
   czytaj({ wiersze, folder }) {
     const n = BZS.naglowek(wiersze, { data: /^Data transakcji$/, kwota: /^Kwota$/, odrz: /^Data odrzucenia$/, produkt: /^Produkt$/ },
       { dataKs: /^Data zaksięgowania$/, waluta: /^Waluta$/, nadawca: /^Nadawca$/, odbiorca: /^Odbiorca$/, opis: /^Opis$/,
-        typ: /^Typ transakcji$/, status: /^Status$/ });
+        typ: /^Typ transakcji$/, status: /^Status$/, saldo: /^Saldo po transakcji$/ });
     if (!n) throw new BZS.BladFormatu("BNP Paribas: nie znalazłem nagłówka z kolumnami Data transakcji, Kwota, Produkt.");
     const k = n.kol, operacje = [], konta = {};
     for (const w of wiersze.slice(n.i + 1)) {
@@ -30,7 +30,7 @@ BZS.banki.push({
       const opis = `${kontrahent} ${BZS.kom(w, k.opis)} ${BZS.kom(w, k.typ)}`;
       operacje.push(BZS.op({
         data, kwotaGr, opis, kontrahent, konto, kontoNazwa, nrbKontrahenta: BZS.nrbZOpisu(opis, nr),
-        waluta: BZS.kom(w, k.waluta) || "PLN", bank: "bnp", nierozliczona: k.dataKs >= 0 && BZS.kom(w, k.dataKs) === "",
+        waluta: BZS.kom(w, k.waluta) || "PLN", bank: "bnp", saldoGr: BZS.kwotaGr(BZS.kom(w, k.saldo)), nierozliczona: k.dataKs >= 0 && BZS.kom(w, k.dataKs) === "",
       }));
     }
     return { konta, operacje, okresy: BZS.okresyZDat(operacje) };

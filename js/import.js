@@ -16,16 +16,18 @@ BZS.folderPliku = function (sciezka) {
  * pliki: [{nazwa, sciezka?, bytes: Uint8Array, zmieniony?: number}]
  * formaty: opisy formatów z kreatora kolumn (ustawienia.formaty)
  * Zwraca {pliki: [{nazwa, sciezka, bank, konta, operacje, okresy, zmieniony}], bledy: [{nazwa, tekst}],
- *          nieznane: [{nazwa, sciezka, wiersze}]}.
+ *          nieznane: [{nazwa, sciezka, wiersze}], gus: tabela wskaźników cen z pliku GUS albo null}.
  */
 BZS.importuj = async function (pliki, formaty) {
-  const wynik = { pliki: [], bledy: [], nieznane: [] };
+  const wynik = { pliki: [], bledy: [], nieznane: [], gus: null };
   for (const p of pliki) {
     const sciezka = p.sciezka || p.nazwa;
     try {
       let tekst = null, wiersze = null;
       if (BZS.czyXlsx(p.bytes)) wiersze = await BZS.czytajXlsx(p.bytes);
       else tekst = BZS.dekoduj(p.bytes);
+      // plik GUS ze wskaźnikami cen (do widoku „Inflacja”), nie wyciąg
+      if (tekst && BZS.czyPlikGus && BZS.czyPlikGus(tekst)) { wynik.gus = BZS.tabelaZGus(tekst); continue; }
       const wejscie = { tekst, wiersze, nazwa: p.nazwa, folder: BZS.folderPliku(sciezka) };
       const bank = BZS.banki.find((b) => b.rozpoznaj(wejscie));
       let odczyt = null, idBanku = "";

@@ -12,7 +12,7 @@ BZS.banki.push({
   czytaj({ tekst, folder }) {
     const wiersze = BZS.csv(tekst, ";");
     const n = BZS.naglowek(wiersze, { data: /^Data transakcji$/, kontrahent: /^Dane kontrahenta$/, tytul: /^Tytuł$/, kwota: /^Kwota transakcji/ },
-      { nrb: /^Nr rachunku$/, szczegoly: /^Szczegóły$/, kategoria: /^Kategoria$/ });
+      { nrb: /^Nr rachunku$/, szczegoly: /^Szczegóły$/, kategoria: /^Kategoria$/, saldo: /^Saldo po transakcji$/ });
     if (!n) throw new BZS.BladFormatu("ING: nie znalazłem nagłówka z kolumnami Data transakcji, Dane kontrahenta, Tytuł, Kwota transakcji.");
     const k = n.kol;
     const iWaluty = n.nag.findIndex((h, i) => i > k.kwota && /^Waluta$/.test(h));
@@ -28,7 +28,7 @@ BZS.banki.push({
       operacje.push(BZS.op({
         data, kwotaGr, opis: `${kontrahent} ${BZS.kom(w, k.tytul)} ${BZS.kom(w, k.szczegoly)}`, kontrahent, konto, kontoNazwa,
         nrbKontrahenta: String(BZS.kom(w, k.nrb)).replace(/^'/, ""), waluta: BZS.kom(w, iWaluty) || "PLN",
-        kategoriaBanku: BZS.kom(w, k.kategoria), bank: "ing",
+        kategoriaBanku: BZS.kom(w, k.kategoria), bank: "ing", saldoGr: BZS.kwotaGr(BZS.kom(w, k.saldo)),
       }));
     }
     return { konta: { [konto]: kontoNazwa }, operacje, okresy: BZS.okresyZDat(operacje) };

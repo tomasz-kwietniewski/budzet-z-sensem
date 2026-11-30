@@ -23,6 +23,10 @@ BZS.procent = function (x, miejsca) {
 BZS.MIESIACE = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień",
   "październik", "listopad", "grudzień"];
 BZS.nazwaMiesiaca = (m) => BZS.MIESIACE[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+BZS.MIESIACE_D = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września",
+  "października", "listopada", "grudnia"];
+/** Miesiąc w dopełniaczu: „z października 2026”. */
+BZS.miesiacaD = (m) => BZS.MIESIACE_D[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
 
 /** Odmiana po liczebniku: odmiana(5, "miesiąc", "miesiące", "miesięcy") daje „5 miesięcy”. */
 BZS.odmiana = function (n, jeden, kilka, wiele) {
