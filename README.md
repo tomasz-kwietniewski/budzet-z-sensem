@@ -30,7 +30,15 @@ jako plik i wczytujesz następnym razem razem z wyciągami.
 | Pekao | Lista operacji (CSV, z kategoriami) | sprawdzony |
 | Erste (dawny Santander) | historia rachunku (CSV, średniki albo przecinki) | sprawdzony |
 | Nest Bank, ZEN, Revolut | historia / zestawienie (CSV) | sprawdzone |
+| PKO BP | iPKO „Zestawienie operacji” (CSV) | z opisu, niesprawdzony |
+| ING | „Lista transakcji” (CSV) | z opisu, niesprawdzony |
+| Millennium | historia transakcji (CSV) | z opisu, niesprawdzony |
+| Alior | historia operacji (CSV) | z opisu, niesprawdzony |
+| BNP Paribas | „Zestawienie operacji” (XLSX) | z opisu, niesprawdzony |
 | Inny bank | CSV albo XLSX | wskazujesz kolumny raz, narzędzie zapamięta układ |
+
+„Z opisu” znaczy: format znany z publicznych opisów, ale jeszcze nie z prawdziwego pliku klienta.
+Jeśli plik takiego banku się nie wczyta, narzędzie przejdzie do kreatora kolumn.
 
 Najlepiej pobierz 12 miesięcy, nie 3, żeby w wyniku były też ubezpieczenia, wakacje i prezenty.
 Nakładające się okresy nie szkodzą: dla każdego konta nowszy plik zastępuje starszy w swoim okresie.
@@ -45,7 +53,9 @@ np. `wyciagi/pko-glowne` i `wyciagi/pko-oszczednosci`.
   odbiorcy). Gdy wybierasz kategorię z zaznaczonym **Zapamiętaj**, powstaje reguła dla odbiorcy albo
   sprzedawcy, która działa wstecz i naprzód.
 - **Do poprawy**: operacje bez kategorii, przelewy, których drugiego konta nie znam, duże jednorazowe
-  wpływy (propozycja „poza budżetem”, żeby np. sprzedaż samochodu nie zawyżała wpływów).
+  wpływy i wydatki (od 5 000 zł, nieregularne). Przy nich decydujesz: zostawić w budżecie
+  (np. wakacje to wydatek nieregularny) albo „poza budżetem” (np. sprzedaż samochodu, darowizna dla
+  rodziny, wkład własny), żeby jednorazowa kwota nie zniekształcała obrazu.
 - **Zen budżet**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
   zobowiązania 60%, emerytura, wydatki nieregularne, cele długoterminowe i zachcianki po 10%.
   Przypisanie kategorii do części zmienisz w ustawieniach (np. abonament: rachunek czy zachcianka).
