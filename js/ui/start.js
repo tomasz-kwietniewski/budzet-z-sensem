@@ -32,6 +32,7 @@ BZS.ui.start = async function () {
           <p>Przykładowy budżet fikcyjnej rodziny: 14 miesięcy z dwóch banków. Nic nie trzeba pobierać.</p>
           <button type="button" class="przycisk" id="demo">Zobacz na przykładowych danych</button></div>
       </div>
+      ${ui.zachetaAI()}
       <details class="jak"><summary>Jak pobrać plik z banku</summary>
         <ul>
           <li><b>mBank</b>: Historia, zaznacz wszystkie rachunki, wybierz okres, <i>Eksportuj listę</i> (CSV). To „Lista operacji” z kategoriami.</li>
@@ -106,3 +107,17 @@ BZS.ui.stanSieci = function () {
 };
 addEventListener("online", () => BZS.ui.stanSieci());
 addEventListener("offline", () => BZS.ui.stanSieci());
+
+/** Zachęta do samodzielnych zmian z asystentem AI (instrukcja krok po kroku w README). */
+BZS.ui.zachetaAI = function () {
+  return `<section class="zaufanie zacheta" aria-label="Dopasuj narzędzie do siebie">
+    <h2>Dopasuj narzędzie do siebie</h2>
+    <p>Brakuje Twojego banku, chcesz innej zakładki albo własnego podziału budżetu? Zmień to sam. Narzędzie jest otwarte,
+      a programować nie trzeba: wystarczy asystent AI, który pracuje na plikach, np. <b>Claude Code</b>, <b>Codex</b>
+      albo <b>Gemini CLI</b>. Pobierasz narzędzie na komputer, otwierasz folder w asystencie i piszesz zwykłymi słowami,
+      co ma się zmienić. Asystent dostaje gotową instrukcję o budowie narzędzia (plik <i>AGENTS.md</i>).</p>
+    <p class="przyciski-lewo"><a class="przycisk" href="${BZS.ADRES_KODU}#z-asystentem-ai" target="_blank" rel="noopener">Jak to zrobić krok po kroku</a>
+      ${location.protocol === "file:" ? "" : `<a class="przycisk" href="${BZS.ADRES_ZIP}">Pobierz na komputer (ZIP)</a>`}</p>
+    <p class="pod">Asystentowi nie dawaj prawdziwych wyciągów: do opisu formatu banku służy przycisk, który zamienia dane na losowe znaki.</p>
+  </section>`;
+};

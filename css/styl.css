@@ -167,3 +167,4 @@ a.przycisk { text-decoration: none; color: inherit; }
 .stan-sieci { font-weight: 600; }
 .stan-sieci[hidden] { display: none; }
 #pasek .stan-sieci { display: block; font-size: 12.5px; }
+.zacheta { border-left-color: var(--odlozone); }

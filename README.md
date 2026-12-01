@@ -16,8 +16,11 @@ przeglądarce wysłać z niej żadnych danych.
 Pokazuje liczby, niczego nie rekomenduje. Podział wpływu porównuje ze wzorcem 60/20/10/10
 z poradnika [Finanse z sensem](https://finansezsensem.pl/).
 
-> Wersja otwarta, bez wsparcia technicznego. Możesz ją dowolnie zmieniać (licencja MIT), także z pomocą
-> asystenta AI: zobacz [Dopasuj narzędzie do siebie](#dopasuj-narzędzie-do-siebie).
+> **Śmiało dopasuj je do siebie.** Narzędzie jest otwarte (licencja MIT) i możesz je zmieniać, jak chcesz:
+> dodać swój bank, nową zakładkę, własny podział budżetu. Programować nie trzeba. Wystarczy asystent AI,
+> który pracuje na plikach, np. Claude Code, Codex albo Gemini CLI: piszesz mu zwykłymi słowami, co
+> zmienić, a instrukcję o narzędziu dostaje z pliku [AGENTS.md](AGENTS.md). Jak zacząć, opisuje
+> [Dopasuj narzędzie do siebie](#dopasuj-narzędzie-do-siebie). Wersja bez wsparcia technicznego.
 
 ## Jak zacząć
 
