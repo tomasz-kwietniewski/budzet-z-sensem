@@ -10,6 +10,7 @@ BZS.ui.start = async function () {
   const folder = BZS.mozeFolder();
   el.innerHTML = `
     <div class="powitanie">
+      <a class="marka-nad" href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>
       <h1>Budżet z sensem</h1>
       <p class="lead">Twój budżet domowy z plików, które pobierasz z banku. Wszystko liczy się w tej przeglądarce:
         wyciągi i ustawienia nie opuszczają Twojego komputera, a strona nie ma jak ich wysłać.</p>

@@ -22,7 +22,7 @@ BZS.ui.rysujPoduszka = function () {
       <div class="czesc"><span class="gn">Koszty stałe (część „Stałe zobowiązania”)</span><span class="gk">${ui.esc(BZS.zl(d.staleMies))}</span>
         <span class="tor"><span class="wyp" style="width:${udzial * 100}%"></span></span>
         <span class="gp">To trzeba zapłacić także wtedy, gdy wpływy staną: mieszkanie, rachunki, jedzenie, raty. Na tej kwocie opiera się poduszka.</span></div>
-      <p class="pod">Co jest kosztem stałym, decyduje przypisanie kategorii do części zen budżetu (zakładka „Konta i ustawienia”).</p>
+      <p class="pod">Co jest kosztem stałym, decyduje przypisanie kategorii do części budżetu (zakładka „Konta i ustawienia”).</p>
     </section>
     <section class="karta">
       <h3>Fundusz wydatków nieregularnych</h3>

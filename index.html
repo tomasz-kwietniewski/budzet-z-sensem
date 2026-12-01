@@ -6,13 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="description" content="Budżet domowy z plików z banku, liczony w przeglądarce. Dane nie opuszczają komputera.">
 <title>Budżet z sensem</title>
-<link rel="stylesheet" href="css/styl.css?v=1.1.1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styl.css?v=1.2.0">
 </head>
 <body>
 <main id="start" class="start"></main>
 <div id="aplikacja" hidden>
   <header class="gora">
-    <div class="logo">Budżet z sensem</div>
+    <div class="logo">Budżet z sensem <a class="marka" href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a></div>
     <div class="pasek" id="pasek"></div>
     <nav class="zakladki" id="zakladki" role="tablist" aria-label="Widoki"></nav>
   </header>
@@ -21,49 +22,49 @@
 <div id="komunikat" class="komunikat" role="status" hidden></div>
 <dialog id="okno-kategorii"></dialog>
 <input type="file" id="wybor-plikow" multiple accept=".csv,.xlsx,.txt,.json" hidden>
-<script src="js/rdzen.js?v=1.1.1"></script>
-<script src="js/wejscie.js?v=1.1.1"></script>
-<script src="js/xlsx.js?v=1.1.1"></script>
-<script src="js/operacja.js?v=1.1.1"></script>
-<script src="js/banki/mbank.js?v=1.1.1"></script>
-<script src="js/banki/pekao.js?v=1.1.1"></script>
-<script src="js/banki/erste.js?v=1.1.1"></script>
-<script src="js/banki/nest.js?v=1.1.1"></script>
-<script src="js/banki/zen.js?v=1.1.1"></script>
-<script src="js/banki/revolut.js?v=1.1.1"></script>
-<script src="js/banki/pko.js?v=1.1.1"></script>
-<script src="js/banki/ing.js?v=1.1.1"></script>
-<script src="js/banki/millennium.js?v=1.1.1"></script>
-<script src="js/banki/bnp.js?v=1.1.1"></script>
-<script src="js/banki/alior.js?v=1.1.1"></script>
-<script src="js/import.js?v=1.1.1"></script>
-<script src="js/format-wlasny.js?v=1.1.1"></script>
-<script src="js/scalanie.js?v=1.1.1"></script>
-<script src="dane/kategorie.js?v=1.1.1"></script>
-<script src="js/konta.js?v=1.1.1"></script>
-<script src="js/uczenie.js?v=1.1.1"></script>
-<script src="js/klasyfikacja.js?v=1.1.1"></script>
-<script src="js/agregaty.js?v=1.1.1"></script>
-<script src="js/analizy.js?v=1.1.1"></script>
-<script src="dane/inflacja-gus.js?v=1.1.1"></script>
-<script src="js/inflacja.js?v=1.1.1"></script>
-<script src="js/powtarzalne.js?v=1.1.1"></script>
-<script src="js/reguly-wymiana.js?v=1.1.1"></script>
-<script src="js/przechowywanie.js?v=1.1.1"></script>
-<script src="js/demo.js?v=1.1.1"></script>
-<script src="js/ui/wspolne.js?v=1.1.1"></script>
-<script src="js/ui/wykres.js?v=1.1.1"></script>
-<script src="js/ui/start.js?v=1.1.1"></script>
-<script src="js/ui/widok-miesiac.js?v=1.1.1"></script>
-<script src="js/ui/widok-zen.js?v=1.1.1"></script>
-<script src="js/ui/widok-odkladam.js?v=1.1.1"></script>
-<script src="js/ui/widok-trend.js?v=1.1.1"></script>
-<script src="js/ui/widok-rosnie.js?v=1.1.1"></script>
-<script src="js/ui/widok-automat.js?v=1.1.1"></script>
-<script src="js/ui/widok-poduszka.js?v=1.1.1"></script>
-<script src="js/ui/widok-inflacja.js?v=1.1.1"></script>
-<script src="js/ui/do-poprawy.js?v=1.1.1"></script>
-<script src="js/ui/ustawienia.js?v=1.1.1"></script>
-<script src="js/ui/aplikacja.js?v=1.1.1"></script>
+<script src="js/rdzen.js?v=1.2.0"></script>
+<script src="js/wejscie.js?v=1.2.0"></script>
+<script src="js/xlsx.js?v=1.2.0"></script>
+<script src="js/operacja.js?v=1.2.0"></script>
+<script src="js/banki/mbank.js?v=1.2.0"></script>
+<script src="js/banki/pekao.js?v=1.2.0"></script>
+<script src="js/banki/erste.js?v=1.2.0"></script>
+<script src="js/banki/nest.js?v=1.2.0"></script>
+<script src="js/banki/zen.js?v=1.2.0"></script>
+<script src="js/banki/revolut.js?v=1.2.0"></script>
+<script src="js/banki/pko.js?v=1.2.0"></script>
+<script src="js/banki/ing.js?v=1.2.0"></script>
+<script src="js/banki/millennium.js?v=1.2.0"></script>
+<script src="js/banki/bnp.js?v=1.2.0"></script>
+<script src="js/banki/alior.js?v=1.2.0"></script>
+<script src="js/import.js?v=1.2.0"></script>
+<script src="js/format-wlasny.js?v=1.2.0"></script>
+<script src="js/scalanie.js?v=1.2.0"></script>
+<script src="dane/kategorie.js?v=1.2.0"></script>
+<script src="js/konta.js?v=1.2.0"></script>
+<script src="js/uczenie.js?v=1.2.0"></script>
+<script src="js/klasyfikacja.js?v=1.2.0"></script>
+<script src="js/agregaty.js?v=1.2.0"></script>
+<script src="js/analizy.js?v=1.2.0"></script>
+<script src="dane/inflacja-gus.js?v=1.2.0"></script>
+<script src="js/inflacja.js?v=1.2.0"></script>
+<script src="js/powtarzalne.js?v=1.2.0"></script>
+<script src="js/reguly-wymiana.js?v=1.2.0"></script>
+<script src="js/przechowywanie.js?v=1.2.0"></script>
+<script src="js/demo.js?v=1.2.0"></script>
+<script src="js/ui/wspolne.js?v=1.2.0"></script>
+<script src="js/ui/wykres.js?v=1.2.0"></script>
+<script src="js/ui/start.js?v=1.2.0"></script>
+<script src="js/ui/widok-miesiac.js?v=1.2.0"></script>
+<script src="js/ui/widok-zen.js?v=1.2.0"></script>
+<script src="js/ui/widok-odkladam.js?v=1.2.0"></script>
+<script src="js/ui/widok-trend.js?v=1.2.0"></script>
+<script src="js/ui/widok-rosnie.js?v=1.2.0"></script>
+<script src="js/ui/widok-automat.js?v=1.2.0"></script>
+<script src="js/ui/widok-poduszka.js?v=1.2.0"></script>
+<script src="js/ui/widok-inflacja.js?v=1.2.0"></script>
+<script src="js/ui/do-poprawy.js?v=1.2.0"></script>
+<script src="js/ui/ustawienia.js?v=1.2.0"></script>
+<script src="js/ui/aplikacja.js?v=1.2.0"></script>
 </body>
 </html>

@@ -29,15 +29,17 @@ Odpowiadaj mu po polsku, prostymi słowami.
    otwarta z dysku przez `file://`). Wszystko w przestrzeni nazw `BZS`.
 4. **Logika bez DOM.** Pliki `js/` poza `js/ui/` nie mogą dotykać `document` - testy ładują je w Node.
 5. **Kwoty w groszach** (liczby całkowite), daty jako tekst `RRRR-MM-DD`.
-6. **Kolory**: bez zestawień czerwony/zielony/brązowy (część użytkowników to daltoniści). Paleta w `css/styl.css`:
-   niebieski wpływy, bursztyn wydatki, róż odłożone. Kolor nigdy nie jest jedynym nośnikiem informacji.
+6. **Kolory i marka**: wygląd w barwach Finanse z sensem (paleta „len i miedź”, fonty Bricolage Grotesque i Archivo
+   z folderu `fonts/`, licencja SIL OFL obok). Zieleń marki tylko na przyciskach, linkach i nagłówkach. Dane na wykresach:
+   bez zestawień czerwony/zielony/brązowy (część użytkowników to daltoniści): niebieski wpływy, bursztyn wydatki,
+   róż odłożone. Kolor nigdy nie jest jedynym nośnikiem informacji. Tekst co najmniej 4,5:1 do tła (WCAG AA).
 7. **Teksty po polsku**, tylko krótki dywiz `-`, bez strzałek i wielokropków. Narzędzie pokazuje liczby,
    niczego nie rekomenduje (edukacja, nie doradztwo).
 
 ## Układ
 
 - `index.html` - jedyna strona; kolejność `<script>` to kolejność ładowania (testy czytają ją stąd).
-  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.1.0`), żeby przeglądarka nie łączyła nowych plików
+  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.2.0`), żeby przeglądarka nie łączyła nowych plików
   ze starymi z pamięci podręcznej. Nowy plik dopisz z tym samym dopiskiem; przy wydaniu podbij `BZS.WERSJA`
   w `js/rdzen.js` i wszystkie `?v=` naraz.
 - `js/wejscie.js` (kodowanie, CSV, kwoty, daty), `js/xlsx.js` (czytnik XLSX), `js/operacja.js` (model).
@@ -76,7 +78,7 @@ trafiają do `ustawienia.kategorieWlasne` jako `{nazwa: grupa}`, a grupa „Przy
 wszystkich: `BZS.GRUPY` (wydatki) albo `BZS.PRZYCHODY` (wpływy) w `dane/kategorie.js`. Nowa kategoria wydatku trafia
 domyślnie do części „Stałe zobowiązania”; inną część ustaw w `BZS.CZESC_DOMYSLNA` (tamże).
 
-## Przepis: zmień wzorzec zen budżetu
+## Przepis: zmień wzorzec podziału budżetu (wewnętrznie „zen”)
 
 Wzorzec to `BZS.WZORZEC` w `dane/kategorie.js` (kolejność jak `BZS.CZESCI`, suma 100). Zaktualizuj też opisy
 z liczbami 60/20/10/10 w `js/ui/widok-zen.js` i w `README.md`. Stare nazwy części z zapisanych ustawień

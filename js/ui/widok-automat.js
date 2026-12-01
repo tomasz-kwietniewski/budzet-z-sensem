@@ -1,4 +1,4 @@
-// Widok „Z automatu”: płatności powtarzalne z kosztem miesięcznym i rocznym, częścią zen i ostatnią płatnością.
+// Widok „Z automatu”: płatności powtarzalne z kosztem miesięcznym i rocznym, częścią budżetu i ostatnią płatnością.
 "use strict";
 
 BZS.ui.rysujAutomat = function () {

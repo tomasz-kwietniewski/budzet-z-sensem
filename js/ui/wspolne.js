@@ -66,7 +66,7 @@ BZS.ui.wybierzKategorie = function (op) {
     <details class="nowa-kategoria"><summary>Nie ma pasującej? Dodaj nową kategorię</summary>
       <label class="pole">Nazwa <input name="nowaNazwa" maxlength="40" placeholder="np. Zwierzęta"></label>
       <label class="pole">W grupie <select name="nowaGrupa">${BZS.ui.opcjeGrup(op.kwotaGr > 0 ? BZS.GRUPA_PRZYCHODOW : BZS.grupaKategorii(op.kategoria, BZS.stan.ustawienia))}</select></label>
-      <p class="pod">Część zen budżetu dla nowej kategorii (domyślnie stałe zobowiązania) zmienisz w zakładce Konta i ustawienia.</p>
+      <p class="pod">Część budżetu dla nowej kategorii (domyślnie stałe zobowiązania) zmienisz w zakładce Konta i ustawienia.</p>
       <p class="blad" id="blad-kategorii" role="alert"></p></details>
     ${moznaRegula ? `<label class="wybor"><input type="checkbox" name="regula" checked> Zapamiętaj: ${BZS.ui.esc(BZS.opisKlucza(klucz))}
       <span class="pod">(także wcześniejsze i przyszłe operacje)</span></label>` : ""}

@@ -12,7 +12,7 @@ BZS.stan = {
 
 BZS.WIDOKI = {
   miesiac: { nazwa: "Miesiąc", rysuj: () => BZS.ui.rysujMiesiac() },
-  zen: { nazwa: "Zen budżet", rysuj: () => BZS.ui.rysujZen() },
+  zen: { nazwa: "Podział budżetu", rysuj: () => BZS.ui.rysujZen() },
   odkladam: { nazwa: "Ile odkładam", rysuj: () => BZS.ui.rysujOdkladam() },
   trend: { nazwa: "Trend", rysuj: () => BZS.ui.rysujTrend() },
   rosnie: { nazwa: "Co rośnie", rysuj: () => BZS.ui.rysujRosnie() },

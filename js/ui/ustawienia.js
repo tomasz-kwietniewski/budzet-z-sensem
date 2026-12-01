@@ -27,7 +27,7 @@ BZS.ui.rysujUstawienia = function () {
       <p class="pod">Rachunki z plików są domyślnie codzienne. Oznacz konta oszczędnościowe i emerytalne (także te, których nie importujesz):
         przelew na nie to „odłożone”, a nie wydatek. Konto partnera, firmowe albo poza budżetem zmienia sposób liczenia przelewów.</p>
       <table class="konta">${konta.map(wiersKonta).join("") || `<tr><td class="pusto">Brak kont. Dodaj pliki z banku.</td></tr>`}</table></section>
-    <section class="karta"><h3>Kategorie a części zen budżetu</h3>
+    <section class="karta"><h3>Kategorie a części budżetu</h3>
       <p class="pod">Domyślnie: rozrywka i jedzenie na mieście to zachcianki, wyjazdy, ubezpieczenia i prezenty to wydatki nieregularne,
         reszta to stałe zobowiązania. Abonament może być rachunkiem albo zachcianką - zdecyduj sam.</p>
       <table class="czesci-kat">${czesciKat || `<tr><td class="pusto">Brak wydatków.</td></tr>`}</table></section>

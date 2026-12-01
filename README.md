@@ -58,7 +58,7 @@ Chcesz najpierw zobaczyć, jak to działa? Na ekranie startowym jest **Zobacz na
    (otworzy tę zakładkę samo).
 2. **Do poprawy**: przejdź listę i nadaj kategorie. Z zaznaczonym **Zapamiętaj** narzędzie samo rozpozna
    tego odbiorcę następnym razem, więc lista z miesiąca na miesiąc się skraca.
-3. Dopiero teraz **Miesiąc**, **Zen budżet** i pozostałe zakładki pokazują wiarygodne liczby.
+3. Dopiero teraz **Miesiąc**, **Podział budżetu** i pozostałe zakładki pokazują wiarygodne liczby.
 
 Raz w miesiącu pobierz z banku plik za ostatnie 2-3 miesiące i dorzuć do `wyciagi`. Starych plików
 nie usuwaj: nakładające się okresy nie szkodzą.
@@ -100,7 +100,7 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
 | Zakładka | Co tam jest |
 |---|---|
 | Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich miesięcy, czyli wartość środkowa, której pojedynczy skok nie zawyża), lista operacji |
-| Zen budżet | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/20/10/10 |
+| Podział budżetu | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/20/10/10 |
 | Ile odkładam | ile zostało z wpływów po wydatkach (nadwyżka i jej procent) i osobno, ile faktycznie trafiło na oszczędności; tabela, ile lat pracy przy danej stopie oszczędności, zanim da się żyć z oszczędności (model, nie prognoza) |
 | Trend | 24 miesiące wpływów, wydatków i odłożonych; lata średnio na miesiąc |
 | Co rośnie | kategorie z największą zmianą rok do roku, z poprawką na inflację |
@@ -125,10 +125,10 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
   decydujesz: zostawić w budżecie (np. wakacje to wydatek nieregularny) albo „poza budżetem”
   (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny), żeby jednorazowa kwota nie
   zniekształcała obrazu.
-- **Zen budżet**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
+- **Podział budżetu**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
   zobowiązania 60%, inwestycje 20%, wydatki nieregularne 10% i zachcianki 10%. Inwestycje to pieniądze
-  odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania (emerytura, IKE, IKZE, PPK,
-  obligacje, giełda, cele na lata), czyli konsumpcja przesunięta w przyszłość. Wzorzec opiera się na
+  odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania (poduszka bezpieczeństwa,
+  emerytura, IKE, IKZE, PPK, obligacje, giełda, cele na lata), czyli konsumpcja przesunięta w przyszłość. Wzorzec opiera się na
   modelu Richarda Jenkinsa, w którym emerytura i cele długoterminowe to osobne części po 10%.
   Konto oszczędnościowe na konkretne wydatki (wakacje, ubezpieczenie auta) przypiszesz w ustawieniach
   do wydatków nieregularnych.
@@ -164,7 +164,7 @@ W zakładce **Konta i ustawienia** zmienisz:
 - nazwy i role kont (codzienne, oszczędności, emerytura, inwestycje, konto partnera, firmowe, poza budżetem);
 - własne kategorie wydatków i wpływów (np. „Zwierzęta” w grupie „Dom i rachunki”): dodasz je też w oknie
   wyboru kategorii przy operacji, przez **Nie ma pasującej? Dodaj nową kategorię**;
-- przypisanie kategorii wydatków do części zen budżetu;
+- przypisanie kategorii wydatków do części budżetu;
 - próg dużych jednorazowych kwot;
 - reguły: usuniesz zbędną, wyeksportujesz albo wczytasz od kogoś;
 - układ pliku banku, którego narzędzie nie zna (wskazujesz kolumny raz).
@@ -186,7 +186,7 @@ nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przegl
    - „Dodaj mój bank. Oto opis formatu:” i wklej tekst z przycisku **Skopiuj opis formatu (zanonimizowany)**,
      który pojawia się przy nierozpoznanym pliku w zakładce *Konta i ustawienia*;
    - „Pokaż w zakładce Miesiąc, ile wydajemy na jedzenie w porównaniu z zeszłym rokiem”;
-   - „Zmień wzorzec zen budżetu na 50/20/10/10/10”;
+   - „Zmień wzorzec podziału na 50/20/20/10”;
    - „Dodaj zakładkę, która porówna wydatki na dzieci rok do roku”;
    - „Odśwież wbudowaną tabelę GUS z pobranego pliku”.
 4. **Sprawdź wynik.** Asystent uruchomi testy, jeśli masz zainstalowany Node.js; jeśli nie, napisz mu,

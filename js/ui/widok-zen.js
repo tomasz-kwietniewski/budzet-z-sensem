@@ -1,4 +1,4 @@
-// Widok „Zen budżet”: podział wpływu wobec wzorca 60/20/10/10, dobroczynność z wierzchu.
+// Widok „Podział budżetu” (wewnętrznie „zen”): podział wpływu wobec wzorca 60/20/10/10, dobroczynność z wierzchu.
 "use strict";
 
 BZS.ui.rysujZen = function () {
@@ -41,7 +41,7 @@ BZS.ui.rysujZen = function () {
       <p class="pod">Wzorzec: 60/20/10/10 w wersji z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.
         Najpierw parę procent na dobroczynność, z reszty 60% na stałe zobowiązania, 20% na inwestycje, 10% na wydatki nieregularne
         i 10% na zachcianki. Inwestycje to pieniądze odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania
-        (emerytura, IKE, IKZE, PPK, obligacje, giełda, cele na lata): konsumpcja przesunięta w przyszłość.
+        (poduszka bezpieczeństwa, emerytura, IKE, IKZE, PPK, obligacje, giełda, cele na lata): konsumpcja przesunięta w przyszłość.
         Procent czterech części liczony od wpływów po odjęciu dobroczynności. Kreska na pasku to wzorzec.
         Przypisanie kategorii do części zmienisz w zakładce „Konta i ustawienia”.</p>
     </section>`;
