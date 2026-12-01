@@ -39,7 +39,7 @@ BZS.wczytajUstawienia = function (tekst) {
   const u = JSON.parse(tekst);
   if (!u || typeof u !== "object" || u.wersja !== 1) throw new Error("To nie jest plik ustawień Budżetu z sensem.");
   const wynik = Object.assign(BZS.noweUstawienia(), u);
-  // ustawienia sprzed wersji 1.1.0: części „Emerytura” i „Cele długoterminowe” to teraz jedna część „Inwestycje”
+  // starsze ustawienia: „Emerytura”, „Cele długoterminowe” (do 1.0.1) i „Inwestycje” (1.1.x) to teraz „Oszczędności i inwestycje”
   for (const k of Object.values(wynik.konta || {})) if (BZS.STARE_CZESCI[k.czesc]) k.czesc = BZS.STARE_CZESCI[k.czesc];
   for (const [kat, c] of Object.entries(wynik.czesci || {})) if (BZS.STARE_CZESCI[c]) wynik.czesci[kat] = BZS.STARE_CZESCI[c];
   return wynik;

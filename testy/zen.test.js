@@ -36,7 +36,7 @@ test("zen: dobroczynność z wierzchu, części od reszty, wydatek z FWN nie lic
   assert.equal(z.dobr, 40000);
   assert.equal(z.baza, 1960000);
   const po = Object.fromEntries(z.czesci.map((c) => [c.nazwa, c.kwota]));
-  assert.deepEqual(jak(po), { "Stałe zobowiązania": 1176000, "Inwestycje": 196000, "Wydatki nieregularne": 200000,
+  assert.deepEqual(jak(po), { "Stałe zobowiązania": 1176000, "Oszczędności i inwestycje": 196000, "Wydatki nieregularne": 200000,
     "Zachcianki": 129800 });
   assert.equal(z.czesci[0].proc, 0.6);
   assert.equal(z.reszta, 2000000 - 40000 - 1176000 - 196000 - 200000 - 129800);

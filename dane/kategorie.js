@@ -29,12 +29,16 @@ BZS.OSZCZEDNOSCI = ["Lokaty i konto oszcz.", "Emerytura", "Obligacje", "Oszczęd
 BZS.WEWNETRZNE = ["Przelew własny", "Nieistotne - inne"];
 
 // Zen budżet: model 60/20/10/10 w wersji z poradnika Finanse z sensem (na podstawie modelu Richarda Jenkinsa, w którym
-// emerytura i cele długoterminowe to osobne części po 10%): cztery części i dobroczynność. „Inwestycje” to pieniądze
+// emerytura i cele długoterminowe to osobne części po 10%): cztery części i dobroczynność. „Oszczędności i inwestycje” to pieniądze
 // odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania, czyli konsumpcja przesunięta w przyszłość.
-BZS.CZESCI = ["Stałe zobowiązania", "Inwestycje", "Wydatki nieregularne", "Zachcianki"];
+// Najpierw rośnie głównie poduszka, obok niej małe kwoty w inwestycjach; pełna poduszka staje się bezpieczną częścią
+// portfela, a całe 20% buduje dalej inwestycje (Tomasz 01.12.2026). Nazwa nie „Inwestycje”: poduszka to zabezpieczenie.
+BZS.ODLOZONE_NA_PRZYSZLOSC = "Oszczędności i inwestycje";
+BZS.CZESCI = ["Stałe zobowiązania", BZS.ODLOZONE_NA_PRZYSZLOSC, "Wydatki nieregularne", "Zachcianki"];
 BZS.WZORZEC = [60, 20, 10, 10];
-/** Dawne nazwy części (do wersji 1.0.1) w zapisanych ustawieniach. */
-BZS.STARE_CZESCI = { "Emerytura": "Inwestycje", "Cele długoterminowe": "Inwestycje" };
+/** Dawne nazwy części w zapisanych ustawieniach (do 1.0.1 pięć części, w 1.1.x „Inwestycje”). */
+BZS.STARE_CZESCI = { "Emerytura": BZS.ODLOZONE_NA_PRZYSZLOSC, "Cele długoterminowe": BZS.ODLOZONE_NA_PRZYSZLOSC,
+  "Inwestycje": BZS.ODLOZONE_NA_PRZYSZLOSC };
 BZS.DOBROCZYNNOSC = "Dobroczynność";
 // Domyślne przypisanie kategorii wydatków do części; kategoria spoza listy to stałe zobowiązania.
 // Abonamenty: rozrywka (VoD, Spotify, gry) to zachcianki, rachunki (telefon, internet) to zobowiązania.

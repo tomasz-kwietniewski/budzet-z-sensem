@@ -126,10 +126,12 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
   (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny), żeby jednorazowa kwota nie
   zniekształcała obrazu.
 - **Podział budżetu**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
-  zobowiązania 60%, inwestycje 20%, wydatki nieregularne 10% i zachcianki 10%. Inwestycje to pieniądze
-  odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania (poduszka bezpieczeństwa,
-  emerytura, IKE, IKZE, PPK, obligacje, giełda, cele na lata), czyli konsumpcja przesunięta w przyszłość. Wzorzec opiera się na
-  modelu Richarda Jenkinsa, w którym emerytura i cele długoterminowe to osobne części po 10%.
+  zobowiązania 60%, oszczędności i inwestycje 20%, wydatki nieregularne 10% i zachcianki 10%.
+  Oszczędności i inwestycje to pieniądze odłożone bez planu szybkiego wydania, czyli konsumpcja
+  przesunięta w przyszłość. Najpierw rośnie głównie poduszka bezpieczeństwa, a obok niej pierwsze małe
+  kwoty w inwestycjach (IKE, IKZE, PPK, obligacje, giełda), żeby uczyć się systemu. Gdy poduszka jest
+  wystarczająca, staje się bezpieczną częścią portfela, a całe 20% buduje dalej inwestycje. Wzorzec
+  opiera się na modelu Richarda Jenkinsa, w którym poduszka i inwestycje to osobne części po 10%.
   Konto oszczędnościowe na konkretne wydatki (wakacje, ubezpieczenie auta) przypiszesz w ustawieniach
   do wydatków nieregularnych.
   Przypisanie kategorii do części zmienisz w ustawieniach (np. abonament: rachunek czy zachcianka).

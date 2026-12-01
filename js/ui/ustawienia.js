@@ -7,7 +7,7 @@ BZS.ui.rysujUstawienia = function () {
   for (const id of Object.keys(u.konta)) if (!konta.some((k) => k.id === id)) konta.push({ id, nazwa: u.konta[id].nazwa, liczba: 0, zPliku: false });
   const opcjeRoli = (wybrana, zPliku) => `<option value="">${zPliku ? "codzienne (domyślnie)" : "nie moje / brak"}</option>` +
     Object.entries(BZS.ROLE).map(([r, opis]) => `<option value="${r}"${r === wybrana ? " selected" : ""}>${ui.esc(opis)}</option>`).join("");
-  const opcjeCzesci = (wybrana) => ["Inwestycje", "Wydatki nieregularne"].map((c) =>
+  const opcjeCzesci = (wybrana) => [BZS.ODLOZONE_NA_PRZYSZLOSC, "Wydatki nieregularne"].map((c) =>
     `<option${c === wybrana ? " selected" : ""}>${c}</option>`).join("");
   const wiersKonta = (k) => {
     const ust = u.konta[k.id] || {};
@@ -18,7 +18,7 @@ BZS.ui.rysujUstawienia = function () {
         ${rola === "oszczednosci" ? `<label class="pod">liczone jako <select class="czesc-konta">${opcjeCzesci(BZS.czescKonta(k.id, u))}</select></label>` : ""}</td></tr>`;
   };
   const uzyte = [...new Set(s.operacje.filter((o) => o.typ === "wydatek").map((o) => o.kategoria))].sort();
-  const czesciKat = uzyte.map((k) => `<tr><td>${ui.esc(k)}</td><td><select data-kat="${ui.esc(k)}">${[...BZS.CZESCI.filter((c) => c !== "Inwestycje"), BZS.DOBROCZYNNOSC]
+  const czesciKat = uzyte.map((k) => `<tr><td>${ui.esc(k)}</td><td><select data-kat="${ui.esc(k)}">${[...BZS.CZESCI.filter((c) => c !== BZS.ODLOZONE_NA_PRZYSZLOSC), BZS.DOBROCZYNNOSC]
     .map((c) => `<option${c === BZS.czescKategorii(k, u) ? " selected" : ""}>${c}</option>`).join("")}</select></td></tr>`).join("");
   t.innerHTML = `
     ${s.import.nieznane.map((n, i) => ui.kreatorKolumn(n, i)).join("")}

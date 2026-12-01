@@ -23,12 +23,12 @@ BZS.rolaKonta = function (id, ustawienia, kontaZPlikow) {
   return kontaZPlikow && kontaZPlikow.has(id) ? "codzienne" : null;
 };
 
-/** Część zen dla odłożonych na konto: „Inwestycje”, chyba że klient przypisał konto inaczej
+/** Część budżetu dla odłożonych na konto: „Oszczędności i inwestycje”, chyba że klient przypisał konto inaczej
  *  (np. konto oszczędnościowe na wydatki nieregularne). */
 BZS.czescKonta = function (id, ustawienia) {
   const k = ustawienia.konta[id] || {};
   if (k.czesc) return BZS.STARE_CZESCI[k.czesc] || k.czesc;
-  return "Inwestycje";
+  return BZS.ODLOZONE_NA_PRZYSZLOSC;
 };
 
 /**

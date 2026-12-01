@@ -21,7 +21,7 @@ BZS.typKategorii = function (kat, kwotaGr, ustawienia) {
 BZS._ustaw = (o, typ, kategoria, powod, extra) =>
   Object.assign(o, { typ, kategoria, powod, czesc: null, doPoprawy: null, propozycja: null, auto: null, komentarz: "" }, extra || {});
 
-BZS._czescOdlozonych = () => "Inwestycje";
+BZS._czescOdlozonych = () => BZS.ODLOZONE_NA_PRZYSZLOSC;
 
 BZS._klasyfikujJedna = function (o, u, rola) {
   const ustaw = BZS._ustaw;

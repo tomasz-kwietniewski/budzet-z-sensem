@@ -63,7 +63,7 @@ BZS.zen = function (operacje, miesiace, ustawienia) {
     if (o.typ === "wydatek") {
       if (fwn(o.konto)) continue;
       czesc = BZS.czescKategorii(o.kategoria, ustawienia); nazwa = o.kategoria;
-    } else if (o.typ === "odlozone") { czesc = o.czesc || "Inwestycje"; nazwa = o.kategoria; }
+    } else if (o.typ === "odlozone") { czesc = o.czesc || BZS.ODLOZONE_NA_PRZYSZLOSC; nazwa = o.kategoria; }
     else continue;
     suma[czesc] = (suma[czesc] || 0) - o.kwotaGr;
     const k = kategorie[czesc] = kategorie[czesc] || {};
