@@ -1,5 +1,5 @@
 // Kategorie narzędzia: nazwy jak w mBanku (najpopularniejszy eksport z kategoriami), w grupach.
-// Nowa kategoria: dopisz ją do grupy poniżej (w aplikacji nie ma jeszcze przycisku do dodawania kategorii).
+// Kategorie wbudowane dopisuje się do grup poniżej; klient dodaje własne w aplikacji (ustawienia.kategorieWlasne).
 "use strict";
 
 BZS.GRUPY = {
@@ -44,10 +44,51 @@ for (const [czesc, kategorie] of Object.entries({
     "Szkolenia i kursy", "Dzieci ubranka", "Art. dziecięce i zabawki", "Remont i ogród", "AGD", "Akcesoria i wyposażenie"],
 })) for (const k of kategorie) BZS.CZESC_DOMYSLNA[k] = czesc;
 
+// Własne kategorie klienta: ustawienia.kategorieWlasne = {nazwa: grupa}; grupa „Przychody” oznacza kategorię wpływów.
+BZS.GRUPA_PRZYCHODOW = "Przychody";
+const wlasneKat = (ustawienia) => Object.entries((ustawienia && ustawienia.kategorieWlasne) || {});
+
 /** Wszystkie kategorie wydatków (z grup i własnych klienta). */
+
 BZS.kategorieWydatkow = function (ustawienia) {
-  const wlasne = Object.keys((ustawienia && ustawienia.kategorieWlasne) || {});
+  const wlasne = wlasneKat(ustawienia).filter(([, g]) => g !== BZS.GRUPA_PRZYCHODOW).map(([k]) => k);
   return [...new Set([...Object.values(BZS.GRUPY).flat(), ...wlasne])];
+};
+
+BZS.kategoriePrzychodow = function (ustawienia) {
+  const wlasne = wlasneKat(ustawienia).filter(([, g]) => g === BZS.GRUPA_PRZYCHODOW).map(([k]) => k);
+  return [...new Set([...BZS.PRZYCHODY, ...wlasne])];
+};
+
+BZS.czyPrzychod = (kat, ustawienia) => BZS.kategoriePrzychodow(ustawienia).includes(kat);
+
+/** Wszystkie nazwy, których nie wolno nadać nowej kategorii (wbudowane, specjalne i już dodane). */
+const zajeteNazwy = (ustawienia) => [...Object.values(BZS.GRUPY).flat(), ...BZS.PRZYCHODY, ...BZS.OSZCZEDNOSCI,
+  ...BZS.WEWNETRZNE, BZS.INNE, "Bez kategorii", BZS.POZA, BZS.POMIN, ...wlasneKat(ustawienia).map(([k]) => k)];
+
+/** Dodaje własną kategorię. Zwraca null albo tekst błędu dla klienta. */
+BZS.dodajKategorie = function (ustawienia, nazwa, grupa) {
+  const n = String(nazwa || "").replace(/\s+/g, " ").trim();
+  if (!n) return "Podaj nazwę kategorii.";
+  if (n.length > 40) return "Nazwa może mieć najwyżej 40 znaków.";
+  if (zajeteNazwy(ustawienia).some((k) => k.toLowerCase() === n.toLowerCase())) return `Kategoria „${n}” już jest.`;
+  if (grupa !== BZS.GRUPA_PRZYCHODOW && !(grupa in BZS.GRUPY)) return "Wybierz grupę.";
+  ustawienia.kategorieWlasne = ustawienia.kategorieWlasne || {};
+  ustawienia.kategorieWlasne[n] = grupa;
+  return null;
+};
+
+/** Ile reguł i decyzji używa kategorii (własnej kategorii w użyciu nie usuwamy). */
+BZS.uzyciaKategorii = function (ustawienia, nazwa) {
+  return ustawienia.reguly.filter((r) => r.kategoria === nazwa).length +
+    Object.values(ustawienia.decyzje).filter((d) => d.kategoria === nazwa).length;
+};
+
+BZS.usunKategorie = function (ustawienia, nazwa) {
+  if (BZS.uzyciaKategorii(ustawienia, nazwa)) return false;
+  delete ustawienia.kategorieWlasne[nazwa];
+  delete ustawienia.czesci[nazwa];
+  return true;
 };
 
 BZS.grupaKategorii = function (kat, ustawienia) {

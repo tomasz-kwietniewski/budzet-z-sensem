@@ -31,6 +31,7 @@ BZS.ui.rysujUstawienia = function () {
       <p class="pod">Domyślnie: rozrywka i jedzenie na mieście to zachcianki, wyjazdy, ubezpieczenia i prezenty to wydatki nieregularne,
         reszta to stałe zobowiązania. Abonament może być rachunkiem albo zachcianką - zdecyduj sam.</p>
       <table class="czesci-kat">${czesciKat || `<tr><td class="pusto">Brak wydatków.</td></tr>`}</table></section>
+    ${ui.sekcjaKategorii()}
     <section class="karta"><h3>Pliki z banków</h3><ul class="pliki">${s.import.pliki.map((p) => `<li><b>${ui.esc(p.sciezka)}</b>:
       ${ui.esc(p.bank.startsWith("wlasny:") ? p.bank.slice(7) + " (układ opisany przez Ciebie)" : (BZS.banki.find((b) => b.id === p.bank) || { nazwa: p.bank }).nazwa)}, operacji: ${p.operacje.length}</li>`).join("") || `<li class="pusto">Brak.</li>`}</ul>
       ${u.formaty.length ? `<p>Opisane formaty: ${u.formaty.map((f, i) => `${ui.esc(f.nazwa)} <button type="button" class="przycisk maly" data-usun-format="${i}">usuń</button>`).join(", ")}</p>` : ""}</section>
@@ -60,9 +61,42 @@ BZS.ui.rysujUstawienia = function () {
   };
   ui.podepnijKreatory(t);
   ui.podepnijReguly(t);
+  ui.podepnijKategorie(t);
 };
 
 /** Sekcja „Reguły”: lista z usuwaniem, eksport z podglądem i filtrem rachunków, import z listą różnic. */
+/** Sekcja „Własne kategorie”: lista (grupa, usuń) i dodawanie. */
+BZS.ui.sekcjaKategorii = function () {
+  const ui = BZS.ui, u = BZS.stan.ustawienia, wlasne = Object.entries(u.kategorieWlasne || {});
+  const wiersz = ([k, g]) => {
+    const uzyc = BZS.uzyciaKategorii(u, k);
+    return `<tr><td>${ui.esc(k)}</td><td><select data-grupa-kat="${ui.esc(k)}" aria-label="grupa kategorii ${ui.esc(k)}">${ui.opcjeGrup(g)}</select></td>
+      <td>${uzyc ? `<span class="pod">w użyciu: ${uzyc}</span>` : `<button type="button" class="przycisk maly" data-usun-kat="${ui.esc(k)}">usuń</button>`}</td></tr>`;
+  };
+  return `<section class="karta"><h3>Własne kategorie</h3>
+    <p class="pod">Gdy żadna kategoria nie pasuje, dodaj własną (np. „Zwierzęta” w grupie „Dom i rachunki”). Kategoria w grupie
+      „Przychody” liczy się jako wpływ. Nową kategorię dodasz też w oknie wyboru kategorii przy operacji. Kategorii w użyciu
+      (reguły, Twoje decyzje) nie da się usunąć: najpierw zmień kategorię tych operacji.</p>
+    ${wlasne.length ? `<table class="czesci-kat">${wlasne.map(wiersz).join("")}</table>` : ""}
+    <div class="pola-kreatora"><label class="pole">Nazwa <input id="nowa-kat" maxlength="40" placeholder="np. Zwierzęta"></label>
+      <label class="pole">W grupie <select id="nowa-kat-grupa">${ui.opcjeGrup(Object.keys(BZS.GRUPY)[0])}</select></label></div>
+    <div class="przyciski"><button type="button" class="przycisk" id="dodaj-kat">Dodaj kategorię</button></div></section>`;
+};
+
+BZS.ui.podepnijKategorie = function (t) {
+  const ui = BZS.ui, u = BZS.stan.ustawienia;
+  for (const sel of t.querySelectorAll("select[data-grupa-kat]")) sel.onchange = () => { u.kategorieWlasne[sel.dataset.grupaKat] = sel.value; ui.zmianaUstawien(); };
+  for (const b of t.querySelectorAll("[data-usun-kat]")) b.onclick = () => {
+    if (BZS.usunKategorie(u, b.dataset.usunKat)) { ui.zmianaUstawien(); ui.komunikat(`Usunięto kategorię „${b.dataset.usunKat}”.`); }
+  };
+  ui.$("#dodaj-kat").onclick = () => {
+    const nazwa = ui.$("#nowa-kat").value, blad = BZS.dodajKategorie(u, nazwa, ui.$("#nowa-kat-grupa").value);
+    if (blad) return ui.komunikat(blad);
+    ui.zmianaUstawien();
+    ui.komunikat(`Dodano kategorię „${nazwa.replace(/\s+/g, " ").trim()}”. Wybierzesz ją przy operacji.`);
+  };
+};
+
 BZS.ui.sekcjaRegul = function () {
   const ui = BZS.ui, s = BZS.stan, u = s.ustawienia;
   const twoje = u.reguly.filter((r) => r.zrodlo !== "import"), zImportu = u.reguly.length - twoje.length;

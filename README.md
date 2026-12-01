@@ -106,7 +106,8 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
   pliki z obu kont, ten sam przelew nie policzy się podwójnie.
 - **Kategorie**: z banku (mBank, Pekao), z Twoich reguł, z historii (ten sam sprzedawca albo rachunek
   odbiorcy). Gdy wybierasz kategorię z zaznaczonym **Zapamiętaj**, powstaje reguła dla odbiorcy albo
-  sprzedawcy, która działa wstecz i naprzód.
+  sprzedawcy, która działa wstecz i naprzód. Brakuje pasującej kategorii? Dodaj własną; kategoria w grupie
+  „Przychody” liczy się jako wpływ.
 - **Do poprawy**: operacje bez kategorii, przelewy między kontami, przy których narzędzie nie wie, na które
   konto poszły pieniądze (np. konto bez pliku w `wyciagi`), duże jednorazowe
   wpływy i wydatki (domyślnie od 5 000 zł, nieregularne; próg zmienisz w ustawieniach). Przy nich
@@ -145,6 +146,8 @@ i sama podpowie, gdy GUS ma już nowsze.
 W zakładce **Konta i ustawienia** zmienisz:
 
 - nazwy i role kont (codzienne, oszczędności, emerytura, inwestycje, konto partnera, firmowe, poza budżetem);
+- własne kategorie wydatków i wpływów (np. „Zwierzęta” w grupie „Dom i rachunki”): dodasz je też w oknie
+  wyboru kategorii przy operacji, przez **Nie ma pasującej? Dodaj nową kategorię**;
 - przypisanie kategorii wydatków do części zen budżetu;
 - próg dużych jednorazowych kwot;
 - reguły: usuniesz zbędną, wyeksportujesz albo wczytasz od kogoś;
@@ -152,7 +155,7 @@ W zakładce **Konta i ustawienia** zmienisz:
 
 ### Z asystentem AI
 
-Gdy chcesz zmienić samo narzędzie (nowy bank, inna zakładka, inny wzorzec podziału, własne kategorie),
+Gdy chcesz zmienić samo narzędzie (nowy bank, inna zakładka, inny wzorzec podziału),
 możesz to zrobić z asystentem AI, który pracuje na plikach na Twoim komputerze: Claude Code, Codex,
 Gemini CLI albo podobnym. To nie jest zwykły czat w przeglądarce: taki asystent czyta i zmienia pliki
 w folderze, więc trzeba go zainstalować (zwykle też mieć płatne konto u jego dostawcy). Programować
@@ -166,7 +169,7 @@ nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przegl
 3. **Napisz zwykłymi słowami, co chcesz zmienić.** Przykłady:
    - „Dodaj mój bank. Oto opis formatu:” i wklej tekst z przycisku **Skopiuj opis formatu (zanonimizowany)**,
      który pojawia się przy nierozpoznanym pliku w zakładce *Konta i ustawienia*;
-   - „Dodaj kategorię «Zwierzęta» w grupie «Dom i rachunki»”;
+   - „Pokaż w zakładce Miesiąc, ile wydajemy na jedzenie w porównaniu z zeszłym rokiem”;
    - „Zmień wzorzec zen budżetu na 50/20/10/10/10”;
    - „Dodaj zakładkę, która porówna wydatki na dzieci rok do roku”;
    - „Odśwież wbudowaną tabelę GUS z pobranego pliku”.

@@ -37,7 +37,7 @@ Odpowiadaj mu po polsku, prostymi słowami.
 ## Układ
 
 - `index.html` - jedyna strona; kolejność `<script>` to kolejność ładowania (testy czytają ją stąd).
-  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.0.1`), żeby przeglądarka nie łączyła nowych plików
+  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.1.0`), żeby przeglądarka nie łączyła nowych plików
   ze starymi z pamięci podręcznej. Nowy plik dopisz z tym samym dopiskiem; przy wydaniu podbij `BZS.WERSJA`
   w `js/rdzen.js` i wszystkie `?v=` naraz.
 - `js/wejscie.js` (kodowanie, CSV, kwoty, daty), `js/xlsx.js` (czytnik XLSX), `js/operacja.js` (model).
@@ -70,10 +70,11 @@ Odpowiadaj mu po polsku, prostymi słowami.
 
 ## Przepis: dodaj kategorię
 
-Kategorie i ich grupy są w `BZS.GRUPY` w `dane/kategorie.js` (wydatki), `BZS.PRZYCHODY` (wpływy).
-Nową kategorię wydatku dopisz do właściwej grupy. Domyślnie trafia do części „Stałe zobowiązania”; inną część
-ustaw w `BZS.CZESC_DOMYSLNA` (tamże) albo zostaw użytkownikowi w ustawieniach. Pole `ustawienia.kategorieWlasne`
-istnieje w modelu, ale aplikacja nie ma jeszcze przycisku do dodawania kategorii.
+Użytkownik sam dodaje własne kategorie w aplikacji (okno wyboru kategorii i sekcja „Własne kategorie” w ustawieniach);
+trafiają do `ustawienia.kategorieWlasne` jako `{nazwa: grupa}`, a grupa „Przychody” oznacza kategorię wpływów
+(`BZS.dodajKategorie`, `BZS.czyPrzychod` w `dane/kategorie.js`). Kod zmieniaj tylko dla kategorii wbudowanej dla
+wszystkich: `BZS.GRUPY` (wydatki) albo `BZS.PRZYCHODY` (wpływy) w `dane/kategorie.js`. Nowa kategoria wydatku trafia
+domyślnie do części „Stałe zobowiązania”; inną część ustaw w `BZS.CZESC_DOMYSLNA` (tamże).
 
 ## Przepis: zmień wzorzec zen budżetu
 

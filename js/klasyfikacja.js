@@ -10,11 +10,11 @@ const PENSJA = /\bWYNAGRODZENI|\bPENSJ|\bSALARY\b|WYP[ŁL]ATA WYNAGR/i;
 const PRZYCHODY_REGULARNE = ["Wynagrodzenie", "Wynagrodzenie (z firmy)", "Premia", "Od partnera", "500+", "Świadczenia"];
 
 /** Typ dla kategorii wybranej przez klienta albo przez regułę. */
-BZS.typKategorii = function (kat, kwotaGr) {
+BZS.typKategorii = function (kat, kwotaGr, ustawienia) {
   if (kat === BZS.POZA) return "poza";
   if (kat === BZS.POMIN) return "przesuniecie";
   if (BZS.OSZCZEDNOSCI.includes(kat)) return "odlozone";
-  if (BZS.PRZYCHODY.includes(kat) && kwotaGr > 0) return "przychod";
+  if (BZS.czyPrzychod(kat, ustawienia) && kwotaGr > 0) return "przychod";
   return "wydatek";
 };
 
@@ -54,7 +54,7 @@ BZS._klasyfikujJedna = function (o, u, rola) {
   const pasuje = (r) => BZS.pasujeRegula(r, o);
   const r = u.reguly.find((x) => x.zrodlo !== "import" && pasuje(x)) || u.reguly.find((x) => x.zrodlo === "import" && pasuje(x));
   if (r) {
-    const typ = r.typ || BZS.typKategorii(r.kategoria, o.kwotaGr);
+    const typ = r.typ || BZS.typKategorii(r.kategoria, o.kwotaGr, u);
     return ustaw(o, typ, r.kategoria, `reguła: ${BZS.opisKlucza(r.klucz)}`, typ === "odlozone" ? { czesc: BZS._czescOdlozonych(r.kategoria) } : {});
   }
   if (o.kwotaGr > 0 && ["", "Bez kategorii", "Wpływy - inne", "Przelew własny"].includes(kat) && PENSJA.test(o.opis)) {
@@ -167,7 +167,7 @@ BZS.klasyfikuj = function (operacje, ustawienia, opcje) {
     const d = u.decyzje[o.id];
     if (!d) continue;
     if (d.kategoria) {
-      const typ = BZS.typKategorii(d.kategoria, o.kwotaGr);
+      const typ = BZS.typKategorii(d.kategoria, o.kwotaGr, u);
       BZS._ustaw(o, typ, d.kategoria, "Twoja decyzja", typ === "odlozone" ? { czesc: BZS._czescOdlozonych(d.kategoria) } : {});
     }
     o.komentarz = d.komentarz || "";

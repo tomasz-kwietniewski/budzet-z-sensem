@@ -152,3 +152,7 @@ tr.ty td { background: var(--wypuk); font-weight: 700; }
 .kroki { margin: 0 0 12px; padding-left: 22px; }
 .kroki li { margin: 6px 0; }
 .przycisk + p.pod { margin-top: 8px; }
+.nowa-kategoria { margin: 4px 0 8px; }
+.nowa-kategoria summary { cursor: pointer; color: var(--akcent); font-size: 14px; margin: 4px 0; }
+.blad { margin: 4px 0 0; color: var(--wydatki); font-weight: 600; font-size: 13px; }
+.blad:empty { display: none; }
