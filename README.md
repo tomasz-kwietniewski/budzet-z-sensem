@@ -23,7 +23,7 @@ z poradnika [Finanse z sensem](https://finansezsensem.pl/).
 
 **Najprościej (Chrome albo Edge):**
 
-1. Otwórz **https://tomasz-kwietniewski.github.io/budzet-z-sensem/**.
+1. Otwórz **https://budzet.finansezsensem.pl**.
 2. Kliknij **Wybierz folder budżetu** i wskaż (albo utwórz) folder, np. `Mój budżet`.
    Przeglądarka zapyta o zgodę na zapis w tym folderze.
 3. Pliki z banku wrzucaj do jego podfolderu `wyciagi` (narzędzie samo go utworzy) albo dodaj je
@@ -190,7 +190,7 @@ nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przegl
    że sprawdzisz zmianę w przeglądarce. Otwórz `index.html` z tego folderu, kliknij
    **Zobacz na przykładowych danych**, a potem otwórz swój folder budżetu.
 5. **Od tej pory używaj swojej wersji**, czyli `index.html` z tego folderu. Strona pod adresem
-   github.io Twoich zmian nie ma.
+   budzet.finansezsensem.pl Twoich zmian nie ma.
 
 Dwie zasady bezpieczeństwa:
 

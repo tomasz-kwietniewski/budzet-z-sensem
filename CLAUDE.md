@@ -16,7 +16,7 @@ Odpowiadaj mu po polsku, prostymi słowami.
   zanonimizowany opis (przepis niżej) albo sam wiersz z nazwami kolumn.
 - Jeśli użytkownik nie ma Node.js (20+, nodejs.org), testów nie uruchomisz: powiedz to i poproś o sprawdzenie
   w przeglądarce. Do samego używania narzędzia Node nie jest potrzebny.
-- Przypomnij, że zmiany ma tylko jego kopia: od teraz otwiera `index.html` ze swojego folderu, nie stronę github.io.
+- Przypomnij, że zmiany ma tylko jego kopia: od teraz otwiera `index.html` ze swojego folderu, nie stronę budzet.finansezsensem.pl.
 
 ## Zasady, których nie wolno złamać
 
