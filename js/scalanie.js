@@ -1,5 +1,4 @@
 // Nakładające się eksporty tego samego konta i stabilne identyfikatory operacji.
-// Wzór: budzet-domowy/budzet/raport.py scal_wg_pokrycia.
 "use strict";
 
 /**

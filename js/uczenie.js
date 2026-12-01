@@ -1,5 +1,4 @@
 // Uczenie: nazwa sprzedawcy z opisu, klucz reguły z kliknięcia „to jest X”, słownik z historii.
-// Wzór: budzet-domowy/budzet/klasyfikacja.py (SlownikSprzedawcow, UczenieKontrahentow, _BRAMKI).
 "use strict";
 
 // Pośrednicy płatności: jeden rachunek obsługuje wiele sklepów, więc numer rachunku nic nie mówi o celu.

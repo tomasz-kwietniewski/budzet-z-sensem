@@ -1,4 +1,4 @@
-// mBank „Lista operacji” (CSV, średnik, z kategoriami). Wzór: budzet-domowy/budzet/parsery.py.
+// mBank „Lista operacji” (CSV, średnik, z kategoriami).
 // Eksport: Historia > zaznacz rachunki > okres > Eksportuj listę (CSV).
 "use strict";
 

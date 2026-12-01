@@ -1,7 +1,6 @@
 // Erste Bank Polska (dawny Santander) - historia rachunku CSV, średnik albo przecinek, bez nagłówka:
 // 1. wiersz to podsumowanie (data eksportu, data początku, numer rachunku, właściciel, waluta, ...),
 // dalej: data księgowania, data operacji, opis, kontrahent, rachunek kontrahenta, kwota, saldo, lp.
-// Wzór: budzet-domowy/budzet/parsery.py.
 "use strict";
 
 BZS._wierszeErste = function (tekst) {

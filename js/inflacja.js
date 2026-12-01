@@ -1,7 +1,7 @@
 // Inflacja: poziom cen z wskaźników GUS „Grudzień poprzedniego roku = 100” połączonych rok po roku
 // (dokładniej niż mnożenie wskaźników miesiąc do miesiąca, które GUS podaje z jednym miejscem po przecinku).
-// Wzór: budzet-domowy/budzet/inflacja.py. Tabela wbudowana: dane/inflacja-gus.js; nowszy plik CSV z GUS
-// wrzucony do folderu budżetu (albo wybrany ręcznie) zastępuje ją.
+// Tabela wbudowana: dane/inflacja-gus.js (odświeża ją narzedzia/gus-do-js.js). Nowszy plik CSV z GUS wczytany
+// w widoku „Inflacja” (zapisany w ustawieniach) albo wrzucony do podfolderu wyciagi zastępuje ją.
 "use strict";
 
 const GRUDZIEN_GUS = "Grudzień poprzedniego roku = 100";
@@ -50,6 +50,18 @@ BZS.przelicznikCen = function (tabela, cel) {
   const ceny = cel && poziom[cel] ? cel : ost;
   const p = (m) => poziom[m] || (m > ost ? poziom[ost] : null);
   return { ceny, mnoznik: (m) => { const x = p(m); return x ? poziom[ceny] / x : null; } };
+};
+
+/** Strona GUS z plikiem CSV (instrukcja aktualizacji w widoku „Inflacja”). */
+BZS.ADRES_GUS = "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/";
+
+/**
+ * Ostatni miesiąc („RRRR-MM”), który GUS powinien już mieć opublikowany: wskaźniki za miesiąc ukazują się
+ * około połowy następnego, więc do 15. dnia liczymy dwa miesiące wstecz, potem jeden.
+ */
+BZS.oczekiwanyGus = function (dzis) {
+  const d = dzis || new Date(), x = new Date(d.getFullYear(), d.getMonth() - (d.getDate() >= 16 ? 1 : 2), 1);
+  return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`;
 };
 
 /** Tabela w użyciu: z pliku GUS klienta, gdy jest nowsza niż wbudowana. */

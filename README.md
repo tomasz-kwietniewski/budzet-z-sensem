@@ -1,33 +1,60 @@
 # Budżet z sensem
 
-Budżet domowy z plików, które pobierasz z banku. Działa w przeglądarce, bez instalacji, bez konta
-i bez abonamentu. **Wyciągi i ustawienia nie opuszczają Twojego komputera**: strona ma regułę
-bezpieczeństwa (Content-Security-Policy), przy której przeglądarka blokuje każdą próbę wysłania danych.
-Także wtedy, gdy otwierasz ją z internetu.
+Budżet domowy z plików, które pobierasz z banku. Działa w przeglądarce na komputerze, bez instalacji,
+bez konta i bez abonamentu. **Wyciągi i ustawienia nie opuszczają Twojego komputera.** Strona przychodzi
+z internetu tylko po to, żeby się wyświetlić; wbudowana blokada (Content-Security-Policy) nie pozwala
+przeglądarce wysłać z niej żadnych danych. Po otwarciu strony możesz nawet wyłączyć internet.
 
 Pokazuje liczby, niczego nie rekomenduje. Podział wpływu porównuje ze wzorcem 60/10/10/10/10
 z poradnika [Finanse z sensem](https://finansezsensem.pl/).
 
 > Wersja otwarta, bez wsparcia technicznego. Możesz ją dowolnie zmieniać (licencja MIT), także z pomocą
-> asystenta AI: instrukcja dla niego jest w pliku [AGENTS.md](AGENTS.md).
+> asystenta AI: zobacz [Dopasuj narzędzie do siebie](#dopasuj-narzędzie-do-siebie).
 
 ## Jak zacząć
 
-**Najprościej (Chrome albo Edge):** otwórz **https://tomasz-kwietniewski.github.io/budzet-z-sensem/**,
-kliknij **Wybierz folder budżetu** i wskaż (albo utwórz) folder, np. `Mój budżet`. Pliki z banku wrzucaj
-do jego podfolderu `wyciagi`. Narzędzie zapisze w folderze swoje ustawienia (`budzet-ustawienia.json`):
-Twoje konta, reguły i decyzje. Strona przychodzi z internetu, ale Twoje pliki czyta tylko przeglądarka.
+**Najprościej (Chrome albo Edge):**
 
-**Bez internetu:** pobierz plik ZIP z najnowszego wydania ([Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases)),
-rozpakuj i otwórz `index.html` dwuklikiem.
+1. Otwórz **https://tomasz-kwietniewski.github.io/budzet-z-sensem/**.
+2. Kliknij **Wybierz folder budżetu** i wskaż (albo utwórz) folder, np. `Mój budżet`.
+   Przeglądarka zapyta o zgodę na zapis w tym folderze.
+3. Pliki z banku wrzucaj do jego podfolderu `wyciagi` (narzędzie samo go utworzy) albo dodaj je
+   przyciskiem **+ Pliki z banku**.
 
-**Firefox i Safari:** wskazujesz folder albo pliki do odczytu, a ustawienia zapisujesz przyciskiem jako
-plik i wczytujesz następnym razem razem z wyciągami.
+W głównym folderze narzędzie zapisze swoje ustawienia (`budzet-ustawienia.json`): Twoje konta, reguły
+i decyzje. Następnym razem wystarczy **Otwórz** na ekranie startowym. Wyciągi zawsze pobierzesz z banku
+jeszcze raz, a pracy włożonej w ustawienia nie, więc **kopię `budzet-ustawienia.json` trzymaj też w innym
+miejscu**. Jeśli folder leży w OneDrive, iCloud albo Dropboksie, jego zawartość synchronizuje się z ich
+chmurą: to Twój wybór, narzędzie samo niczego tam nie wysyła.
+
+**Bez internetu:** otwórz stronę [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases),
+przy najnowszym wydaniu pobierz plik `budzet-z-sensem-<wersja>.zip`, rozpakuj go (w Windows: prawy
+przycisk myszy, *Wyodrębnij wszystkie*) i w rozpakowanym folderze otwórz `index.html` dwuklikiem.
+Ze środka nierozpakowanego ZIP-a strona nie zadziała.
+
+**Firefox i Safari** nie pozwalają stronie zapisywać w folderze. Wskazujesz folder albo pliki do odczytu,
+a ustawienia zapisujesz przyciskiem **Zapisz ustawienia**. Plik `budzet-ustawienia.json` trafi do folderu
+*Pobrane*: przenieś go do folderu z wyciągami (zastępując poprzedni) i następnym razem wskaż razem z nimi.
+Przeglądarka trzyma też kopię roboczą, ale pewniejszy jest zapisany plik, więc zapisuj przed zamknięciem karty.
 
 Chcesz najpierw zobaczyć, jak to działa? Na ekranie startowym jest **Zobacz na przykładowych danych**
 (fikcyjna rodzina, 14 miesięcy).
 
+### Pierwsze uruchomienie, potem raz w miesiącu
+
+1. **Konta i ustawienia**: nadaj kontom nazwy i oznacz konta oszczędnościowe i emerytalne. Bez tego przelew
+   na oszczędności wygląda jak wydatek. Tu też wskażesz kolumny, jeśli narzędzie nie zna pliku Twojego banku
+   (otworzy tę zakładkę samo).
+2. **Do poprawy**: przejdź listę i nadaj kategorie. Z zaznaczonym **Zapamiętaj** narzędzie samo rozpozna
+   tego odbiorcę następnym razem, więc lista z miesiąca na miesiąc się skraca.
+3. Dopiero teraz **Miesiąc**, **Zen budżet** i pozostałe zakładki pokazują wiarygodne liczby.
+
+Raz w miesiącu pobierz z banku plik za ostatnie 2-3 miesiące i dorzuć do `wyciagi`. Starych plików
+nie usuwaj: nakładające się okresy nie szkodzą.
+
 ## Jak pobrać plik z banku
+
+Zaloguj się do banku w przeglądarce na komputerze: aplikacje na telefon zwykle nie mają eksportu do CSV.
 
 | Bank | Co pobrać | Stan |
 |---|---|---|
@@ -43,47 +70,118 @@ Chcesz najpierw zobaczyć, jak to działa? Na ekranie startowym jest **Zobacz na
 | Inny bank | CSV albo XLSX | wskazujesz kolumny raz, narzędzie zapamięta układ |
 
 „Z opisu” znaczy: format znany z publicznych opisów, ale jeszcze nie z prawdziwego pliku klienta.
-Jeśli plik takiego banku się nie wczyta, narzędzie przejdzie do wskazania kolumn. Nazwy przycisków
-w bankowości się zmieniają, więc szukaj słów „historia”, „eksport”, „pobierz”, „CSV”.
+Jeśli plik takiego banku albo innego banku się nie wczyta, narzędzie samo otworzy zakładkę
+**Konta i ustawienia** z podglądem pliku: wybierasz z list, w której kolumnie jest data, kwota i opis.
+Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia”, „eksport”, „pobierz”, „CSV”.
 
 - Pobierz **12 miesięcy, nie 3**: inaczej wypadną ubezpieczenia, wakacje i prezenty.
 - Nakładające się okresy nie szkodzą: dla każdego konta nowszy plik zastępuje starszy w swoim okresie.
-- Dwa konta w banku, którego plik nie podaje numeru rachunku (PKO BP, czasem ING i Alior)? Wrzuć je do
-  osobnych podfolderów, np. `wyciagi/pko-glowne` i `wyciagi/pko-oszczednosci`.
+- Masz więcej niż jedno konto w PKO BP, ING, Millennium, Aliorze, BNP Paribas albo w banku spoza listy? Utwórz dla
+  każdego konta osobny podfolder w `wyciagi`, np. `wyciagi/pko-glowne` i `wyciagi/pko-oszczednosci`.
+  Część plików nie podaje numeru rachunku i bez tego narzędzie połączy oba konta w jedno.
+- **Budżet wspólny z partnerem**: wrzuć do `wyciagi` pliki z kont obojga. Przelewy między Waszymi kontami
+  narzędzie rozpozna jako przesunięcia, nie wydatki. Rola „konto partnera” jest dla konta, którego
+  plików nie wrzucasz.
+- Operacje w obcej walucie (np. konto w euro w Revolucie albo ZEN) są pokazane osobno, poza sumami w złotych.
 
 ## Co pokazuje
 
 | Zakładka | Co tam jest |
 |---|---|
-| Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich), lista operacji |
-| Zen budżet | dobroczynność z wierzchu, potem podział reszty wobec wzorca 60/10/10/10/10 |
-| Ile odkładam | nadwyżka i stopa oszczędności osobno od kwot przelanych na oszczędności; tabela lat pracy (model, nie prognoza) |
+| Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich miesięcy, czyli wartość środkowa, której pojedynczy skok nie zawyża), lista operacji |
+| Zen budżet | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/10/10/10/10 |
+| Ile odkładam | ile zostało z wpływów po wydatkach (nadwyżka i jej procent) i osobno, ile faktycznie trafiło na oszczędności; tabela, ile lat pracy przy danej stopie oszczędności, zanim da się żyć z oszczędności (model, nie prognoza) |
 | Trend | 24 miesiące wpływów, wydatków i odłożonych; lata średnio na miesiąc |
 | Co rośnie | kategorie z największą zmianą rok do roku, z poprawką na inflację |
 | Z automatu | płatności powtarzalne (abonamenty, rachunki, polisy) z kosztem rocznym |
 | Poduszka | koszty stałe, 3 i 6 miesięcy kosztów stałych, ile odkładać na wydatki nieregularne |
-| Inflacja | wydatki i wpływy w dzisiejszych cenach (wskaźniki GUS) |
+| Inflacja | wydatki i wpływy w dzisiejszych cenach (wskaźniki GUS), instrukcja aktualizacji danych |
 | Do poprawy | to, czego narzędzie samo nie rozstrzygnęło |
-| Konta i ustawienia | role kont, części budżetu dla kategorii, reguły (eksport i import), nieznane formaty |
+| Konta i ustawienia | role kont, części budżetu dla kategorii, reguły (eksport i import), próg dużych kwot, nieznane formaty |
 
 ## Jak liczy
 
 - **Konta**: rachunki z plików są codzienne. Oznacz konta oszczędnościowe, emerytalne (IKE, IKZE, PPK),
-  partnera i firmowe. Przelew na oszczędności to „odłożone”, a nie wydatek, i liczy się raz.
+  inwestycyjne, partnera i firmowe. Przelew na oszczędności to „odłożone”, a nie wydatek. Gdy wrzucisz
+  pliki z obu kont, ten sam przelew nie policzy się podwójnie.
 - **Kategorie**: z banku (mBank, Pekao), z Twoich reguł, z historii (ten sam sprzedawca albo rachunek
   odbiorcy). Gdy wybierasz kategorię z zaznaczonym **Zapamiętaj**, powstaje reguła dla odbiorcy albo
   sprzedawcy, która działa wstecz i naprzód.
-- **Do poprawy**: operacje bez kategorii, przelewy, których drugiego konta nie znam, duże jednorazowe
-  wpływy i wydatki (od 5 000 zł, nieregularne). Przy nich decydujesz: zostawić w budżecie
-  (np. wakacje to wydatek nieregularny) albo „poza budżetem” (np. sprzedaż samochodu, darowizna dla
-  rodziny, wkład własny), żeby jednorazowa kwota nie zniekształcała obrazu.
+- **Do poprawy**: operacje bez kategorii, przelewy między kontami, przy których narzędzie nie wie, na które
+  konto poszły pieniądze (np. konto bez pliku w `wyciagi`), duże jednorazowe
+  wpływy i wydatki (domyślnie od 5 000 zł, nieregularne; próg zmienisz w ustawieniach). Przy nich
+  decydujesz: zostawić w budżecie (np. wakacje to wydatek nieregularny) albo „poza budżetem”
+  (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny), żeby jednorazowa kwota nie
+  zniekształcała obrazu.
 - **Zen budżet**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
   zobowiązania 60%, emerytura, wydatki nieregularne, cele długoterminowe i zachcianki po 10%.
   Przypisanie kategorii do części zmienisz w ustawieniach (np. abonament: rachunek czy zachcianka).
-- **Inflacja**: tabela wskaźników GUS jest w narzędziu. Nowszą pobierzesz ze stat.gov.pl („Miesięczne
-  wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku”, CSV) i wrzucisz do folderu budżetu.
-- **Reguły dla doradcy albo na drugi komputer**: *Eksportuj reguły* zapisuje `budzet-reguly.json` bez kwot,
-  dat i opisów operacji. Reguły po numerze rachunku (mogą wskazywać osoby prywatne) domyślnie pomija.
+- **Inflacja**: tabela wskaźników GUS jest wbudowana w narzędzie. Jak ją odświeżyć, opisuje następny punkt.
+- **Reguły dla doradcy albo na drugi komputer**: *Eksportuj reguły* zapisuje `budzet-reguly.json`.
+  W pliku są tylko reguły (sprzedawca, rachunek odbiorcy albo fragment tytułu przelewu, do tego kategoria)
+  i przypisania kategorii do części budżetu. Bez kwot i dat. Przed zapisem widzisz listę i możesz
+  odznaczyć dowolne reguły; te po numerze rachunku (mogą wskazywać osoby prywatne) są domyślnie pominięte.
+
+## Raz na kilka miesięcy: nowe dane GUS o cenach
+
+**Na start nie musisz nic pobierać**: dane GUS są wbudowane w narzędzie. Do tej instrukcji wrócisz, gdy
+zakładka **Inflacja** podpowie, że są nowsze.
+
+Narzędzie nie łączy się z internetem, więc nowsze wskaźniki cen pobierasz sam. GUS dopisuje kolejny
+miesiąc około połowy następnego. Zakładka **Inflacja** pokazuje, do kiedy sięgają dane w użyciu,
+i sama podpowie, gdy GUS ma już nowsze.
+
+1. Otwórz stronę GUS [„Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 r.”](https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-pot-inflacja-/miesieczne-wskazniki-cen-towarow-i-uslug-konsumpcyjnych-od-1982-roku/).
+2. Przewiń pod tabelę, do części „Pliki do pobrania”, i kliknij **Tablica w formacie CSV** (nie XLSX).
+   Nazwa pliku kończy się miesiącem i rokiem ostatnich danych, np. `102026` to dane do października 2026.
+3. W narzędziu, w zakładce **Inflacja**, kliknij **Wczytaj plik GUS (CSV)** i wskaż pobrany plik.
+   Wskaźniki zapiszą się w ustawieniach. Możesz też wrzucić ten plik do podfolderu `wyciagi`:
+   narzędzie rozpozna go po treści, nazwy nie trzeba zmieniać.
+
+## Dopasuj narzędzie do siebie
+
+### Bez programowania
+
+W zakładce **Konta i ustawienia** zmienisz:
+
+- nazwy i role kont (codzienne, oszczędności, emerytura, inwestycje, konto partnera, firmowe, poza budżetem);
+- przypisanie kategorii wydatków do części zen budżetu;
+- próg dużych jednorazowych kwot;
+- reguły: usuniesz zbędną, wyeksportujesz albo wczytasz od kogoś;
+- układ pliku banku, którego narzędzie nie zna (wskazujesz kolumny raz).
+
+### Z asystentem AI
+
+Gdy chcesz zmienić samo narzędzie (nowy bank, inna zakładka, inny wzorzec podziału, własne kategorie),
+możesz to zrobić z asystentem AI, który pracuje na plikach na Twoim komputerze: Claude Code, Codex,
+Gemini CLI albo podobnym. To nie jest zwykły czat w przeglądarce: taki asystent czyta i zmienia pliki
+w folderze, więc trzeba go zainstalować (zwykle też mieć płatne konto u jego dostawcy). Programować
+nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przeglądarce.
+
+1. **Pobierz kod**: ten sam plik `budzet-z-sensem-<wersja>.zip` z [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases)
+   co do pracy bez internetu. Rozpakuj w osobnym folderze, innym niż folder z wyciągami. Przed większą
+   zmianą skopiuj ten folder obok: będziesz mieć do czego wrócić.
+2. **Otwórz ten folder w asystencie.** Instrukcję dla niego zawiera plik [AGENTS.md](AGENTS.md)
+   (ta sama treść jest w `CLAUDE.md`), więc asystent zna zasady narzędzia i układ plików.
+3. **Napisz zwykłymi słowami, co chcesz zmienić.** Przykłady:
+   - „Dodaj mój bank. Oto opis formatu:” i wklej tekst z przycisku **Skopiuj opis formatu (zanonimizowany)**,
+     który pojawia się przy nierozpoznanym pliku w zakładce *Konta i ustawienia*;
+   - „Dodaj kategorię «Zwierzęta» w grupie «Dom i rachunki»”;
+   - „Zmień wzorzec zen budżetu na 50/20/10/10/10”;
+   - „Dodaj zakładkę, która porówna wydatki na dzieci rok do roku”;
+   - „Odśwież wbudowaną tabelę GUS z pobranego pliku”.
+4. **Sprawdź wynik.** Asystent uruchomi testy, jeśli masz zainstalowany Node.js; jeśli nie, napisz mu,
+   że sprawdzisz zmianę w przeglądarce. Otwórz `index.html` z tego folderu, kliknij
+   **Zobacz na przykładowych danych**, a potem otwórz swój folder budżetu.
+5. **Od tej pory używaj swojej wersji**, czyli `index.html` z tego folderu. Strona pod adresem
+   github.io Twoich zmian nie ma.
+
+Dwie zasady bezpieczeństwa:
+
+- **Nie wklejaj asystentowi prawdziwych wyciągów.** Do opisu formatu służy przycisk, który zamienia dane
+  na losowe znaki. Jeśli plik banku się wczytuje, ale źle, wystarczy asystentowi sam wiersz z nazwami kolumn.
+- **Gdy komuś przekazujesz albo publikujesz swoją wersję**, sprawdź, że w folderze z kodem nie ma Twoich
+  wyciągów ani `budzet-ustawienia.json`. Najprościej trzymać je w osobnym folderze budżetu.
 
 ## Czego nie robi
 
@@ -91,7 +189,7 @@ w bankowości się zmieniają, więc szukaj słów „historia”, „eksport”
 - Nie wysyła danych, nie ma kont użytkowników ani reklam.
 - Nie doradza: pokazuje, gdzie idą pieniądze. Decyzje są Twoje.
 
-## Dla programistów i asystentów AI
+## Dla programistów
 
-Instrukcja w [AGENTS.md](AGENTS.md) (ta sama treść w `CLAUDE.md`). Testy: `node --test "testy/*.test.js"`
-(Node 20+, bez zależności).
+Instrukcja techniczna w [AGENTS.md](AGENTS.md) (ta sama treść w `CLAUDE.md`). Testy:
+`node --test "testy/*.test.js"` (Node 20+, bez zależności). Do samego używania narzędzia Node nie jest potrzebny.

@@ -4,10 +4,25 @@ Pracujesz nad „Budżetem z sensem”: budżet domowy z plików bankowych, licz
 Użytkownik to zwykle osoba bez doświadczenia programistycznego, która chce dostosować narzędzie do siebie.
 Odpowiadaj mu po polsku, prostymi słowami.
 
+## Jak pracować z użytkownikiem
+
+- Zanim zmienisz kod, powiedz w dwóch-trzech zdaniach, co zrobisz i które pliki zmienisz. Przy większej
+  zmianie zapytaj, czy o to chodziło.
+- Rób małe kroki. Po każdej zmianie uruchom testy (`node --test "testy/*.test.js"`) i podaj wynik.
+- Powiedz, jak sprawdzić efekt: otworzyć `index.html` z dysku (dwuklik, bez serwera), kliknąć
+  **Zobacz na przykładowych danych**, wejść w konkretną zakładkę. Gdy zmiana dotyczy plików banku,
+  użytkownik sprawdza ją na swoim folderze budżetu.
+- **Nigdy nie proś o prawdziwy wyciąg** ani o `budzet-ustawienia.json`. Do formatu banku wystarczy
+  zanonimizowany opis (przepis niżej) albo sam wiersz z nazwami kolumn.
+- Jeśli użytkownik nie ma Node.js (20+, nodejs.org), testów nie uruchomisz: powiedz to i poproś o sprawdzenie
+  w przeglądarce. Do samego używania narzędzia Node nie jest potrzebny.
+- Przypomnij, że zmiany ma tylko jego kopia: od teraz otwiera `index.html` ze swojego folderu, nie stronę github.io.
+
 ## Zasady, których nie wolno złamać
 
 1. **Zero ruchu sieciowego.** Nie dodawaj bibliotek z CDN, analityki, czcionek z sieci ani `fetch`.
    Nie zmieniaj `Content-Security-Policy` w `index.html`. Dane użytkownika nie mogą opuścić komputera.
+   Zwykły link otwierany w nowej karcie (np. do strony GUS) jest w porządku.
 2. **Zero danych osobowych w repozytorium.** Prawdziwe wyciągi i `budzet-ustawienia.json` są w `.gitignore`.
    Próbki w `testy/probki/` tylko syntetyczne: fikcyjne osoby (Jan Kowalski, Anna Nowak), rachunki z samych zer.
 3. **Bez kroku budowania i bez modułów ES.** Klasyczne `<script src>` w `index.html` (strona musi działać
@@ -22,38 +37,65 @@ Odpowiadaj mu po polsku, prostymi słowami.
 ## Układ
 
 - `index.html` - jedyna strona; kolejność `<script>` to kolejność ładowania (testy czytają ją stąd).
+  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.0.1`), żeby przeglądarka nie łączyła nowych plików
+  ze starymi z pamięci podręcznej. Nowy plik dopisz z tym samym dopiskiem; przy wydaniu podbij `BZS.WERSJA`
+  w `js/rdzen.js` i wszystkie `?v=` naraz.
 - `js/wejscie.js` (kodowanie, CSV, kwoty, daty), `js/xlsx.js` (czytnik XLSX), `js/operacja.js` (model).
 - `js/banki/*.js` - parser na bank; `js/import.js` - rozpoznanie po treści (także pliku GUS); `js/format-wlasny.js` - kreator kolumn.
   Banki „z opisu” (PKO BP, ING, Millennium, Alior, BNP) czytają kolumny po nazwach przez `BZS.naglowek` (`js/operacja.js`);
   źródła formatów są w komentarzu na początku każdego pliku. Po pierwszym prawdziwym pliku klienta ustaw `sprawdzony: true`.
-- `js/scalanie.js` - nakładające się pliki, identyfikatory; `dane/kategorie.js` - kategorie, grupy, części zen.
+- `js/scalanie.js` - nakładające się pliki, identyfikatory; `dane/kategorie.js` - kategorie, grupy, części zen, wzorzec.
 - `js/konta.js`, `js/uczenie.js`, `js/klasyfikacja.js` - role kont, reguły, klasyfikacja; `js/agregaty.js` - sumy i zen.
 - `js/analizy.js` - odkładanie, lata, porównanie okresów, poduszka, salda; `js/powtarzalne.js` - płatności z automatu;
   `js/inflacja.js` + `dane/inflacja-gus.js` - ceny GUS; `js/reguly-wymiana.js` - eksport i import reguł.
 - `js/ui/wykres.js` - wykres liniowy SVG (każda seria: kolor, znacznik, kreska i podpis przy linii).
-- `js/przechowywanie.js` - folder i zapis ustawień; `js/demo.js` - dane przykładowe; `js/ui/*.js` - interfejs.
+- `js/przechowywanie.js` - folder i zapis ustawień (pliki z banku tylko z podfolderu `wyciagi`); `js/demo.js` - dane
+  przykładowe; `js/ui/*.js` - interfejs.
+- `narzedzia/` - skrypty Node do utrzymania (np. odświeżenie tabeli GUS).
 - `testy/` - `node --test "testy/*.test.js"`; `testy/zaladuj.js` ładuje logikę jak przeglądarka.
 
 ## Przepis: dodaj bank
 
-1. Poproś użytkownika o „opis formatu” z kreatora (przycisk **Skopiuj opis formatu** - dane są tam już
-   zastąpione losowymi znakami). Nigdy nie proś o prawdziwy wyciąg.
-2. Zbuduj z niego syntetyczną próbkę `testy/probki/<bank>.csv` (fikcyjne dane, ten sam układ i kodowanie).
-3. Dodaj `js/banki/<bank>.js` wzorem `js/banki/nest.js`: `BZS.banki.push({id, nazwa, sprawdzony, rozpoznaj, czytaj})`.
+1. Poproś użytkownika, żeby wrzucił plik do `wyciagi`, otworzył zakładkę **Konta i ustawienia** i przy
+   nierozpoznanym pliku kliknął **Skopiuj opis formatu (zanonimizowany)**: nagłówek zostaje, w pozostałych
+   wierszach litery i cyfry są losowe. Jeśli plik się wczytuje, ale źle, poproś tylko o wiersz z nazwami kolumn.
+2. Zbuduj z tego syntetyczną próbkę `testy/probki/<bank>.csv` (fikcyjne dane, ten sam układ i kodowanie).
+3. Dodaj `js/banki/<bank>.js` wzorem `js/banki/nest.js` (bank z numerem rachunku w pliku) albo `js/banki/pko.js`
+   (kolumny po nazwach, konto z podfolderu): `BZS.banki.push({id, nazwa, sprawdzony, rozpoznaj, czytaj})`.
    `rozpoznaj` patrzy na treść (nagłówek), nie na nazwę pliku. `czytaj` zwraca `{konta, operacje, okresy}`.
-4. Dopisz `<script src="js/banki/<bank>.js">` w `index.html` przed `js/import.js`.
-5. Dodaj test w `testy/banki.test.js` (wzór dla formatu z opisu: `testy/banki-z-opisu.test.js`), dopisz próbkę
-   do testu „rozpoznanie nie myli banków”, uruchom wszystkie testy, otwórz `index.html` i sprawdź import.
+4. Dopisz `<script src="js/banki/<bank>.js?v=<wersja>">` w `index.html` przed `js/import.js`.
+5. Dodaj test (wzór: `testy/banki.test.js` albo `testy/banki-z-opisu.test.js`) i dopisz próbkę do testu
+   „rozpoznanie nie myli banków” w `testy/banki-z-opisu.test.js`. Uruchom wszystkie testy.
+6. Poproś użytkownika, żeby otworzył swój folder budżetu i sprawdził w zakładce **Miesiąc**, czy kwoty się zgadzają.
+
+## Przepis: dodaj kategorię
+
+Kategorie i ich grupy są w `BZS.GRUPY` w `dane/kategorie.js` (wydatki), `BZS.PRZYCHODY` (wpływy).
+Nową kategorię wydatku dopisz do właściwej grupy. Domyślnie trafia do części „Stałe zobowiązania”; inną część
+ustaw w `BZS.CZESC_DOMYSLNA` (tamże) albo zostaw użytkownikowi w ustawieniach. Pole `ustawienia.kategorieWlasne`
+istnieje w modelu, ale aplikacja nie ma jeszcze przycisku do dodawania kategorii.
+
+## Przepis: zmień wzorzec zen budżetu
+
+Wzorzec to `BZS.WZORZEC` w `dane/kategorie.js` (kolejność jak `BZS.CZESCI`, suma 100). Zaktualizuj też opisy
+z liczbami 60/10/10/10/10 w `js/ui/widok-zen.js` i w `README.md`.
 
 ## Przepis: odśwież wbudowaną tabelę GUS
 
-Pobierz ze stat.gov.pl „Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku” (CSV) i wygeneruj
-na nowo `dane/inflacja-gus.js` (wiersze „Grudzień poprzedniego roku = 100” od 2005 r., format jak w pliku).
-Klient nie musi czekać na nową wersję: wystarczy, że wrzuci ten CSV do folderu budżetu.
+1. Użytkownik pobiera ze strony GUS (adres w `BZS.ADRES_GUS` w `js/inflacja.js`) plik **Tablica w formacie CSV**.
+2. Uruchom `node narzedzia/gus-do-js.js <ścieżka do pliku>`. Skrypt sprawdzi plik i zapisze na nowo
+   `dane/inflacja-gus.js` (wiersze „Grudzień poprzedniego roku = 100” od 2005 r. i `BZS.GUS_OSTATNI`).
+3. Uruchom testy.
+
+Użytkownik nie musi czekać na nową wersję: w zakładce **Inflacja** wczyta ten sam plik przyciskiem
+**Wczytaj plik GUS (CSV)** (zapis w `ustawienia.inflacja`) albo wrzuci go do podfolderu `wyciagi`.
+Zakładka sama podpowiada, gdy GUS ma już nowsze dane (`BZS.oczekiwanyGus`).
 
 ## Przepis: dodaj widok (zakładkę)
 
 1. Policz dane w nowym pliku logiki (bez DOM) i dodaj do niego test.
-2. Dodaj `js/ui/widok-<nazwa>.js` z funkcją `BZS.ui.rysuj<Nazwa>()`, która wypełnia `#tresc` (wzór: `js/ui/widok-zen.js`).
+2. Dodaj `js/ui/widok-<nazwa>.js` z funkcją `BZS.ui.rysuj<Nazwa>()`, która wypełnia `#tresc` (wzór: `js/ui/widok-zen.js`;
+   z wykresem: `js/ui/widok-trend.js`).
 3. Dopisz wpis w `BZS.WIDOKI` w `js/ui/aplikacja.js` i `<script>` w `index.html` przed `js/ui/aplikacja.js`.
+   Plik logiki dopisz w `index.html` przed plikami `js/ui/`.
 4. Sprawdź w przeglądarce na danych przykładowych (przycisk na ekranie startowym), także na szerokości telefonu.

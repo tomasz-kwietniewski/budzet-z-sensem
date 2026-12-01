@@ -1,6 +1,5 @@
 // Klasyfikacja operacji: typ (przychód, wydatek, odłożone, przesunięcie, poza budżetem, do sprawdzenia),
 // kategoria, część zen dla odłożonych i powód trafienia na listę „Do poprawy”.
-// Wzór: budzet-domowy/budzet/klasyfikacja.py, uproszczony o mechanizmy specyficzne dla jednej rodziny.
 "use strict";
 
 BZS.TYPY = { przychod: "przychód", wydatek: "wydatek", odlozone: "odłożone", przesuniecie: "przesunięcie",

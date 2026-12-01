@@ -1,5 +1,4 @@
 // ZEN „Account Statement” (CSV, przecinek, kropka dziesiętna, daty po angielsku).
-// Wzór: budzet-domowy/budzet/parsery_inne.py.
 "use strict";
 
 BZS.banki.push({

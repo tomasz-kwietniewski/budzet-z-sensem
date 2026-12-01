@@ -1,5 +1,5 @@
 // Revolut „zestawienie” (CSV po polsku): osobne sekcje kont w walutach, w każdej „Wyciąg z transakcjami”.
-// Okres pliku tylko w nazwie (_RRRR-MM-DD_do_RRRR-MM-DD). Wzór: budzet-domowy/budzet/parsery_inne.py.
+// Okres pliku tylko w nazwie (_RRRR-MM-DD_do_RRRR-MM-DD).
 "use strict";
 
 BZS.banki.push({

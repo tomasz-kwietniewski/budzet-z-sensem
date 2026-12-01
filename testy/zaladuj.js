@@ -9,7 +9,7 @@ const KORZEN = path.join(__dirname, "..");
 
 function plikiLogiki() {
   const html = fs.readFileSync(path.join(KORZEN, "index.html"), "utf8");
-  return [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((p) => !p.startsWith("js/ui/"));
+  return [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1].replace(/\?.*$/, "")).filter((p) => !p.startsWith("js/ui/"));
 }
 
 function zaladuj() {

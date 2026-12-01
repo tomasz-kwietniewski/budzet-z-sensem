@@ -1,4 +1,4 @@
-// Pekao „Lista operacji” (CSV, średnik, z kategoriami). Wzór: budzet-domowy/budzet/parsery_inne.py.
+// Pekao „Lista operacji” (CSV, średnik, z kategoriami).
 "use strict";
 
 // Kategorie Pekao przełożone na nazwy kategorii mBanku (jeden słownik kategorii w narzędziu).

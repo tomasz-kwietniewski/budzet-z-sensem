@@ -98,3 +98,10 @@ test("reguły: eksport bez rachunków i bez reguł z importu, import nie nadpisu
   assert.equal(v.czesci.VoD, "Zachcianki");
   assert.throws(() => BZS.importujReguly(v, { wersja: 1 }), /plik reguł/);
 });
+
+test("oczekiwany miesiąc GUS: do 15. dnia dwa miesiące wstecz, potem jeden", () => {
+  assert.equal(BZS.oczekiwanyGus(new Date(2026, 11, 1)), "2026-10");
+  assert.equal(BZS.oczekiwanyGus(new Date(2026, 11, 16)), "2026-11");
+  assert.equal(BZS.oczekiwanyGus(new Date(2027, 0, 10)), "2026-11");
+  assert.equal(BZS.oczekiwanyGus(new Date(2027, 1, 20)), "2027-01");
+});

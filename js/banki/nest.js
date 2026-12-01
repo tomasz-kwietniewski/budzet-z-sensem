@@ -1,5 +1,4 @@
 // Nest Bank „Historia operacji” (CSV, przecinek, kropka dziesiętna), nagłówek z numerem rachunku i okresem.
-// Wzór: budzet-domowy/budzet/parsery_inne.py.
 "use strict";
 
 BZS.banki.push({

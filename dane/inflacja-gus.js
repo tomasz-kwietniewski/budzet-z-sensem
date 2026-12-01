@@ -1,6 +1,7 @@
 // Wskaźniki cen towarów i usług konsumpcyjnych GUS, „Grudzień poprzedniego roku = 100”, od 2005 r.
 // Źródło: GUS, „Miesięczne wskaźniki cen towarów i usług konsumpcyjnych od 1982 roku” (stat.gov.pl), dane publiczne.
-// Nowszy plik CSV z GUS wrzucony do folderu budżetu zastępuje tę tabelę (narzędzie samo nie łączy się z siecią).
+// Wygenerowane przez narzedzia/gus-do-js.js. Nowszy plik CSV z GUS wczytany w widoku „Inflacja” (albo wrzucony
+// do podfolderu wyciagi) zastępuje tę tabelę; narzędzie samo nie łączy się z siecią.
 "use strict";
 BZS.GUS = {
   "2005": [100.1, 100.0, 100.2, 100.5, 100.8, 100.6, 100.4, 100.3, 100.7, 101.1, 100.9, 100.7],

@@ -1,5 +1,5 @@
 // Kategorie narzędzia: nazwy jak w mBanku (najpopularniejszy eksport z kategoriami), w grupach.
-// Wzór grup: budzet-domowy/budzet/dashboard.py NADKATEGORIE. Klient może dodać własne kategorie.
+// Nowa kategoria: dopisz ją do grupy poniżej (w aplikacji nie ma jeszcze przycisku do dodawania kategorii).
 "use strict";
 
 BZS.GRUPY = {

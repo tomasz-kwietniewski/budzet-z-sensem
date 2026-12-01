@@ -18,8 +18,8 @@ BZS.ui.start = async function () {
           <p>Folder <b>${ui.esc(zapamietany.name)}</b></p>
           <button type="button" class="przycisk glowny" id="wznow">Otwórz</button></div>` : ""}
         ${folder ? `<div class="karta-startu${zapamietany ? "" : " glowna"}"><h2>${zapamietany ? "Inny folder" : "Zacznij od folderu"}</h2>
-          <p>Wybierz (albo utwórz) folder, np. <i>Mój budżet</i>. Pliki z banku wrzucaj do podfolderu <i>wyciagi</i>,
-            narzędzie samo zapisze tam swoje ustawienia.</p>
+          <p>Wybierz (albo utwórz) folder, np. <i>Mój budżet</i>. Pliki z banku wrzucaj do jego podfolderu <i>wyciagi</i>,
+            a ustawienia narzędzie zapisze samo w głównym folderze.</p>
           <button type="button" class="przycisk${zapamietany ? "" : " glowny"}" id="wybierz-folder">Wybierz folder budżetu</button></div>` : ""}
         <div class="karta-startu"><h2>${folder ? "Bez zapisu w folderze" : "Wybierz folder albo pliki"}</h2>
           <p>Wskaż folder z wyciągami albo przeciągnij pliki. ${folder ? "" : "Ta przeglądarka nie zapisuje do folderu, więc "}Ustawienia
