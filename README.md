@@ -3,9 +3,17 @@
 Budżet domowy z plików, które pobierasz z banku. Działa w przeglądarce na komputerze, bez instalacji,
 bez konta i bez abonamentu. **Wyciągi i ustawienia nie opuszczają Twojego komputera.** Strona przychodzi
 z internetu tylko po to, żeby się wyświetlić; wbudowana blokada (Content-Security-Policy) nie pozwala
-przeglądarce wysłać z niej żadnych danych. Po otwarciu strony możesz nawet wyłączyć internet.
+przeglądarce wysłać z niej żadnych danych.
 
-Pokazuje liczby, niczego nie rekomenduje. Podział wpływu porównuje ze wzorcem 60/10/10/10/10
+**Nie musisz wierzyć na słowo.** Sprawdzisz to na trzy sposoby:
+
+1. **Wyłącz internet.** Otwórz stronę, wyłącz Wi-Fi albo włącz tryb samolotowy i dopiero wtedy wybierz pliki
+   z banku. Narzędzie działa dalej, bo niczego nie potrzebuje z sieci. Strona sama pokaże, że internet jest wyłączony.
+2. **Pobierz narzędzie na komputer**: [budzet-z-sensem.zip](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip),
+   rozpakuj i otwieraj `index.html` z dysku, bez żadnej strony internetowej.
+3. **Kod jest otwarty** (to repozytorium): każdy programista może go przejrzeć.
+
+Pokazuje liczby, niczego nie rekomenduje. Podział wpływu porównuje ze wzorcem 60/20/10/10
 z poradnika [Finanse z sensem](https://finansezsensem.pl/).
 
 > Wersja otwarta, bez wsparcia technicznego. Możesz ją dowolnie zmieniać (licencja MIT), także z pomocą
@@ -27,10 +35,10 @@ jeszcze raz, a pracy włożonej w ustawienia nie, więc **kopię `budzet-ustawie
 miejscu**. Jeśli folder leży w OneDrive, iCloud albo Dropboksie, jego zawartość synchronizuje się z ich
 chmurą: to Twój wybór, narzędzie samo niczego tam nie wysyła.
 
-**Bez internetu:** otwórz stronę [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases),
-przy najnowszym wydaniu pobierz plik `budzet-z-sensem-<wersja>.zip`, rozpakuj go (w Windows: prawy
+**Bez internetu:** pobierz [budzet-z-sensem.zip](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip)
+(zawsze najnowsza wersja; ten sam przycisk jest na ekranie startowym), rozpakuj go (w Windows: prawy
 przycisk myszy, *Wyodrębnij wszystkie*) i w rozpakowanym folderze otwórz `index.html` dwuklikiem.
-Ze środka nierozpakowanego ZIP-a strona nie zadziała.
+Ze środka nierozpakowanego ZIP-a strona nie zadziała. Starsze wersje są w [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases).
 
 **Firefox i Safari** nie pozwalają stronie zapisywać w folderze. Wskazujesz folder albo pliki do odczytu,
 a ustawienia zapisujesz przyciskiem **Zapisz ustawienia**. Plik `budzet-ustawienia.json` trafi do folderu
@@ -89,7 +97,7 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
 | Zakładka | Co tam jest |
 |---|---|
 | Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich miesięcy, czyli wartość środkowa, której pojedynczy skok nie zawyża), lista operacji |
-| Zen budżet | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/10/10/10/10 |
+| Zen budżet | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/20/10/10 |
 | Ile odkładam | ile zostało z wpływów po wydatkach (nadwyżka i jej procent) i osobno, ile faktycznie trafiło na oszczędności; tabela, ile lat pracy przy danej stopie oszczędności, zanim da się żyć z oszczędności (model, nie prognoza) |
 | Trend | 24 miesiące wpływów, wydatków i odłożonych; lata średnio na miesiąc |
 | Co rośnie | kategorie z największą zmianą rok do roku, z poprawką na inflację |
@@ -115,7 +123,12 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
   (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny), żeby jednorazowa kwota nie
   zniekształcała obrazu.
 - **Zen budżet**: najpierw dobroczynność (parę procent z wierzchu), potem podział reszty: stałe
-  zobowiązania 60%, emerytura, wydatki nieregularne, cele długoterminowe i zachcianki po 10%.
+  zobowiązania 60%, inwestycje 20%, wydatki nieregularne 10% i zachcianki 10%. Inwestycje to pieniądze
+  odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania (emerytura, IKE, IKZE, PPK,
+  obligacje, giełda, cele na lata), czyli konsumpcja przesunięta w przyszłość. Wzorzec opiera się na
+  modelu Richarda Jenkinsa, w którym emerytura i cele długoterminowe to osobne części po 10%.
+  Konto oszczędnościowe na konkretne wydatki (wakacje, ubezpieczenie auta) przypiszesz w ustawieniach
+  do wydatków nieregularnych.
   Przypisanie kategorii do części zmienisz w ustawieniach (np. abonament: rachunek czy zachcianka).
 - **Inflacja**: tabela wskaźników GUS jest wbudowana w narzędzie. Jak ją odświeżyć, opisuje następny punkt.
 - **Reguły dla doradcy albo na drugi komputer**: *Eksportuj reguły* zapisuje `budzet-reguly.json`.

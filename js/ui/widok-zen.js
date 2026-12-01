@@ -1,4 +1,4 @@
-// Widok „Zen budżet”: podział wpływu wobec wzorca 60/10/10/10/10, dobroczynność z wierzchu.
+// Widok „Zen budżet”: podział wpływu wobec wzorca 60/20/10/10, dobroczynność z wierzchu.
 "use strict";
 
 BZS.ui.rysujZen = function () {
@@ -11,7 +11,7 @@ BZS.ui.rysujZen = function () {
   const z = BZS.zen(s.operacje, ms, s.ustawienia), n = ms.length;
   const opisOkresu = n === 1 ? BZS.nazwaMiesiaca(ms[0]) : `${BZS.nazwaMiesiaca(ms[0])} - ${BZS.nazwaMiesiaca(ms[n - 1])}`;
   const max = Math.max(0.01, ...z.czesci.flatMap((c) => [c.proc, c.wzorzec]));
-  const odlozone = new Set(["Emerytura", "Cele długoterminowe"]);
+  const odlozone = new Set(["Inwestycje"]);
   const wiersze = z.czesci.map((c) => {
     const roznica = Math.round((c.proc - c.wzorzec) * 1000) / 10;
     const opisR = roznica === 0 ? "tyle co wzorzec" : `${roznica > 0 ? "+" : ""}${String(roznica).replace(".", ",")} pkt wobec wzorca`;
@@ -38,9 +38,11 @@ BZS.ui.rysujZen = function () {
         Punkt odniesienia z poradnika: jeden procent, dwa, pięć - tyle, ile dziś naprawdę możesz.</p>
       <div class="czesci">${wiersze}</div>
       <p class="bilans">${bilans}</p>` : `<p class="pusto">Brak wpływów w tym okresie.</p>`}
-      <p class="pod">Wzorzec: model 60/10/10/10/10 w wersji z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.
-        Najpierw parę procent na dobroczynność, z reszty 60% na stałe zobowiązania i po 10% na emeryturę, wydatki nieregularne,
-        cele długoterminowe i zachcianki. Procent pięciu części liczony od wpływów po odjęciu dobroczynności. Kreska na pasku to wzorzec.
+      <p class="pod">Wzorzec: 60/20/10/10 w wersji z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.
+        Najpierw parę procent na dobroczynność, z reszty 60% na stałe zobowiązania, 20% na inwestycje, 10% na wydatki nieregularne
+        i 10% na zachcianki. Inwestycje to pieniądze odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania
+        (emerytura, IKE, IKZE, PPK, obligacje, giełda, cele na lata): konsumpcja przesunięta w przyszłość.
+        Procent czterech części liczony od wpływów po odjęciu dobroczynności. Kreska na pasku to wzorzec.
         Przypisanie kategorii do części zmienisz w zakładce „Konta i ustawienia”.</p>
     </section>`;
   for (const b of t.querySelectorAll(".chip")) b.onclick = () => { s.zakresZen = b.dataset.w; ui.rysuj(); };

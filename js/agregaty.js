@@ -47,7 +47,7 @@ BZS.typowo = function (sumy, miesiac, pole, grupa) {
 };
 
 /**
- * Zen budżet dla listy miesięcy: dobroczynność z wierzchu (procent wpływów), pięć części od wpływów po odjęciu
+ * Zen budżet dla listy miesięcy: dobroczynność z wierzchu (procent wpływów), cztery części od wpływów po odjęciu
  * dobroczynności. Wydatek zapłacony wprost z konta przypisanego do „Wydatków nieregularnych” (FWN) nie liczy
  * się drugi raz - te pieniądze policzono już przy wpłacie na FWN.
  */
@@ -63,7 +63,7 @@ BZS.zen = function (operacje, miesiace, ustawienia) {
     if (o.typ === "wydatek") {
       if (fwn(o.konto)) continue;
       czesc = BZS.czescKategorii(o.kategoria, ustawienia); nazwa = o.kategoria;
-    } else if (o.typ === "odlozone") { czesc = o.czesc || "Cele długoterminowe"; nazwa = o.kategoria; }
+    } else if (o.typ === "odlozone") { czesc = o.czesc || "Inwestycje"; nazwa = o.kategoria; }
     else continue;
     suma[czesc] = (suma[czesc] || 0) - o.kwotaGr;
     const k = kategorie[czesc] = kategorie[czesc] || {};

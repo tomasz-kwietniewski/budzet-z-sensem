@@ -23,12 +23,12 @@ BZS.rolaKonta = function (id, ustawienia, kontaZPlikow) {
   return kontaZPlikow && kontaZPlikow.has(id) ? "codzienne" : null;
 };
 
-/** Część zen dla odłożonych na konto (emerytura do „Emerytury”, reszta do „Celów długoterminowych”,
- *  chyba że klient przypisał konto inaczej, np. fundusz wydatków nieregularnych). */
+/** Część zen dla odłożonych na konto: „Inwestycje”, chyba że klient przypisał konto inaczej
+ *  (np. konto oszczędnościowe na wydatki nieregularne). */
 BZS.czescKonta = function (id, ustawienia) {
   const k = ustawienia.konta[id] || {};
-  if (k.czesc) return k.czesc;
-  return k.rola === "emerytura" ? "Emerytura" : "Cele długoterminowe";
+  if (k.czesc) return BZS.STARE_CZESCI[k.czesc] || k.czesc;
+  return "Inwestycje";
 };
 
 /**

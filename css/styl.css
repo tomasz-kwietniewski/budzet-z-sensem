@@ -156,3 +156,14 @@ tr.ty td { background: var(--wypuk); font-weight: 700; }
 .nowa-kategoria summary { cursor: pointer; color: var(--akcent); font-size: 14px; margin: 4px 0; }
 .blad { margin: 4px 0 0; color: var(--wydatki); font-weight: 600; font-size: 13px; }
 .blad:empty { display: none; }
+.zaufanie { max-width: 760px; margin: 18px 0 6px; padding: 14px 18px; border: 1px solid var(--linia); border-left: 4px solid var(--akcent);
+  border-radius: 10px; background: var(--karta); }
+.zaufanie h2 { font-size: 17px; margin: 0 0 8px; }
+.zaufanie ol { margin: 0 0 10px; padding-left: 22px; }
+.zaufanie li { margin: 6px 0; }
+.stan-sieci { margin: 0 0 8px; }
+.przyciski-lewo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+a.przycisk { text-decoration: none; color: inherit; }
+.stan-sieci { font-weight: 600; }
+.stan-sieci[hidden] { display: none; }
+#pasek .stan-sieci { display: block; font-size: 12.5px; }

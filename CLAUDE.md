@@ -79,7 +79,8 @@ domyślnie do części „Stałe zobowiązania”; inną część ustaw w `BZS.C
 ## Przepis: zmień wzorzec zen budżetu
 
 Wzorzec to `BZS.WZORZEC` w `dane/kategorie.js` (kolejność jak `BZS.CZESCI`, suma 100). Zaktualizuj też opisy
-z liczbami 60/10/10/10/10 w `js/ui/widok-zen.js` i w `README.md`.
+z liczbami 60/20/10/10 w `js/ui/widok-zen.js` i w `README.md`. Stare nazwy części z zapisanych ustawień
+mapuje `BZS.STARE_CZESCI` (przy wczytaniu w `js/przechowywanie.js`).
 
 ## Przepis: odśwież wbudowaną tabelę GUS
 
@@ -100,3 +101,8 @@ Zakładka sama podpowiada, gdy GUS ma już nowsze dane (`BZS.oczekiwanyGus`).
 3. Dopisz wpis w `BZS.WIDOKI` w `js/ui/aplikacja.js` i `<script>` w `index.html` przed `js/ui/aplikacja.js`.
    Plik logiki dopisz w `index.html` przed plikami `js/ui/`.
 4. Sprawdź w przeglądarce na danych przykładowych (przycisk na ekranie startowym), także na szerokości telefonu.
+
+## Przepis: wydanie
+
+Podbij `BZS.WERSJA` i `?v=` (opis wyżej), scal do `main`, utwórz wydanie na GitHubie. Plik ZIP w wydaniu musi się
+nazywać `budzet-z-sensem.zip`: na ten stały adres (`BZS.ADRES_ZIP`) prowadzi przycisk „Pobierz na komputer”.

@@ -13,6 +13,7 @@ BZS.ui.start = async function () {
       <h1>Budżet z sensem</h1>
       <p class="lead">Twój budżet domowy z plików, które pobierasz z banku. Wszystko liczy się w tej przeglądarce:
         wyciągi i ustawienia nie opuszczają Twojego komputera, a strona nie ma jak ich wysłać.</p>
+      ${ui.zaufanie()}
       <div class="karty-startu">
         ${zapamietany ? `<div class="karta-startu glowna"><h2>Wróć do swojego budżetu</h2>
           <p>Folder <b>${ui.esc(zapamietany.name)}</b></p>
@@ -47,6 +48,7 @@ BZS.ui.start = async function () {
       <p class="stopka">Wersja ${BZS.WERSJA}. Narzędzie otwarte i bezpłatne, bez wsparcia technicznego. Pokazuje liczby, niczego nie rekomenduje.
         Model podziału budżetu z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.</p>
     </div>`;
+  ui.stanSieci();
   const blad = (e) => { if (e && e.name !== "AbortError") ui.komunikat("Nie udało się otworzyć: " + e.message); };
   const otworzFolder = async (uchwyt) => {
     if (!(await BZS.zgodaNaFolder(uchwyt))) return ui.komunikat("Bez zgody przeglądarki nie odczytam folderu.");
@@ -74,3 +76,33 @@ BZS.ui.start = async function () {
   strefa.ondrop = (e) => { e.preventDefault(); strefa.classList.remove("nad"); zPlikow([...e.dataTransfer.files]).catch(blad); };
   ui.$("#demo").onclick = () => { const d = BZS.demo(); s.zrobione = []; ui.zaladuj(d.pliki, d.ustawienia, "demo").then(() => { s.widok = "zen"; ui.rysuj(); }); };
 };
+
+/** Ramka „Twoje dane zostają u Ciebie”: jak to sprawdzić samemu, bez wiary na słowo. */
+BZS.ui.zaufanie = function () {
+  const zDysku = location.protocol === "file:";
+  return `<section class="zaufanie" aria-label="Twoje dane zostają u Ciebie">
+    <h2>Twoje dane zostają u Ciebie. Sprawdź to sam</h2>
+    <p class="stan-sieci" data-stan-sieci></p>
+    <ol>
+      <li><b>Wyłącz internet.</b> Gdy strona jest już otwarta, wyłącz Wi-Fi albo włącz tryb samolotowy i dopiero wtedy wybierz
+        pliki z banku. Narzędzie działa dalej, bo niczego nie potrzebuje z sieci i nie ma dokąd wysłać danych.</li>
+      <li><b>Albo pobierz je na komputer</b> i otwieraj z dysku, bez żadnej strony internetowej. Pobierasz raz, a nowszą wersję
+        tylko wtedy, gdy chcesz.</li>
+      <li><b>Kod jest otwarty</b>: każdy programista może go przejrzeć. Strona ma też regułę bezpieczeństwa, przy której
+        przeglądarka blokuje każde połączenie wychodzące z narzędzia.</li>
+    </ol>
+    <p class="przyciski-lewo">${zDysku ? "" : `<a class="przycisk" href="${BZS.ADRES_ZIP}">Pobierz na komputer (ZIP)</a>`}
+      <a class="przycisk" href="${BZS.ADRES_KODU}" target="_blank" rel="noopener">Zobacz kod</a></p>
+    ${zDysku ? "" : `<p class="pod">Po pobraniu: rozpakuj plik (w Windows prawy przycisk myszy, „Wyodrębnij wszystkie”) i otwórz
+      <i>index.html</i> dwuklikiem.</p>`}
+  </section>`;
+};
+
+/** Napis o stanie sieci na ekranie startowym i na pasku: zmienia się od razu po wyłączeniu internetu. */
+BZS.ui.stanSieci = function () {
+  const tekst = location.protocol === "file:" ? "Działasz na wersji pobranej na komputer: strona nie przychodzi z internetu."
+    : navigator.onLine === false ? "Internet jest wyłączony, a narzędzie działa normalnie." : "";
+  for (const el of document.querySelectorAll("[data-stan-sieci]")) { el.textContent = tekst; el.hidden = !tekst; }
+};
+addEventListener("online", () => BZS.ui.stanSieci());
+addEventListener("offline", () => BZS.ui.stanSieci());

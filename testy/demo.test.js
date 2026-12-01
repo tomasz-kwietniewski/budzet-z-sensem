@@ -26,7 +26,7 @@ test("demo: oba pliki rozpoznane, przelewy własne sparowane, słownik uczy Erst
   const z = BZS.zen(ops, pelne, d.ustawienia);
   const proc = Object.fromEntries(z.czesci.map((c) => [c.nazwa, Math.round(c.proc * 100)]));
   assert.ok(proc["Stałe zobowiązania"] > 40 && proc["Stałe zobowiązania"] < 80, JSON.stringify(proc));
-  assert.ok(proc["Emerytura"] >= 4 && proc["Emerytura"] <= 6, JSON.stringify(proc));
+  assert.ok(proc["Inwestycje"] >= 3 && proc["Inwestycje"] <= 6, JSON.stringify(proc));
   assert.ok(proc["Wydatki nieregularne"] >= 8, JSON.stringify(proc));
   assert.ok(Math.abs(z.dobrProc - 100 / 8600) < 0.005);
 });

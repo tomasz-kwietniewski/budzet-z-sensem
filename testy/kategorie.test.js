@@ -2,7 +2,7 @@
 // Własne kategorie klienta: dodawanie, grupa, typ (wydatek albo wpływ), usuwanie, eksport.
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { zaladuj } = require("./zaladuj");
+const { zaladuj, jak } = require("./zaladuj");
 
 const BZS = zaladuj();
 const CODZ = "11110000000000000000000001";
@@ -66,4 +66,14 @@ test("usuwanie: tylko nieużywana kategoria; eksport reguł zabiera własne kate
   assert.equal(u.czesci["Działka"], undefined);
   const plik = BZS.eksportujReguly(u, {});
   assert.deepEqual({ ...plik.kategorieWlasne }, { "Zwierzęta": "Dom i rachunki" });
+});
+
+test("model 60/20/10/10: ustawienia z części Emerytura i Cele długoterminowe wczytują się jako Inwestycje", () => {
+  assert.deepEqual(jak(BZS.CZESCI), ["Stałe zobowiązania", "Inwestycje", "Wydatki nieregularne", "Zachcianki"]);
+  assert.equal(BZS.WZORZEC.reduce((a, b) => a + b, 0), 100);
+  const stare = { ...jak(BZS.noweUstawienia()), konta: { A: { rola: "oszczednosci", czesc: "Cele długoterminowe" },
+    B: { rola: "oszczednosci", czesc: "Wydatki nieregularne" }, C: { rola: "emerytura", czesc: "Emerytura" } } };
+  const u = BZS.wczytajUstawienia(JSON.stringify(stare));
+  assert.deepEqual([u.konta.A.czesc, u.konta.B.czesc, u.konta.C.czesc], ["Inwestycje", "Wydatki nieregularne", "Inwestycje"]);
+  assert.equal(BZS.czescKonta("X", u), "Inwestycje");
 });

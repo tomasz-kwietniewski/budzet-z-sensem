@@ -36,11 +36,11 @@ test("zen: dobroczynność z wierzchu, części od reszty, wydatek z FWN nie lic
   assert.equal(z.dobr, 40000);
   assert.equal(z.baza, 1960000);
   const po = Object.fromEntries(z.czesci.map((c) => [c.nazwa, c.kwota]));
-  assert.deepEqual(jak(po), { "Stałe zobowiązania": 1176000, "Emerytura": 196000, "Wydatki nieregularne": 200000,
-    "Cele długoterminowe": 0, "Zachcianki": 129800 });
+  assert.deepEqual(jak(po), { "Stałe zobowiązania": 1176000, "Inwestycje": 196000, "Wydatki nieregularne": 200000,
+    "Zachcianki": 129800 });
   assert.equal(z.czesci[0].proc, 0.6);
   assert.equal(z.reszta, 2000000 - 40000 - 1176000 - 196000 - 200000 - 129800);
-  assert.deepEqual(jak(z.czesci[4].kategorie), [["Wyjścia i wydarzenia", 120000], ["VoD", 9800]]);
+  assert.deepEqual(jak(z.czesci[3].kategorie), [["Wyjścia i wydarzenia", 120000], ["VoD", 9800]]);
 });
 
 test("zen: okres bez wpływów nie dzieli przez zero", () => {

@@ -28,9 +28,13 @@ BZS.OSZCZEDNOSCI = ["Lokaty i konto oszcz.", "Emerytura", "Obligacje", "Oszczęd
 // Kategorie, które nie mówią, na co poszły pieniądze (przelew między kontami w mBanku).
 BZS.WEWNETRZNE = ["Przelew własny", "Nieistotne - inne"];
 
-// Zen budżet (model 60/10/10/10/10 w wersji z poradnika Finanse z sensem): pięć części i dobroczynność.
-BZS.CZESCI = ["Stałe zobowiązania", "Emerytura", "Wydatki nieregularne", "Cele długoterminowe", "Zachcianki"];
-BZS.WZORZEC = [60, 10, 10, 10, 10];
+// Zen budżet: model 60/20/10/10 w wersji z poradnika Finanse z sensem (na podstawie modelu Richarda Jenkinsa, w którym
+// emerytura i cele długoterminowe to osobne części po 10%): cztery części i dobroczynność. „Inwestycje” to pieniądze
+// odłożone, zaoszczędzone albo zainwestowane bez planu szybkiego wydania, czyli konsumpcja przesunięta w przyszłość.
+BZS.CZESCI = ["Stałe zobowiązania", "Inwestycje", "Wydatki nieregularne", "Zachcianki"];
+BZS.WZORZEC = [60, 20, 10, 10];
+/** Dawne nazwy części (do wersji 1.0.1) w zapisanych ustawieniach. */
+BZS.STARE_CZESCI = { "Emerytura": "Inwestycje", "Cele długoterminowe": "Inwestycje" };
 BZS.DOBROCZYNNOSC = "Dobroczynność";
 // Domyślne przypisanie kategorii wydatków do części; kategoria spoza listy to stałe zobowiązania.
 // Abonamenty: rozrywka (VoD, Spotify, gry) to zachcianki, rachunki (telefon, internet) to zobowiązania.

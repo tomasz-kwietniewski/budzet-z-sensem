@@ -5,6 +5,9 @@ var BZS = globalThis.BZS = globalThis.BZS || {};
 BZS.banki = BZS.banki || [];
 
 BZS.WERSJA = "1.1.0";
+// Stały adres najnowszego ZIP-a (plik w każdym wydaniu nazywa się tak samo) i otwartego kodu.
+BZS.ADRES_ZIP = "https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip";
+BZS.ADRES_KODU = "https://github.com/tomasz-kwietniewski/budzet-z-sensem";
 BZS.NBSP = " ";
 
 /** Grosze na tekst „1 234 zł” (bez groszy) albo z groszami, gdy `zGroszami`. */

@@ -72,10 +72,11 @@ BZS.ui.rysujPasek = function () {
   const zrodlo = s.zrodlo === "folder" ? `Folder: <b>${ui.esc(s.nazwaFolderu)}</b>, ustawienia zapisują się same`
     : s.zrodlo === "demo" ? "Przykładowe dane fikcyjnej rodziny (nic nie jest zapisywane)"
       : "Tryb ręczny: ustawienia zapisz przyciskiem obok";
-  ui.$("#pasek").innerHTML = `<span class="zrodlo">${zrodlo}</span>
+  ui.$("#pasek").innerHTML = `<span class="zrodlo">${zrodlo}<span class="stan-sieci" data-stan-sieci></span></span>
     ${s.zrodlo === "reczny" ? `<button type="button" class="przycisk ${s.niezapisane ? "glowny" : ""}" id="zapisz-ust">${s.niezapisane ? "Zapisz ustawienia (są zmiany)" : "Zapisz ustawienia"}</button>` : ""}
     <button type="button" class="przycisk" id="dodaj-pliki">+ Pliki z banku</button>
     <button type="button" class="przycisk" id="na-start">Zmień folder</button>`;
+  ui.stanSieci();
   const z = ui.$("#zapisz-ust");
   if (z) z.onclick = () => { BZS.pobierz(BZS.PLIK_USTAWIEN, JSON.stringify(s.ustawienia, null, 1)); s.niezapisane = false; BZS.ui.rysujPasek(); };
   ui.$("#dodaj-pliki").onclick = () => ui.$("#wybor-plikow").click();

@@ -46,7 +46,7 @@ test("emerytura poza importem, partner, firma, konto poza budżetem", () => {
   const odP = op(CODZ, 900, "ZWROT", { nrbKontrahenta: PARTNER });
   const zFirmy = op(CODZ, 7000, "WYPŁATA", { nrbKontrahenta: FIRMA });
   klasyfikuj([ike, doP, odP, zFirmy], u);
-  assert.deepEqual([ike.typ, ike.czesc], ["odlozone", "Emerytura"]);
+  assert.deepEqual([ike.typ, ike.czesc], ["odlozone", "Inwestycje"]);
   assert.deepEqual(tk(doP), ["wydatek", "Przekazane partnerowi"]);
   assert.deepEqual(tk(odP), ["przychod", "Od partnera"]);
   assert.deepEqual(tk(zFirmy), ["przychod", "Wynagrodzenie (z firmy)"]);
@@ -139,7 +139,7 @@ test("kategorie banku: oszczędności, gotówka, przelew własny z nieznanym kon
   const ops = [op(CODZ, -300, "IKE", { kategoriaBanku: "Emerytura" }), op(CODZ, -200, "BANKOMAT", { kategoriaBanku: "Wypłata gotówki" }),
     op(CODZ, -900, "PRZELEW", { kategoriaBanku: "Przelew własny", data: "2026-02-20" }), op(CODZ, -10, "EUR", { waluta: "EUR" })];
   klasyfikuj(ops);
-  assert.deepEqual([ops[0].typ, ops[0].czesc], ["odlozone", "Emerytura"]);
+  assert.deepEqual([ops[0].typ, ops[0].czesc], ["odlozone", "Inwestycje"]);
   assert.deepEqual(tk(ops[1]), ["wydatek", "Gotówka"]);
   assert.equal(ops[2].typ, "sprawdz");
   assert.ok(ops[2].doPoprawy);
