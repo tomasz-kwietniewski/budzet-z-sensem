@@ -3,7 +3,6 @@
 "use strict";
 
 BZS.PLIK_USTAWIEN = "budzet-ustawienia.json";
-BZS.PLIK_REGUL = "budzet-reguly.json";
 
 BZS.mozeFolder = () => typeof globalThis.showDirectoryPicker === "function";
 

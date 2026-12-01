@@ -31,7 +31,7 @@ BZS.ui.rysujUstawienia = function () {
       <p class="pod">Domyślnie: rozrywka i jedzenie na mieście to zachcianki, wyjazdy, ubezpieczenia i prezenty to wydatki nieregularne,
         reszta to stałe zobowiązania. Abonament może być rachunkiem albo zachcianką - zdecyduj sam.</p>
       <table class="czesci-kat">${czesciKat || `<tr><td class="pusto">Brak wydatków.</td></tr>`}</table></section>
-    ${ui.sekcjaKategorii()}
+    ${ui.sekcjaWlasnychKategorii()}
     <section class="karta"><h3>Pliki z banków</h3><ul class="pliki">${s.import.pliki.map((p) => `<li><b>${ui.esc(p.sciezka)}</b>:
       ${ui.esc(p.bank.startsWith("wlasny:") ? p.bank.slice(7) + " (układ opisany przez Ciebie)" : (BZS.banki.find((b) => b.id === p.bank) || { nazwa: p.bank }).nazwa)}, operacji: ${p.operacje.length}</li>`).join("") || `<li class="pusto">Brak.</li>`}</ul>
       ${u.formaty.length ? `<p>Opisane formaty: ${u.formaty.map((f, i) => `${ui.esc(f.nazwa)} <button type="button" class="przycisk maly" data-usun-format="${i}">usuń</button>`).join(", ")}</p>` : ""}</section>
@@ -61,12 +61,12 @@ BZS.ui.rysujUstawienia = function () {
   };
   ui.podepnijKreatory(t);
   ui.podepnijReguly(t);
-  ui.podepnijKategorie(t);
+  ui.podepnijWlasneKategorie(t);
 };
 
 /** Sekcja „Reguły”: lista z usuwaniem, eksport z podglądem i filtrem rachunków, import z listą różnic. */
 /** Sekcja „Własne kategorie”: lista (grupa, usuń) i dodawanie. */
-BZS.ui.sekcjaKategorii = function () {
+BZS.ui.sekcjaWlasnychKategorii = function () {
   const ui = BZS.ui, u = BZS.stan.ustawienia, wlasne = Object.entries(u.kategorieWlasne || {});
   const wiersz = ([k, g]) => {
     const uzyc = BZS.uzyciaKategorii(u, k);
@@ -83,7 +83,7 @@ BZS.ui.sekcjaKategorii = function () {
     <div class="przyciski"><button type="button" class="przycisk" id="dodaj-kat">Dodaj kategorię</button></div></section>`;
 };
 
-BZS.ui.podepnijKategorie = function (t) {
+BZS.ui.podepnijWlasneKategorie = function (t) {
   const ui = BZS.ui, u = BZS.stan.ustawienia;
   for (const sel of t.querySelectorAll("select[data-grupa-kat]")) sel.onchange = () => { u.kategorieWlasne[sel.dataset.grupaKat] = sel.value; ui.zmianaUstawien(); };
   for (const b of t.querySelectorAll("[data-usun-kat]")) b.onclick = () => {
