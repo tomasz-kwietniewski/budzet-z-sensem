@@ -46,6 +46,14 @@ BZS.typowo = function (sumy, miesiac, pole, grupa) {
   return BZS.mediana(wczesniej.map((m) => (grupa ? sumy.get(m).grupy[grupa] || 0 : sumy.get(m)[pole])));
 };
 
+/** Wydatki grupy w 12 miesiącach wokół `miesiac` (do słupków w widoku Miesiąc): kilka miesięcy po wybranym,
+ *  reszta przed nim; przy początku i końcu danych okno dosuwa się do krawędzi. Zwraca [{miesiac, kwota}]. */
+BZS.historiaGrupy = function (sumy, miesiac, grupa, ile = 12) {
+  const ms = [...sumy.keys()].sort(), i = ms.indexOf(miesiac);
+  const start = Math.max(0, Math.min(i - 8, ms.length - ile));
+  return ms.slice(start, start + ile).map((m) => ({ miesiac: m, kwota: sumy.get(m).grupy[grupa] || 0 }));
+};
+
 /**
  * Zen budżet dla listy miesięcy: dobroczynność z wierzchu (procent wpływów), cztery części od wpływów po odjęciu
  * dobroczynności. Wydatek zapłacony wprost z konta przypisanego do „Wydatków nieregularnych” (FWN) nie liczy

@@ -99,7 +99,7 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
 
 | Zakładka | Co tam jest |
 |---|---|
-| Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich miesięcy, czyli wartość środkowa, której pojedynczy skok nie zawyża), lista operacji |
+| Miesiąc | wpływy, wydatki, odłożone, grupy wydatków z kreską „typowy miesiąc” (mediana z 12 poprzednich miesięcy, czyli wartość środkowa, której pojedynczy skok nie zawyża), lista operacji od największej kwoty; po kliknięciu grupy pasek tej grupy ze strzałkami i słupkami z 12 miesięcy, żeby przejrzeć ją miesiąc po miesiącu |
 | Podział budżetu | najpierw dobroczynność odjęta od wpływów, potem porównanie reszty ze wzorcem 60/20/10/10 |
 | Ile odkładam | ile zostało z wpływów po wydatkach (nadwyżka i jej procent) i osobno, ile faktycznie trafiło na oszczędności; tabela, ile lat pracy przy danej stopie oszczędności, zanim da się żyć z oszczędności (model, nie prognoza) |
 | Trend | 24 miesiące wpływów, wydatków i odłożonych; lata średnio na miesiąc |

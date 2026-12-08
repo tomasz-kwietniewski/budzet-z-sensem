@@ -39,7 +39,7 @@ Odpowiadaj mu po polsku, prostymi słowami.
 ## Układ
 
 - `index.html` - jedyna strona; kolejność `<script>` to kolejność ładowania (testy czytają ją stąd).
-  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.3.0`), żeby przeglądarka nie łączyła nowych plików
+  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.3.1`), żeby przeglądarka nie łączyła nowych plików
   ze starymi z pamięci podręcznej. Nowy plik dopisz z tym samym dopiskiem; przy wydaniu podbij `BZS.WERSJA`
   w `js/rdzen.js` i wszystkie `?v=` naraz.
 - `js/wejscie.js` (kodowanie, CSV, kwoty, daty), `js/xlsx.js` (czytnik XLSX), `js/operacja.js` (model).

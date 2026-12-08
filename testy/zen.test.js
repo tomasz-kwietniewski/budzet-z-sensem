@@ -68,3 +68,18 @@ test("sumy miesięczne, pełne miesiące i mediana typowego miesiąca", () => {
   assert.equal(BZS.typowo(s, "2026-01", null, "Jedzenie i codzienne"), 20000);
   assert.equal(BZS.typowo(s, "2025-11", "W"), null);
 });
+
+test("historia grupy: 12 miesięcy wokół wybranego, okno przy krawędziach danych", () => {
+  const sumy = new Map();
+  for (let k = 0; k < 20; k++) {
+    const m = `${2025 + Math.floor(k / 12)}-${String(k % 12 + 1).padStart(2, "0")}`;
+    sumy.set(m, { grupy: k % 2 ? { "Auto i transport": 1000 * k } : {} });
+  }
+  const h = BZS.historiaGrupy(sumy, "2026-03", "Auto i transport");
+  assert.equal(h.length, 12);
+  assert.deepEqual(jak([h[0].miesiac, h[11].miesiac]), ["2025-07", "2026-06"]);
+  assert.equal(h.find((x) => x.miesiac === "2025-07").kwota, 0);
+  assert.equal(h.find((x) => x.miesiac === "2026-04").kwota, 15000);
+  assert.equal(BZS.historiaGrupy(sumy, "2025-01", "Auto i transport")[0].miesiac, "2025-01");
+  assert.equal(BZS.historiaGrupy(sumy, "2026-08", "Auto i transport").at(-1).miesiac, "2026-08");
+});
