@@ -32,6 +32,7 @@ BZS.ui.rysujUstawienia = function () {
         reszta to stałe zobowiązania. Abonament może być rachunkiem albo zachcianką - zdecyduj sam.</p>
       <table class="czesci-kat">${czesciKat || `<tr><td class="pusto">Brak wydatków.</td></tr>`}</table></section>
     ${ui.sekcjaWlasnychKategorii()}
+    ${ui.sekcjaGrupKategorii()}
     <section class="karta"><h3>Pliki z banków</h3><ul class="pliki">${s.import.pliki.map((p) => `<li><b>${ui.esc(p.sciezka)}</b>:
       ${ui.esc(p.bank.startsWith("wlasny:") ? p.bank.slice(7) + " (układ opisany przez Ciebie)" : (BZS.banki.find((b) => b.id === p.bank) || { nazwa: p.bank }).nazwa)}, operacji: ${p.operacje.length}</li>`).join("") || `<li class="pusto">Brak.</li>`}</ul>
       ${u.formaty.length ? `<p>Opisane formaty: ${u.formaty.map((f, i) => `${ui.esc(f.nazwa)} <button type="button" class="przycisk maly" data-usun-format="${i}">usuń</button>`).join(", ")}</p>` : ""}</section>
@@ -62,6 +63,7 @@ BZS.ui.rysujUstawienia = function () {
   ui.podepnijKreatory(t);
   ui.podepnijReguly(t);
   ui.podepnijWlasneKategorie(t);
+  ui.podepnijGrupyKategorii(t);
 };
 
 /** Sekcja „Reguły”: lista z usuwaniem, eksport z podglądem i filtrem rachunków, import z listą różnic. */
@@ -74,7 +76,7 @@ BZS.ui.sekcjaWlasnychKategorii = function () {
       <td>${uzyc ? `<span class="pod">w użyciu: ${uzyc}</span>` : `<button type="button" class="przycisk maly" data-usun-kat="${ui.esc(k)}">usuń</button>`}</td></tr>`;
   };
   return `<section class="karta"><h3>Własne kategorie</h3>
-    <p class="pod">Gdy żadna kategoria nie pasuje, dodaj własną (np. „Zwierzęta” w grupie „Dom i rachunki”). Kategoria w grupie
+    <p class="pod">Gdy żadna kategoria nie pasuje, dodaj własną (np. „Zwierzęta” w grupie „Jedzenie i codzienne”). Kategoria w grupie
       „Przychody” liczy się jako wpływ. Nową kategorię dodasz też w oknie wyboru kategorii przy operacji. Kategorii w użyciu
       (reguły, Twoje decyzje) nie da się usunąć: najpierw zmień kategorię tych operacji.</p>
     ${wlasne.length ? `<table class="czesci-kat">${wlasne.map(wiersz).join("")}</table>` : ""}
@@ -94,6 +96,40 @@ BZS.ui.podepnijWlasneKategorie = function (t) {
     if (blad) return ui.komunikat(blad);
     ui.zmianaUstawien();
     ui.komunikat(`Dodano kategorię „${nazwa.replace(/\s+/g, " ").trim()}”. Wybierzesz ją przy operacji.`);
+  };
+};
+
+/** Sekcja „Grupy kategorii”: przeniesienie kategorii wbudowanej do innej grupy (np. Rower do Wyjazdów i rozrywki). */
+BZS.ui.sekcjaGrupKategorii = function () {
+  const ui = BZS.ui, u = BZS.stan.ustawienia, przeniesione = Object.entries(u.grupyKategorii || {});
+  const kategorie = BZS.kategorieWydatkow(null);
+  const wiersz = ([k, g]) => `<tr><td>${ui.esc(k)}</td><td>${ui.esc(BZS.grupaKategorii(k, u))}
+    <span class="pod">(domyślnie ${ui.esc(BZS.grupaDomyslna(k))})</span></td>
+    <td><button type="button" class="przycisk maly" data-przywroc-grupe="${ui.esc(k)}">przywróć</button></td></tr>`;
+  return `<section class="karta"><h3>Grupy kategorii</h3>
+    <p class="pod">Grupa zbiera kategorie w sumach i na wykresach. Jeśli u Ciebie kategoria pasuje gdzie indziej
+      (np. „Rower” to rozrywka, a nie transport), przenieś ją. Kategoria operacji się nie zmienia, tylko grupa.</p>
+    ${przeniesione.length ? `<table class="czesci-kat">${przeniesione.map(wiersz).join("")}</table>` : ""}
+    <div class="pola-kreatora"><label class="pole">Kategoria <select id="przenies-kat">${kategorie.map((k) =>
+      `<option>${ui.esc(k)}</option>`).join("")}</select></label>
+      <label class="pole">Do grupy <select id="przenies-grupa">${Object.keys(BZS.GRUPY).map((g) =>
+      `<option>${ui.esc(g)}</option>`).join("")}</select></label></div>
+    <div class="przyciski"><button type="button" class="przycisk" id="przenies">Przenieś</button></div></section>`;
+};
+
+BZS.ui.podepnijGrupyKategorii = function (t) {
+  const ui = BZS.ui, u = BZS.stan.ustawienia;
+  for (const b of t.querySelectorAll("[data-przywroc-grupe]")) b.onclick = () => {
+    delete u.grupyKategorii[b.dataset.przywrocGrupe];
+    ui.zmianaUstawien();
+    ui.komunikat(`„${b.dataset.przywrocGrupe}” wraca do grupy „${BZS.grupaDomyslna(b.dataset.przywrocGrupe)}”.`);
+  };
+  ui.$("#przenies").onclick = () => {
+    const kat = ui.$("#przenies-kat").value, grupa = ui.$("#przenies-grupa").value;
+    const blad = BZS.przeniesKategorie(u, kat, grupa);
+    if (blad) return ui.komunikat(blad);
+    ui.zmianaUstawien();
+    ui.komunikat(`„${kat}” jest teraz w grupie „${grupa}”.`);
   };
 };
 

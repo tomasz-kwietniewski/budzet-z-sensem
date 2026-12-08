@@ -168,3 +168,40 @@ test("duży jednorazowy wydatek trafia do „Do poprawy” z propozycją poza bu
   klasyfikuj([...ops.map((x) => ({ ...x })), dar2], u);
   assert.deepEqual([dar2.typ, dar2.kategoria, dar2.doPoprawy], ["wydatek", "Darowizny", null]);
 });
+
+test("Klarna i PayPo w „Opłaty i odsetki” trafiają do Do poprawy; zwykła opłata bankowa nie", () => {
+  const u = BZS.noweUstawienia();
+  const ops = [
+    BZS.op({ konto: "11110000000000000000000001", data: "2026-03-02", kwotaGr: -9900, opis: "Klarna HTTP://KLARNA.COM/ BLIK ZAKUP", kategoriaBanku: "Opłaty i odsetki", bank: "test" }),
+    BZS.op({ konto: "11110000000000000000000001", data: "2026-03-03", kwotaGr: -12000, opis: "PAYPO.PL BLIK ZAKUP E-COMMERCE", kategoriaBanku: "Opłaty i odsetki", bank: "test" }),
+    BZS.op({ konto: "11110000000000000000000001", data: "2026-03-04", kwotaGr: -700, opis: "OPŁATA ZA KARTĘ", kategoriaBanku: "Opłaty i odsetki", bank: "test" }),
+  ];
+  BZS.nadajId(ops);
+  BZS.klasyfikuj(ops, u);
+  assert.match(ops[0].doPoprawy || "", /odroczona/);
+  assert.match(ops[1].doPoprawy || "", /odroczona/);
+  assert.equal(ops[2].doPoprawy, null);
+  assert.equal(ops[0].propozycja, "Opłaty i odsetki");
+  // decyzja klienta zdejmuje pozycję z listy
+  u.decyzje[ops[0].id] = { kategoria: "Odzież i obuwie" };
+  BZS.klasyfikuj(ops, u);
+  assert.equal(ops[0].doPoprawy, null);
+  assert.equal(ops[0].kategoria, "Odzież i obuwie");
+});
+
+test("wypłata gotówki od 1 000 zł trafia do Do poprawy (także powtarzalna), drobna nie", () => {
+  const u = BZS.noweUstawienia();
+  const wyp = (data, zl) => BZS.op({ konto: "11110000000000000000000001", data, kwotaGr: -zl * 100, opis: "WYPŁATA Z BANKOMATU", kategoriaBanku: "Wypłata gotówki", bank: "test" });
+  const ops = [wyp("2026-01-10", 4000), wyp("2026-01-12", 300),
+    wyp("2026-02-01", 2000), wyp("2026-03-01", 2000), wyp("2026-04-01", 2100)];
+  BZS.nadajId(ops);
+  BZS.klasyfikuj(ops, u);
+  assert.match(ops[0].doPoprawy || "", /gotówki/);
+  assert.equal(ops[0].propozycja, "Gotówka");
+  assert.equal(ops[1].doPoprawy, null);
+  // wykończenie domu gotówką co miesiąc wygląda jak stała wypłata, więc powtarzalne też są na liście
+  assert.ok(ops.slice(2).every((o) => /gotówki/.test(o.doPoprawy || "")));
+  u.decyzje[ops[2].id] = { kategoria: "Gotówka" };
+  BZS.klasyfikuj(ops, u);
+  assert.equal(ops[2].doPoprawy, null);
+});

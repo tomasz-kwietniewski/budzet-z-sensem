@@ -39,7 +39,7 @@ Odpowiadaj mu po polsku, prostymi słowami.
 ## Układ
 
 - `index.html` - jedyna strona; kolejność `<script>` to kolejność ładowania (testy czytają ją stąd).
-  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.2.0`), żeby przeglądarka nie łączyła nowych plików
+  Każdy plik ma dopisek `?v=<wersja>` (np. `js/rdzen.js?v=1.3.0`), żeby przeglądarka nie łączyła nowych plików
   ze starymi z pamięci podręcznej. Nowy plik dopisz z tym samym dopiskiem; przy wydaniu podbij `BZS.WERSJA`
   w `js/rdzen.js` i wszystkie `?v=` naraz.
 - `js/wejscie.js` (kodowanie, CSV, kwoty, daty), `js/xlsx.js` (czytnik XLSX), `js/operacja.js` (model).
@@ -74,7 +74,9 @@ Odpowiadaj mu po polsku, prostymi słowami.
 
 Użytkownik sam dodaje własne kategorie w aplikacji (okno wyboru kategorii i sekcja „Własne kategorie” w ustawieniach);
 trafiają do `ustawienia.kategorieWlasne` jako `{nazwa: grupa}`, a grupa „Przychody” oznacza kategorię wpływów
-(`BZS.dodajKategorie`, `BZS.czyPrzychod` w `dane/kategorie.js`). Kod zmieniaj tylko dla kategorii wbudowanej dla
+(`BZS.dodajKategorie`, `BZS.czyPrzychod` w `dane/kategorie.js`). Kategorię wbudowaną klient przenosi do innej grupy
+w ustawieniach (`ustawienia.grupyKategorii`, `BZS.przeniesKategorie`). Zmieniając nazwę grupy w `BZS.GRUPY`, dopisz
+starą nazwę do `BZS.STARE_GRUPY`, inaczej własne kategorie klientów z tej grupy trafią do „Bez kategorii i inne”. Kod zmieniaj tylko dla kategorii wbudowanej dla
 wszystkich: `BZS.GRUPY` (wydatki) albo `BZS.PRZYCHODY` (wpływy) w `dane/kategorie.js`. Nowa kategoria wydatku trafia
 domyślnie do części „Stałe zobowiązania”; inną część ustaw w `BZS.CZESC_DOMYSLNA` (tamże).
 

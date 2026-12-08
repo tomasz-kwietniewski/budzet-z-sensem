@@ -13,7 +13,8 @@ BZS.eksportujReguly = function (ustawienia, { wybrane, bezNrb } = {}) {
   const reguly = BZS.regulyDoEksportu(ustawienia)
     .filter((r, i) => (!wybrane || wybrane.has(i)) && !(bezNrb && r.klucz.nrb))
     .map((r) => ({ klucz: r.klucz, kategoria: r.kategoria, ...(r.typ ? { typ: r.typ } : {}) }));
-  return { wersja: 1, typ: "budzet-reguly", reguly, czesci: { ...ustawienia.czesci }, kategorieWlasne: { ...ustawienia.kategorieWlasne } };
+  return { wersja: 1, typ: "budzet-reguly", reguly, czesci: { ...ustawienia.czesci }, kategorieWlasne: { ...ustawienia.kategorieWlasne },
+    grupyKategorii: { ...(ustawienia.grupyKategorii || {}) } };
 };
 
 /**
@@ -42,6 +43,14 @@ BZS.importujReguly = function (ustawienia, dane) {
   for (const [kat, czesc] of Object.entries(dane.czesci || {})) {
     if (!(kat in ustawienia.czesci) && [...BZS.CZESCI, BZS.DOBROCZYNNOSC].includes(czesc)) ustawienia.czesci[kat] = czesc;
   }
-  for (const [kat, grupa] of Object.entries(dane.kategorieWlasne || {})) if (!(kat in ustawienia.kategorieWlasne)) ustawienia.kategorieWlasne[kat] = grupa;
+  const grupa = (g) => BZS.STARE_GRUPY[g] || g;
+  for (const [kat, g] of Object.entries(dane.kategorieWlasne || {})) {
+    if (!(kat in ustawienia.kategorieWlasne) && BZS.czyGrupa(grupa(g))) ustawienia.kategorieWlasne[kat] = grupa(g);
+  }
+  // przeniesienia kategorii wbudowanych tylko tam, gdzie klient sam niczego nie przeniósł
+  ustawienia.grupyKategorii = ustawienia.grupyKategorii || {};
+  for (const [kat, g] of Object.entries(dane.grupyKategorii || {})) {
+    if (!(kat in ustawienia.grupyKategorii) && grupa(g) in BZS.GRUPY) ustawienia.grupyKategorii[kat] = grupa(g);
+  }
   return wynik;
 };

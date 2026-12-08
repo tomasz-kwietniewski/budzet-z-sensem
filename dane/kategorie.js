@@ -4,20 +4,29 @@
 
 BZS.GRUPY = {
   "Jedzenie i codzienne": ["Żywność i chemia domowa", "Jedzenie poza domem", "Codzienne wydatki - inne", "Gotówka"],
-  "Dom i rachunki": ["Czynsz i wynajem", "Prąd", "Gaz", "Ogrzewanie", "Woda i kanalizacja", "Odpady śmieci",
-    "TV, internet, telefon", "Remont i ogród", "AGD", "Akcesoria i wyposażenie", "Usługi domowe", "Dom - inne",
-    "Ubezpieczenie domu", "Kredyt hipoteczny"],
-  "Dzieci i edukacja": ["Szkoła i wyprawka", "Przedszkole i opiekunka", "Zajęcia dodatkowe", "Art. dziecięce i zabawki",
-    "Dzieci ubranka", "Dzieci - inne", "Edukacja", "Szkolenia i kursy"],
+  // Rachunki osobno od wyposażenia i remontu: opłaty co miesiąc to co innego niż rzadsze zakupy do domu (1.3.0).
+  "Rachunki za dom": ["Czynsz i wynajem", "Prąd", "Gaz", "Ogrzewanie", "Woda i kanalizacja", "Odpady śmieci",
+    "TV, internet, telefon", "Ubezpieczenie domu", "Kredyt hipoteczny"],
+  "Wyposażenie i remont": ["Remont i ogród", "AGD", "Akcesoria i wyposażenie", "Usługi domowe", "Dom - inne"],
+  "Dzieci i szkoła": ["Szkoła i wyprawka", "Przedszkole i opiekunka", "Zajęcia dodatkowe", "Art. dziecięce i zabawki",
+    "Dzieci ubranka", "Dzieci - inne"],
+  // Kursy i szkolenia dorosłych osobno od dzieci: inaczej kurs zawodowy podbija „wydatki na dzieci” (1.3.0).
+  "Kursy i szkolenia": ["Szkolenia i kursy", "Edukacja"],
   "Auto i transport": ["Paliwo", "Serwis i części", "Parking i opłaty", "Przejazdy", "Ubezpieczenie auta",
     "Rata za samochód", "Auto i transport - inne", "Rower"],
-  "Zdrowie i osobiste": ["Zdrowie i uroda", "Odzież i obuwie", "Osobiste - inne"],
+  "Zdrowie i osobiste": ["Zdrowie i uroda", "Osobiste - inne"],
+  "Odzież i obuwie": ["Odzież i obuwie"],
   "Wyjazdy i rozrywka": ["Podróże i wyjazdy", "Wyjścia i wydarzenia", "Rozrywka - inne", "Sport i hobby",
     "Multimedia, książki i prasa", "VoD", "Spotify", "Gry"],
-  "Elektronika i subskrypcje": ["Elektronika", "Subskrypcje", "Usługi w chmurze"],
+  // Elektronika (rzadkie, większe zakupy) osobno od subskrypcji (małe opłaty co miesiąc) (1.3.0).
+  "Elektronika": ["Elektronika"],
+  "Subskrypcje": ["Subskrypcje", "Usługi w chmurze"],
   "Podatki, ubezpieczenia, opłaty": ["Podatki", "Ubezpieczenia", "Opłaty i odsetki", "Spłaty rat", "Płatności - inne"],
   "Prezenty i darowizny": ["Prezenty i wsparcie", "Darowizny", "Przekazane partnerowi"],
 };
+/** Nazwy grup sprzed 1.3.0 w zapisanych ustawieniach (własne kategorie, przeniesione kategorie). */
+BZS.STARE_GRUPY = { "Dom i rachunki": "Rachunki za dom", "Dzieci i edukacja": "Dzieci i szkoła",
+  "Elektronika i subskrypcje": "Subskrypcje" };
 BZS.INNE = "Bez kategorii i inne";
 
 BZS.PRZYCHODY = ["Wynagrodzenie", "Wynagrodzenie (z firmy)", "Premia", "Od partnera", "Odsetki", "Zwrot podatku",
@@ -99,11 +108,36 @@ BZS.usunKategorie = function (ustawienia, nazwa) {
   return true;
 };
 
-BZS.grupaKategorii = function (kat, ustawienia) {
-  const wlasna = ustawienia && ustawienia.kategorieWlasne && ustawienia.kategorieWlasne[kat];
-  if (wlasna) return wlasna;
+/** Czy grupa istnieje (grupa wydatków albo „Przychody”). */
+BZS.czyGrupa = (g) => g === BZS.GRUPA_PRZYCHODOW || g in BZS.GRUPY;
+
+/** Grupa domyślna kategorii wbudowanej (bez ustawień klienta). */
+BZS.grupaDomyslna = function (kat) {
   for (const [g, lista] of Object.entries(BZS.GRUPY)) if (lista.includes(kat)) return g;
   return BZS.INNE;
+};
+
+/** Grupa kategorii: własna kategoria klienta, potem kategoria wbudowana przeniesiona przez klienta
+ *  (ustawienia.grupyKategorii), potem grupa domyślna. Nieznana grupa (np. z nowszej albo starszej wersji) to „Inne”. */
+BZS.grupaKategorii = function (kat, ustawienia) {
+  const u = ustawienia || {};
+  const zapisana = (u.kategorieWlasne && u.kategorieWlasne[kat]) || (u.grupyKategorii && u.grupyKategorii[kat]);
+  if (zapisana) {
+    const g = BZS.STARE_GRUPY[zapisana] || zapisana;
+    return BZS.czyGrupa(g) ? g : BZS.INNE;
+  }
+  return BZS.grupaDomyslna(kat);
+};
+
+/** Przenosi kategorię wbudowaną do innej grupy (tylko w widokach i sumach grup; kategoria się nie zmienia).
+ *  Powrót do grupy domyślnej usuwa wpis. Zwraca null albo tekst błędu. */
+BZS.przeniesKategorie = function (ustawienia, kat, grupa) {
+  if (!BZS.kategorieWydatkow(null).includes(kat)) return "Wybierz kategorię z listy.";
+  if (!(grupa in BZS.GRUPY)) return "Wybierz grupę.";
+  ustawienia.grupyKategorii = ustawienia.grupyKategorii || {};
+  if (grupa === BZS.grupaDomyslna(kat)) delete ustawienia.grupyKategorii[kat];
+  else ustawienia.grupyKategorii[kat] = grupa;
+  return null;
 };
 
 BZS.czescKategorii = function (kat, ustawienia) {

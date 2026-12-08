@@ -121,7 +121,10 @@ Nazwy przycisków w bankowości się zmieniają, więc szukaj słów „historia
   „Przychody” liczy się jako wpływ.
 - **Do poprawy**: operacje bez kategorii, przelewy między kontami, przy których narzędzie nie wie, na które
   konto poszły pieniądze (np. konto bez pliku w `wyciagi`), duże jednorazowe
-  wpływy i wydatki (domyślnie od 5 000 zł, nieregularne; próg zmienisz w ustawieniach). Przy nich
+  wpływy i wydatki (domyślnie od 5 000 zł, nieregularne; próg zmienisz w ustawieniach), wypłaty
+  gotówki od 1 000 zł (bez pytania wszystkie wpadłyby do jedzenia, a takie kwoty idą często na remont
+  albo większy zakup; stałą wypłatę zostawisz jednym kliknięciem) oraz płatności przez Klarnę, PayPo, Twisto i Allegro Pay, które bank
+  oznaczył jako „Opłaty i odsetki” (to zwykle zakup, nie opłata). Przy dużych kwotach
   decydujesz: zostawić w budżecie (np. wakacje to wydatek nieregularny) albo „poza budżetem”
   (np. sprzedaż samochodu, darowizna dla rodziny, wkład własny), żeby jednorazowa kwota nie
   zniekształcała obrazu.
@@ -164,8 +167,9 @@ i sama podpowie, gdy GUS ma już nowsze.
 W zakładce **Konta i ustawienia** zmienisz:
 
 - nazwy i role kont (codzienne, oszczędności, emerytura, inwestycje, konto partnera, firmowe, poza budżetem);
-- własne kategorie wydatków i wpływów (np. „Zwierzęta” w grupie „Dom i rachunki”): dodasz je też w oknie
+- własne kategorie wydatków i wpływów (np. „Zwierzęta” w grupie „Jedzenie i codzienne”): dodasz je też w oknie
   wyboru kategorii przy operacji, przez **Nie ma pasującej? Dodaj nową kategorię**;
+- grupę kategorii wbudowanej (np. „Rower” z transportu do rozrywki), gdy u Ciebie pasuje gdzie indziej;
 - przypisanie kategorii wydatków do części budżetu;
 - próg dużych jednorazowych kwot;
 - reguły: usuniesz zbędną, wyeksportujesz albo wczytasz od kogoś;

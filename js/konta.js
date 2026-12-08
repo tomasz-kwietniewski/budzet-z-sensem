@@ -14,7 +14,7 @@ BZS.ROLE_ODLOZONE = ["oszczednosci", "emerytura", "inwestycje"];
 
 /** Nowe, puste ustawienia (jedyny stan narzędzia, zapisywany do budzet-ustawienia.json). */
 BZS.noweUstawienia = () => ({ wersja: 1, konta: {}, reguly: [], decyzje: {}, formaty: [], czesci: {},
-  kategorieWlasne: {}, prog: 500000 });
+  kategorieWlasne: {}, grupyKategorii: {}, prog: 500000 });
 
 /** Rola konta: z ustawień; konto z plików bez ustawionej roli jest codzienne; obce konto - brak roli. */
 BZS.rolaKonta = function (id, ustawienia, kontaZPlikow) {

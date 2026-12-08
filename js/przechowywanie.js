@@ -42,6 +42,10 @@ BZS.wczytajUstawienia = function (tekst) {
   // starsze ustawienia: „Emerytura”, „Cele długoterminowe” (do 1.0.1) i „Inwestycje” (1.1.x) to teraz „Oszczędności i inwestycje”
   for (const k of Object.values(wynik.konta || {})) if (BZS.STARE_CZESCI[k.czesc]) k.czesc = BZS.STARE_CZESCI[k.czesc];
   for (const [kat, c] of Object.entries(wynik.czesci || {})) if (BZS.STARE_CZESCI[c]) wynik.czesci[kat] = BZS.STARE_CZESCI[c];
+  // grupy sprzed 1.3.0 („Dom i rachunki”, „Dzieci i edukacja”, „Elektronika i subskrypcje”) mają nowe nazwy
+  for (const mapa of [wynik.kategorieWlasne || {}, wynik.grupyKategorii || {}]) {
+    for (const [kat, g] of Object.entries(mapa)) if (BZS.STARE_GRUPY[g]) mapa[kat] = BZS.STARE_GRUPY[g];
+  }
   return wynik;
 };
 

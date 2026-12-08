@@ -4,7 +4,7 @@
 var BZS = globalThis.BZS = globalThis.BZS || {};
 BZS.banki = BZS.banki || [];
 
-BZS.WERSJA = "1.2.0";
+BZS.WERSJA = "1.3.0";
 // Stały adres najnowszego ZIP-a (plik w każdym wydaniu nazywa się tak samo) i otwartego kodu.
 BZS.ADRES_ZIP = "https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip";
 BZS.ADRES_KODU = "https://github.com/tomasz-kwietniewski/budzet-z-sensem";

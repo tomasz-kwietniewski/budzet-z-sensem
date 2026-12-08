@@ -18,6 +18,11 @@ BZS.typKategorii = function (kat, kwotaGr, ustawienia) {
   return "wydatek";
 };
 
+/** Pośrednicy płatności odroczonych i rat, których płatności banki oznaczają jako opłaty. */
+BZS.PLATNOSC_ODROCZONA = /KLARNA|PAYPO|TWISTO|ALLEGRO ?PAY/i;
+/** Wypłata gotówki od tej kwoty (w groszach) trafia do „Do poprawy”. */
+BZS.PROG_GOTOWKI = 100000;
+
 BZS._ustaw = (o, typ, kategoria, powod, extra) =>
   Object.assign(o, { typ, kategoria, powod, czesc: null, doPoprawy: null, propozycja: null, auto: null, komentarz: "" }, extra || {});
 
@@ -152,6 +157,21 @@ BZS.klasyfikuj = function (operacje, ustawienia, opcje) {
         Math.abs(-x.kwotaGr - kw) <= kw * 0.25).map((x) => x.data.slice(0, 7)));
       if (podobne.size < 3) Object.assign(o, { doPoprawy: "duży jednorazowy wydatek: w budżecie czy poza nim?", propozycja: BZS.POZA });
     }
+  }
+
+  // Płatność odroczona albo na raty (Klarna, PayPo, Twisto, Allegro Pay), którą bank oznaczył jako „Opłaty i odsetki”:
+  // to zwykle zakup (ubrania, sprzęt), a nie opłata bankowa. Klient wybiera kategorię albo zostawia opłatę.
+  for (const o of operacje) {
+    if (o.doPoprawy || o.typ !== "wydatek" || o.kwotaGr >= 0 || o.kategoria !== "Opłaty i odsetki" || o.powod !== "kategoria banku") continue;
+    if (BZS.PLATNOSC_ODROCZONA.test(o.opis)) Object.assign(o, { doPoprawy: "płatność odroczona albo rata: to zwykle zakup, nie opłata", propozycja: o.kategoria });
+  }
+  // Duża wypłata gotówki: bez pytania wszystko z bankomatu wpada do „Jedzenie i codzienne”, a takie kwoty idą często
+  // na remont, wykonawcę albo większy zakup. Nie pomijamy wypłat powtarzalnych: wykończenie domu potrafi iść gotówką
+  // co miesiąc przez pół roku i wygląda wtedy jak stała wypłata. Stałą wypłatę (np. dla opiekunki) klient zostawia
+  // jednym kliknięciem „Zostaw: Gotówka”.
+  for (const o of operacje) {
+    if (o.doPoprawy || o.typ !== "wydatek" || o.kategoria !== "Gotówka" || -o.kwotaGr < BZS.PROG_GOTOWKI) continue;
+    Object.assign(o, { doPoprawy: "duża wypłata gotówki: na co poszła?", propozycja: o.kategoria });
   }
 
   // lista „Do poprawy”

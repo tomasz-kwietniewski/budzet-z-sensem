@@ -18,7 +18,7 @@ BZS.ui.rysujPoprawki = function () {
         <div class="oo">${ui.esc(ui.krotkiOpis(o.opis))}<span class="pod">${ui.esc(ui.nazwaKonta(o.konto))}, ${ui.esc(o.doPoprawy)}${o.komentarz ? ", " + ui.esc(o.komentarz) : ""}</span></div>
         <div class="pp-akcje">
           ${o.propozycja && o.kategoria !== "Bez kategorii" ? `<button type="button" class="przycisk" data-zostaw="${o.id}">Zostaw: ${ui.esc(o.kategoria)}</button>` : ""}
-          ${o.propozycja ? `<button type="button" class="przycisk" data-prop="${o.id}">${ui.esc(o.propozycja)}</button>` : ""}
+          ${o.propozycja && o.propozycja !== o.kategoria ? `<button type="button" class="przycisk" data-prop="${o.id}">${ui.esc(o.propozycja)}</button>` : ""}
           <button type="button" class="przycisk glowny kategoria" data-id="${o.id}">Wybierz kategorię</button></div></li>`).join("") ||
         `<li class="pusto">Nic do poprawy. Wszystkie operacje mają kategorię.</li>`}</ul>
     </section>
