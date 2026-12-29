@@ -17,6 +17,7 @@ Odpowiadaj mu po polsku, prostymi słowami.
 - Jeśli użytkownik nie ma Node.js (20+, nodejs.org), testów nie uruchomisz: powiedz to i poproś o sprawdzenie
   w przeglądarce. Do samego używania narzędzia Node nie jest potrzebny.
 - Przypomnij, że zmiany ma tylko jego kopia: od teraz otwiera `index.html` ze swojego folderu, nie stronę budzet.finansezsensem.pl.
+  W paczce ZIP kod leży w folderze `program`, a użytkownik otwiera go plikiem `Zacznij tutaj.html` obok (ten tylko przekierowuje).
 
 ## Zasady, których nie wolno złamać
 
@@ -50,10 +51,11 @@ Odpowiadaj mu po polsku, prostymi słowami.
 - `js/konta.js`, `js/uczenie.js`, `js/klasyfikacja.js` - role kont, reguły, klasyfikacja; `js/agregaty.js` - sumy i zen.
 - `js/analizy.js` - odkładanie, lata, porównanie okresów, poduszka, salda; `js/powtarzalne.js` - płatności z automatu;
   `js/inflacja.js` + `dane/inflacja-gus.js` - ceny GUS; `js/reguly-wymiana.js` - eksport i import reguł.
+- `js/ui/motyw.js` - wygląd jasny/ciemny (ładowany w `<head>`; ustawia `data-motyw` na `<html>`, kolory w `css/styl.css`).
 - `js/ui/wykres.js` - wykres liniowy SVG (każda seria: kolor, znacznik, kreska i podpis przy linii).
 - `js/przechowywanie.js` - folder i zapis ustawień (pliki z banku tylko z podfolderu `wyciagi`); `js/demo.js` - dane
   przykładowe; `js/ui/*.js` - interfejs.
-- `narzedzia/` - skrypty Node do utrzymania (np. odświeżenie tabeli GUS).
+- `narzedzia/` - skrypty Node do utrzymania (odświeżenie tabeli GUS, budowa paczki ZIP); `paczka/` - plik startowy ZIP-a.
 - `testy/` - `node --test "testy/*.test.js"`; `testy/zaladuj.js` ładuje logikę jak przeglądarka.
 
 ## Przepis: dodaj bank
@@ -108,5 +110,9 @@ Zakładka sama podpowiada, gdy GUS ma już nowsze dane (`BZS.oczekiwanyGus`).
 
 ## Przepis: wydanie
 
-Podbij `BZS.WERSJA` i `?v=` (opis wyżej), scal do `main`, utwórz wydanie na GitHubie. Plik ZIP w wydaniu musi się
-nazywać `budzet-z-sensem.zip`: na ten stały adres (`BZS.ADRES_ZIP`) prowadzi przycisk „Pobierz na komputer”.
+1. Podbij `BZS.WERSJA` i `?v=` (opis wyżej), uruchom testy, scal do `main`.
+2. Na aktualnym `main`: `node narzedzia/zbuduj-zip.js`. Plik musi się nazywać `budzet-z-sensem.zip`: na ten stały adres
+   (`BZS.ADRES_ZIP`) prowadzi przycisk „Pobierz na komputer”.
+3. `gh release create v<wersja> budzet-z-sensem.zip --latest --title "Budżet z sensem <wersja>" --notes "..."`.
+4. Sprawdź, że `gh api repos/{owner}/{repo}/releases/latest --jq .tag_name` podaje nową wersję. Wydanie zostawione jako
+   szkic (draft) wygląda na gotowe, a użytkownicy dalej pobierają poprzednie (tak było z 1.3.2).

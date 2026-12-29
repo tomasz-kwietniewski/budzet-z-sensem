@@ -2,3 +2,7 @@
 *.xlsx binary
 *.png binary
 testy/probki/** binary
+# poza paczką ZIP dla użytkownika (narzedzia/zbuduj-zip.js)
+/docs export-ignore
+/paczka export-ignore
+/CNAME export-ignore

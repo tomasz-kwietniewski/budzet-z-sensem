@@ -119,6 +119,7 @@ BZS.ui.dodajPliki = async function (lista) {
 
 BZS.ui.inicjuj = function () {
   const ui = BZS.ui;
+  ui.motyw.pokaz();
   const wybor = ui.$("#wybor-plikow");
   wybor.onchange = () => { ui.dodajPliki([...wybor.files]); wybor.value = ""; };
   window.addEventListener("beforeunload", (e) => { if (BZS.stan.niezapisane) { e.preventDefault(); e.returnValue = ""; } });

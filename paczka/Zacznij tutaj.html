@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<!-- Plik startowy paczki ZIP: otwiera narzędzie z folderu „program”. W repozytorium leży tylko dla skryptu narzedzia/zbuduj-zip.js. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budżet z sensem</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.6 system-ui, sans-serif; max-width: 620px; margin: 12vh auto 0; padding: 0 20px; }
+  h1 { font-size: 26px; line-height: 1.25; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<p id="otwieram">Otwieram Budżet z sensem. Jeśli nic się nie dzieje, <a href="program/index.html">kliknij tutaj</a>.</p>
+<main id="rozpakuj" hidden>
+  <h1>Jeszcze jeden krok: rozpakuj pobrany plik</h1>
+  <p>Ta strona nie widzi folderu <b>program</b>, który powinien leżeć obok niej. Najczęściej znaczy to,
+    że plik ZIP jest otwarty, ale nierozpakowany.</p>
+  <ol>
+    <li>Zamknij tę kartę i znajdź plik <b>budzet-z-sensem.zip</b> (zwykle w folderze <i>Pobrane</i>).</li>
+    <li><b>Windows:</b> kliknij go prawym przyciskiem myszy i wybierz <b>Wyodrębnij wszystkie</b>.
+      <b>Mac:</b> kliknij go dwa razy.</li>
+    <li>W nowym folderze kliknij dwa razy <b>Zacznij tutaj</b>.</li>
+  </ol>
+</main>
+<script>
+  function brakProgramu() {
+    document.getElementById("otwieram").hidden = true;
+    document.getElementById("rozpakuj").hidden = false;
+  }
+</script>
+<script src="program/js/rdzen.js" onload="location.replace('program/index.html')" onerror="brakProgramu()"></script>
+</body>
+</html>
