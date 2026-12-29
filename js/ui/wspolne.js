@@ -1,6 +1,5 @@
 // Interfejs: wspólne pomocnicze funkcje i okno wyboru kategorii.
 "use strict";
-BZS.ui = BZS.ui || {};
 
 BZS.ui.$ = (sel, w) => (w || document).querySelector(sel);
 BZS.ui.esc = (s) => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, (z) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[z]));

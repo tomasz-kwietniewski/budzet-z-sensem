@@ -7,14 +7,15 @@ BZS.ui.start = async function () {
   const el = ui.$("#start");
   el.hidden = false;
   const zapamietany = await BZS.zapamietanyFolder();
-  const folder = BZS.mozeFolder();
+  const folder = BZS.mozeFolder(), zDysku = location.protocol === "file:";
   el.innerHTML = `
     <div class="powitanie">
-      <a class="marka-nad" href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>
+      <div class="gora-startu"><a class="marka-nad" href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>
+        ${ui.motyw.przycisk()}</div>
       <h1>Budżet z sensem</h1>
       <p class="lead">Twój budżet domowy z plików, które pobierasz z banku. Wszystko liczy się w tej przeglądarce:
         wyciągi i ustawienia nie opuszczają Twojego komputera, a strona nie ma jak ich wysłać.</p>
-      ${ui.zaufanie()}
+      ${zDysku ? "" : ui.zaufanie()}
       <div class="karty-startu">
         ${zapamietany ? `<div class="karta-startu glowna"><h2>Wróć do swojego budżetu</h2>
           <p>Folder <b>${ui.esc(zapamietany.name)}</b></p>
@@ -33,6 +34,7 @@ BZS.ui.start = async function () {
           <p>Przykładowy budżet fikcyjnej rodziny: 14 miesięcy z dwóch banków. Nic nie trzeba pobierać.</p>
           <button type="button" class="przycisk" id="demo">Zobacz na przykładowych danych</button></div>
       </div>
+      ${zDysku ? ui.zDysku() : ""}
       ${ui.zachetaAI()}
       <details class="jak"><summary>Jak pobrać plik z banku</summary>
         <ul>
@@ -80,9 +82,26 @@ BZS.ui.start = async function () {
   ui.$("#demo").onclick = () => { const d = BZS.demo(); s.zrobione = []; ui.zaladuj(d.pliki, d.ustawienia, "demo").then(() => { s.widok = "zen"; ui.rysuj(); }); };
 };
 
-/** Ramka „Twoje dane zostają u Ciebie”: jak to sprawdzić samemu, bez wiary na słowo. */
+/** Ramka w wersji pobranej na komputer (zamiast „Sprawdź to sam”): jak wrócić i skąd wziąć nowszą wersję. */
+BZS.ui.zDysku = function () {
+  return `<section class="zaufanie" aria-label="Wersja na Twoim komputerze">
+    <h2>Ta wersja działa z Twojego komputera</h2>
+    <p>Internet nie jest potrzebny: możesz go wyłączyć i liczyć dalej. Nic nie jest wysyłane, a przeglądarka blokuje
+      narzędziu każde połączenie wychodzące.</p>
+    <ul>
+      <li><b>Żeby wrócić następnym razem</b>, dodaj tę stronę do zakładek (Ctrl+D, na Macu Cmd+D) albo znów kliknij
+        dwa razy <i>Zacznij tutaj</i> w rozpakowanym folderze.</li>
+      <li><b>Nie przenoś i nie usuwaj</b> rozpakowanego folderu, bo zakładka przestanie działać. Pliki z banku trzymaj
+        w osobnym folderze budżetu.</li>
+      <li><b>Nowsza wersja</b> sama się nie pobierze. Masz teraz ${BZS.WERSJA}, a najnowsza jest zawsze na stronie
+        <a href="https://budzet.finansezsensem.pl/" target="_blank" rel="noopener">budzet.finansezsensem.pl</a>.</li>
+    </ul>
+    <p class="przyciski-lewo"><a class="przycisk" href="${BZS.ADRES_KODU}" target="_blank" rel="noopener">Zobacz kod</a></p>
+  </section>`;
+};
+
+/** Ramka „Twoje dane zostają u Ciebie” na stronie w internecie: jak to sprawdzić samemu, bez wiary na słowo. */
 BZS.ui.zaufanie = function () {
-  const zDysku = location.protocol === "file:";
   return `<section class="zaufanie" aria-label="Twoje dane zostają u Ciebie">
     <h2>Twoje dane zostają u Ciebie. Sprawdź to sam</h2>
     <p class="stan-sieci" data-stan-sieci></p>
@@ -94,10 +113,10 @@ BZS.ui.zaufanie = function () {
       <li><b>Kod jest otwarty</b>: każdy programista może go przejrzeć. Strona ma też regułę bezpieczeństwa, przy której
         przeglądarka blokuje każde połączenie wychodzące z narzędzia.</li>
     </ol>
-    <p class="przyciski-lewo">${zDysku ? "" : `<a class="przycisk" href="${BZS.ADRES_ZIP}">Pobierz na komputer (ZIP)</a>`}
+    <p class="przyciski-lewo"><a class="przycisk" href="${BZS.ADRES_ZIP}">Pobierz na komputer (ZIP)</a>
       <a class="przycisk" href="${BZS.ADRES_KODU}" target="_blank" rel="noopener">Zobacz kod</a></p>
-    ${zDysku ? "" : `<p class="pod">Po pobraniu: rozpakuj plik (w Windows prawy przycisk myszy, „Wyodrębnij wszystkie”) i otwórz
-      <i>index.html</i> dwuklikiem.</p>`}
+    <p class="pod"><b>Po pobraniu:</b> rozpakuj plik (Windows: prawy przycisk myszy, „Wyodrębnij wszystkie”; Mac: dwuklik),
+      a potem w nowym folderze kliknij dwa razy <b>Zacznij tutaj</b>. Narzędzie otworzy się w przeglądarce.</p>
   </section>`;
 };
 

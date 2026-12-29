@@ -10,7 +10,7 @@ przeglądarce wysłać z niej żadnych danych.
 1. **Wyłącz internet.** Otwórz stronę, wyłącz Wi-Fi albo włącz tryb samolotowy i dopiero wtedy wybierz pliki
    z banku. Narzędzie działa dalej, bo niczego nie potrzebuje z sieci. Strona sama pokaże, że internet jest wyłączony.
 2. **Pobierz narzędzie na komputer**: [budzet-z-sensem.zip](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip),
-   rozpakuj i otwieraj `index.html` z dysku, bez żadnej strony internetowej.
+   rozpakuj i kliknij dwa razy **Zacznij tutaj**. Działa z dysku, bez żadnej strony internetowej.
 3. **Kod jest otwarty** (to repozytorium): każdy programista może go przejrzeć.
 
 Pokazuje liczby, niczego nie rekomenduje. Podział wpływu porównuje ze wzorcem 60/20/10/10
@@ -24,12 +24,33 @@ z poradnika [Finanse z sensem](https://finansezsensem.pl/).
 
 ## Jak zacząć
 
-**Najprościej (Chrome albo Edge):**
+Narzędzie działa tak samo z komputera i ze strony. Najwygodniej w Chrome albo Edge.
 
-1. Otwórz **https://budzet.finansezsensem.pl**.
-2. Kliknij **Wybierz folder budżetu** i wskaż (albo utwórz) folder, np. `Mój budżet`.
-   Przeglądarka zapyta o zgodę na zapis w tym folderze.
-3. Pliki z banku wrzucaj do jego podfolderu `wyciagi` (narzędzie samo go utworzy) albo dodaj je
+### Na swoim komputerze, bez internetu
+
+1. Pobierz **[budzet-z-sensem.zip](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip)** (zawsze najnowsza wersja).
+2. Rozpakuj go. Windows: prawy przycisk myszy, *Wyodrębnij wszystkie*. Mac: dwuklik.
+3. W nowym folderze kliknij dwa razy **Zacznij tutaj**. Narzędzie otworzy się w przeglądarce.
+
+```
+budzet-z-sensem
+  program              tu jest kod, nie musisz tam zaglądać (ale nie usuwaj)
+  Zacznij tutaj        kliknij dwa razy
+```
+
+Dodaj otwartą stronę do zakładek, a następnym razem wejdziesz jednym kliknięciem. Jeśli zobaczysz prośbę
+o rozpakowanie pliku, to znaczy, że ZIP jest otwarty, ale jeszcze nierozpakowany. Nowsza wersja nie pobiera się sama:
+numer swojej znajdziesz na dole ekranu startowego, a wszystkie wydania są w [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases).
+
+### Ze strony, bez pobierania
+
+Otwórz **https://budzet.finansezsensem.pl**.
+
+### Folder budżetu
+
+1. Kliknij **Wybierz folder budżetu** i wskaż (albo utwórz) folder, np. `Mój budżet`. Niech to będzie inny folder
+   niż ten z narzędziem. Przeglądarka zapyta o zgodę na zapis.
+2. Pliki z banku wrzucaj do jego podfolderu `wyciagi` (narzędzie samo go utworzy) albo dodaj je
    przyciskiem **+ Pliki z banku**.
 
 W głównym folderze narzędzie zapisze swoje ustawienia (`budzet-ustawienia.json`): Twoje konta, reguły
@@ -38,11 +59,6 @@ jeszcze raz, a pracy włożonej w ustawienia nie, więc **kopię `budzet-ustawie
 miejscu**. Jeśli folder leży w OneDrive, iCloud albo Dropboksie, jego zawartość synchronizuje się z ich
 chmurą: to Twój wybór, narzędzie samo niczego tam nie wysyła.
 
-**Bez internetu:** pobierz [budzet-z-sensem.zip](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases/latest/download/budzet-z-sensem.zip)
-(zawsze najnowsza wersja; ten sam przycisk jest na ekranie startowym), rozpakuj go (w Windows: prawy
-przycisk myszy, *Wyodrębnij wszystkie*) i w rozpakowanym folderze otwórz `index.html` dwuklikiem.
-Ze środka nierozpakowanego ZIP-a strona nie zadziała. Starsze wersje są w [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases).
-
 **Firefox i Safari** nie pozwalają stronie zapisywać w folderze. Wskazujesz folder albo pliki do odczytu,
 a ustawienia zapisujesz przyciskiem **Zapisz ustawienia**. Plik `budzet-ustawienia.json` trafi do folderu
 *Pobrane*: przenieś go do folderu z wyciągami (zastępując poprzedni) i następnym razem wskaż razem z nimi.
@@ -50,6 +66,9 @@ Przeglądarka trzyma też kopię roboczą, ale pewniejszy jest zapisany plik, wi
 
 Chcesz najpierw zobaczyć, jak to działa? Na ekranie startowym jest **Zobacz na przykładowych danych**
 (fikcyjna rodzina, 14 miesięcy).
+
+Wygląd jasny albo ciemny narzędzie bierze z ustawień systemu. Zmienisz go przyciskiem w prawym górnym rogu,
+a przeglądarka zapamięta wybór.
 
 ### Pierwsze uruchomienie, potem raz w miesiącu
 
@@ -183,10 +202,10 @@ Gemini CLI albo podobnym. To nie jest zwykły czat w przeglądarce: taki asysten
 w folderze, więc trzeba go zainstalować (zwykle też mieć płatne konto u jego dostawcy). Programować
 nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przeglądarce.
 
-1. **Pobierz kod**: ten sam plik `budzet-z-sensem-<wersja>.zip` z [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases)
+1. **Pobierz kod**: ten sam plik `budzet-z-sensem.zip` z [Releases](https://github.com/tomasz-kwietniewski/budzet-z-sensem/releases)
    co do pracy bez internetu. Rozpakuj w osobnym folderze, innym niż folder z wyciągami. Przed większą
    zmianą skopiuj ten folder obok: będziesz mieć do czego wrócić.
-2. **Otwórz ten folder w asystencie.** Instrukcję dla niego zawiera plik [AGENTS.md](AGENTS.md)
+2. **Otwórz w asystencie folder `program`** z rozpakowanej paczki. Instrukcję dla niego zawiera plik [AGENTS.md](AGENTS.md)
    (ta sama treść jest w `CLAUDE.md`), więc asystent zna zasady narzędzia i układ plików.
 3. **Napisz zwykłymi słowami, co chcesz zmienić.** Przykłady:
    - „Dodaj mój bank. Oto opis formatu:” i wklej tekst z przycisku **Skopiuj opis formatu (zanonimizowany)**,
@@ -196,9 +215,9 @@ nie trzeba, ale trzeba umieć otworzyć w nim folder i sprawdzić wynik w przegl
    - „Dodaj zakładkę, która porówna wydatki na dzieci rok do roku”;
    - „Odśwież wbudowaną tabelę GUS z pobranego pliku”.
 4. **Sprawdź wynik.** Asystent uruchomi testy, jeśli masz zainstalowany Node.js; jeśli nie, napisz mu,
-   że sprawdzisz zmianę w przeglądarce. Otwórz `index.html` z tego folderu, kliknij
+   że sprawdzisz zmianę w przeglądarce. Kliknij dwa razy **Zacznij tutaj**, potem
    **Zobacz na przykładowych danych**, a potem otwórz swój folder budżetu.
-5. **Od tej pory używaj swojej wersji**, czyli `index.html` z tego folderu. Strona pod adresem
+5. **Od tej pory używaj swojej wersji**, czyli **Zacznij tutaj** z tego folderu. Strona pod adresem
    budzet.finansezsensem.pl Twoich zmian nie ma.
 
 Dwie zasady bezpieczeństwa:
