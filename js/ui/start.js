@@ -48,7 +48,8 @@ BZS.ui.start = async function () {
           nie szkodzą, nowszy plik wygrywa. Dwa konta z banku, którego plik nie podaje numeru rachunku (np. PKO BP)?
           Wrzuć je do osobnych podfolderów w <i>wyciagi</i>.</p></details>
       <p class="stopka">Wersja ${BZS.WERSJA}. Narzędzie otwarte i bezpłatne, bez wsparcia technicznego. Pokazuje liczby, niczego nie rekomenduje.
-        Model podziału budżetu z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.</p>
+        Model podziału budżetu z poradnika <a href="https://finansezsensem.pl/" target="_blank" rel="noopener">Finanse z sensem</a>.
+        Jeśli chcesz omówić swój budżet i plan na nadwyżki 1:1, możesz <a href="https://finansezsensem.pl/umow-rozmowe.html" target="_blank" rel="noopener">umówić bezpłatną rozmowę wstępną</a>.</p>
     </div>`;
   ui.stanSieci();
   const blad = (e) => { if (e && e.name !== "AbortError") ui.komunikat("Nie udało się otworzyć: " + e.message); };
